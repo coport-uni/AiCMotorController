@@ -180,6 +180,7 @@ Target layout:
 Note (2026-12-11): the entry "Add the AiC-D communication manual and pick
 LeRobot's gamepad teleoperator" above was never approved and is superseded
 by the docs sort (#8) and the register-map entry below.
+Record issue #12 created and closed as not planned (user: "진행해줘").
 
 ## 2026-12-11 | Recover the AiC-D Modbus register map from AiCLibrary.dll
 
@@ -205,3 +206,23 @@ Approved by the user on 2026-12-11 ("내가 1번하는동안 2번을 진행해�
       (§10.3 confirmed / DLL / AiC-MT candidate) and a "verified on hardware" column
       → `docs/aic_d/aic_d_modbus_map.md`; HW column empty, bench check plan included
 - [x] 6. Update `claude_test/README.md`, ruff on the script, issue, PR
+
+## 2026-12-11 | Check the AiC-D register map against the atMotion reports
+
+Target: `docs/aic_d/aic_d_modbus_map.md` on branch `docs/aic-modbus-map`
+(PR #11), plus the two atMotion reports the user exported:
+`docs/aic_d/ModbusMemoryAiC.pdf` (AiC Series) and
+`docs/aic_mt/ModbusMemoryMT.pdf` (AiC-MT Series).
+Method: read both reports, compare every row with the map, add the
+AiC Series report as source **A**, correct what it contradicts, add what
+is new, and keep DLL-only rows. Nothing is sent to the hardware.
+Purpose: the AiC Series report is the vendor's own map for this driver,
+so it settles the servo, override and alarm questions left open.
+Approved by the user on 2026-12-11 ("진행해줘"). Issue: #10 (same PR).
+
+- [x] 1. Extract both reports and compare them with the map → AiC report agrees with every DLL address; 0x03F2/0x03F3 meanings were wrong
+- [x] 2. Update the map: source A, 0x03E7/0x03F2/0x03F3/0x03F4–0x03F6 meaning,
+      0x001A/0x001C, servo off 0x138A bit 5, setting coils = 0x1388–0x138A bits,
+      new registers (0x13C7, 0x142A–0x142D, 0x14BA, 0x14BB), open points, bench plan
+- [x] 3. Check every changed row against the report text again → 194/194 report rows: hex address = number − 1; 98/98 A-tagged addresses present; 6/6 links resolve
+- [ ] 4. Commit the map and both PDFs on `docs/aic-modbus-map`, update #10 and PR #11
