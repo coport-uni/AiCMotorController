@@ -120,6 +120,44 @@ show each screen, in order.
 | Flow control | None | Not used on RS-485 |
 | Operation | TCP_Server, port 4001 | The PC connects to each box on this port |
 
+## Talking to the motor controller
+
+The vendor does not publish the AiC-D's communication manual. The list
+of everything the controller can be asked over Modbus (its "register
+map") was put together from the vendor's own sources instead:
+[docs/aic_d/aic_d_modbus_map.md](docs/aic_d/aic_d_modbus_map.md).
+
+| Source | What it gave |
+|---|---|
+| The vendor's setup program atMotion, "Modbus memory map" report for the AiC Series ([PDF](docs/aic_d/ModbusMemoryAiC.pdf)) | The main list: commands, settings and status values with their numbers |
+| The AiC user manual, §10.3 | A short list of the main commands, which agrees |
+| The vendor's control library (a Windows DLL), read without running it | The exact messages it sends; every number agrees with the report |
+
+What this means in practice:
+
+- **Moving**: write the target position, then send "go to position"
+  (coil 0x0011). Stop with "stop" (0x0016) or "slow down and stop"
+  (0x0017).
+- **Watching**: one request reads position, speed, alarms, inputs and
+  outputs at once (16 values from 0x03E7).
+- **The motor holds by itself.** The controller powers the motor
+  ("servo on") whenever the Servo On/Off input pin is not active
+  (manual §9.1.2.12). There is no "servo on" command, only ways to
+  switch it off: that input pin, or the "Servo Off" setting (bit 5 of
+  0x138A). Whether an unwired pin counts as active depends on the pin's
+  level setting (bit 5 of 0x1389), whose factory value the manual does
+  not give: the first read on the bench shows it, and so does the
+  orange SERVO lamp on the controller.
+- **No brake.** The motor used here (Ai-M-56LA) has no brake, so
+  switching the servo off lets a hanging load fall. To stop in an
+  emergency use the emergency-stop command (0x000B): it stops at once
+  and keeps the motor powered.
+
+> [!NOTE]
+> The map has not been checked on a real controller yet. The first
+> check only reads values and cannot move the motor; the plan is at the
+> end of the map.
+
 ## What is in the setup
 
 | Part | What it is, in plain words |
@@ -137,6 +175,8 @@ show each screen, in order.
 |---|---|
 | PC finds both boxes on the network | Done |
 | Two boxes talk to each other over the RS-485 cable | Verified on 2026-12-11: [passing log](claude_test/slan_rs485_link_test_20261211_run5_args.log) |
+| Register map of the motor controller | Done from vendor sources: [map](docs/aic_d/aic_d_modbus_map.md) |
+| PC reads the motor controller through a box (read only) | Waiting for the controller to arrive |
 | PC moves the motor through a box | Not started |
 
 ## Repository layout
@@ -144,8 +184,8 @@ show each screen, in order.
 | Path | Contents |
 |---|---|
 | `docs/slan_all/` | The network-to-serial box (sLAN_all): manuals, setup screenshots, package inserts. |
-| `docs/aic_d/` | The motor controller used here (AiC-D series): manuals, CAD drawings, the vendor control library. |
-| `docs/aic_mt/` | The network version of the same controller (AiC-MT), kept for its full Modbus register list. |
+| `docs/aic_d/` | The motor controller used here (AiC-D series): manuals, CAD drawings, the vendor control library, its register map and the atMotion map report. |
+| `docs/aic_mt/` | The network version of the same controller (AiC-MT). Its register numbers differ; kept for reference only. |
 | `utils/` | Vendor Windows programs: SGConfig (set up boxes), COM Redirector (virtual serial port), TestView (send and watch serial data). |
 | `claude_test/` | Test scripts and their logs, including the box-to-box link test. See its [README](claude_test/README.md). |
 | `external/CommonClaude/` | Shared rules for Claude Code sessions (git submodule). |

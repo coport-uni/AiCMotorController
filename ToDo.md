@@ -176,3 +176,74 @@ Target layout:
       CLAUDE.md §1 table; check README still meets shared §2 → README demo image, screenshot note and layout table; CLAUDE.md §1 table; image link checked
 - [x] 12. Ask the user which new vendor material (CAD 35 MB, software 131 MB) to commit;
       then issue, branch `docs/sort-docs`, commit, PR → user asked to sort, open a PR and merge, so all moved material is committed; issue #8, branch `docs/sort-docs`
+
+Note (2026-12-11): the entry "Add the AiC-D communication manual and pick
+LeRobot's gamepad teleoperator" above was never approved and is superseded
+by the docs sort (#8) and the register-map entry below.
+Record issue #12 created and closed as not planned (user: "진행해줘").
+
+## 2026-12-11 | Recover the AiC-D Modbus register map from AiCLibrary.dll
+
+Target: `docs/aic_d/software/AiC_Library/x64/AiCLibrary.dll` (vendor DLL,
+read only) and a new register table under `docs/aic_d/`.
+Method: no COM port or COM Redirector is installed on this PC, so start
+with static analysis: disassemble each exported `autaic_*` function and
+read the Modbus function code, address and count it passes to the frame
+builder. Validate the method first against addresses already confirmed in
+AiCU1 §10.3 (e.g. ABS move coil 0x0011). Fall back to a live capture via a
+virtual COM port pointed at a local logging server if needed. Nothing is
+sent to the sLAN_all or the motor in this task.
+Purpose: confirm the AiC-D addresses that are still candidates (position
+and status read, servo on/off, alarm reset, parameters) while the user
+exports the atMotion Modbus map report in parallel.
+Approved by the user on 2026-12-11 ("내가 1번하는동안 2번을 진행해줄래?").
+
+- [x] 1. Install pefile + capstone into the session scratchpad (not the repo)
+- [x] 2. Script in `claude_test/` that lists the DLL exports and disassembles them → `aic_dll_disasm.py` (whole functions via .pdata)
+- [x] 3. Validate against §10.3 addresses (ABS 0x0011, INC 0x0012, CW 0x000F, stops 0x0016/0x0017, override 0x001C) → all match except 0x001C, which the 2019 DLL does not use
+- [x] 4. Extract function code / address / count for every export → `aic_dll_frames.py`, 331 single-node frames, 307 with a fixed address, CSV kept
+- [x] 5. Write `docs/aic_d/aic_d_modbus_map.md`: each row with its source
+      (§10.3 confirmed / DLL / AiC-MT candidate) and a "verified on hardware" column
+      → `docs/aic_d/aic_d_modbus_map.md`; HW column empty, bench check plan included
+- [x] 6. Update `claude_test/README.md`, ruff on the script, issue, PR
+
+## 2026-12-11 | Check the AiC-D register map against the atMotion reports
+
+Target: `docs/aic_d/aic_d_modbus_map.md` on branch `docs/aic-modbus-map`
+(PR #11), plus the two atMotion reports the user exported:
+`docs/aic_d/ModbusMemoryAiC.pdf` (AiC Series) and
+`docs/aic_mt/ModbusMemoryMT.pdf` (AiC-MT Series).
+Method: read both reports, compare every row with the map, add the
+AiC Series report as source **A**, correct what it contradicts, add what
+is new, and keep DLL-only rows. Nothing is sent to the hardware.
+Purpose: the AiC Series report is the vendor's own map for this driver,
+so it settles the servo, override and alarm questions left open.
+Approved by the user on 2026-12-11 ("진행해줘"). Issue: #10 (same PR).
+
+- [x] 1. Extract both reports and compare them with the map → AiC report agrees with every DLL address; 0x03F2/0x03F3 meanings were wrong
+- [x] 2. Update the map: source A, 0x03E7/0x03F2/0x03F3/0x03F4–0x03F6 meaning,
+      0x001A/0x001C, servo off 0x138A bit 5, setting coils = 0x1388–0x138A bits,
+      new registers (0x13C7, 0x142A–0x142D, 0x14BA, 0x14BB), open points, bench plan
+- [x] 3. Check every changed row against the report text again → 194/194 report rows: hex address = number − 1; 98/98 A-tagged addresses present; 6/6 links resolve
+- [x] 4. Commit the map and both PDFs on `docs/aic-modbus-map`, update #10 and PR #11 → 9ea3da0 pushed; comments on PR #11 and #10
+
+## 2026-12-11 | Prepare the read-only bench probe and put the findings in README and main
+
+Target: new `claude_test/aic_d_readonly_probe.py`, `README.md`, and the
+merge of PR #11 (register map) into `main`.
+Method: write a probe that can only send FC01/FC03/FC04 reads through one
+sLAN_all and decodes the answers with the map; check it offline only.
+Add the AiC-D findings (register map, servo on/off behavior, bench plan)
+to README.md on the PR #11 branch, then merge PR #11. The probe touches
+hardware, so per §5.1 it stays uncommitted until it has run on the real
+driver with the operator present.
+Purpose: be ready to check the map on the day the driver arrives.
+Approved by the user on 2026-12-11 ("그렇게하고 main 브랜치와 readme 문서에도
+지금까지 알아낸것을 반영해줘"); the same reply accepts record issue #12 for
+the superseded first entry.
+
+- [x] 1. Write `claude_test/aic_d_readonly_probe.py` (reads only) → ruff clean; dry run, CRC, FC05 refusal and fake-server decoding checked offline
+- [x] 2. Add its row to `claude_test/README.md` (marked not run on hardware)
+- [x] 3. README.md: AiC-D section (map link, servo on by default, EMG keeps servo on, no brake), status table
+- [ ] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main
+- [ ] 5. Keep the probe and its README row uncommitted until the bench run
