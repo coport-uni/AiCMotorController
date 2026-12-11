@@ -50,7 +50,9 @@ serial-to-Ethernet gateway.
 
 | Path | Contents |
 |---|---|
-| `docs/` | Vendor manuals and spec sheets, SGConfig setup screenshots. |
+| `docs/slan_all/` | sLAN_all manuals, SGConfig setup screenshots, package inserts. |
+| `docs/aic_d/` | AiC-D manuals, CAD, vendor AiC_Library (Windows DLL). |
+| `docs/aic_mt/` | AiC-MT manual and ACSMotion SDK; its manual lists the full Modbus parameter map. |
 | `utils/` | Vendor tools: SGConfig, COM Redirector, TestView installers. |
 | `claude_test/` | One-off probe scripts and logs (shared §3 scratch area). |
 | `external/CommonClaude/` | Shared conventions submodule. Never edit. |

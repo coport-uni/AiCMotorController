@@ -1,0 +1,18 @@
+﻿acsdk_ACSMotion_1.2.3 : Release (2025.10.28)
+
+V 1.0.2 (11 Apr 2024)
+Fix: Resolved an error that occurred when loading two or more acsdk masters (caused by duplicate spdlog logger names).
+Fix: In the TCP client, when the server disconnects, a read now throws an error and returns the error to the upper library.
+(Addresses an issue in Modbus Master with periodic TCP reads when the server disconnects.)
+
+V 1.0.1 (27 Mar 2024)
+Fix: Fixed buffer error on Modbus write.
+Add: Included Linux libraries in the Windows x86/x64 distribution packages. (distribution packaging change)
+
+V 1.1.1 (26 Nov 2024)
+Add : Add device connection interface function acs_configTCP
+Add: Implemented automatic reconnection logic on TCP/IP disconnects.
+
+V 1.2.3  (11 Jul 2025)
+Add : Add communication protocol setting function acs_configProtocol
+Fix: Enhanced simultaneous parallel communication safety

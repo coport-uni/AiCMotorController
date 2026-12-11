@@ -1,0 +1,18 @@
+﻿acsdk_ACSMotion_1.2.3 : 배포(2025.10.28)
+
+V 1.0.2 : (11 Apr 2024)
+ 버그 : acsdk manaster 2개 이상 로딩시 에러 발생 버그 수정(spdlog logger name 중복)
+ 버그 : tcp client에서 server 끊겼을때 read시 throw error 처리 및 상위 라이브러리에 에러값 반환
+          (modbus master에서 tcp를 사용하여 주기적 read시 서버 끊겼을때 처리에 에러 발생 사항 처리)
+
+V 1.0.1 : (27 Mar 2024)
+ 버그 : 모드버스 write시 버퍼 에러 수정
+ 추가 : Windows x86, x64에 Linux 라이브러리 추가
+
+V 1.1.1 : (26 Nov 2024)
+ 추가 : 디바이스 연결 인터페이스 함수 acs_configTCP 추가
+ 추가 :  TCP/IP 연결 끊김 시 자동 재접속 로직 추가
+
+V 1.2.3 : (11 Jul 2025)
+ 추가 : 통신 프로토콜 설정 함수 acs_configProtocol 추가
+ 수정 : 동시 병렬 통신 안전성 강화 
