@@ -225,4 +225,25 @@ Approved by the user on 2026-12-11 ("진행해줘"). Issue: #10 (same PR).
       0x001A/0x001C, servo off 0x138A bit 5, setting coils = 0x1388–0x138A bits,
       new registers (0x13C7, 0x142A–0x142D, 0x14BA, 0x14BB), open points, bench plan
 - [x] 3. Check every changed row against the report text again → 194/194 report rows: hex address = number − 1; 98/98 A-tagged addresses present; 6/6 links resolve
-- [ ] 4. Commit the map and both PDFs on `docs/aic-modbus-map`, update #10 and PR #11
+- [x] 4. Commit the map and both PDFs on `docs/aic-modbus-map`, update #10 and PR #11 → 9ea3da0 pushed; comments on PR #11 and #10
+
+## 2026-12-11 | Prepare the read-only bench probe and put the findings in README and main
+
+Target: new `claude_test/aic_d_readonly_probe.py`, `README.md`, and the
+merge of PR #11 (register map) into `main`.
+Method: write a probe that can only send FC01/FC03/FC04 reads through one
+sLAN_all and decodes the answers with the map; check it offline only.
+Add the AiC-D findings (register map, servo on/off behavior, bench plan)
+to README.md on the PR #11 branch, then merge PR #11. The probe touches
+hardware, so per §5.1 it stays uncommitted until it has run on the real
+driver with the operator present.
+Purpose: be ready to check the map on the day the driver arrives.
+Approved by the user on 2026-12-11 ("그렇게하고 main 브랜치와 readme 문서에도
+지금까지 알아낸것을 반영해줘"); the same reply accepts record issue #12 for
+the superseded first entry.
+
+- [x] 1. Write `claude_test/aic_d_readonly_probe.py` (reads only) → ruff clean; dry run, CRC, FC05 refusal and fake-server decoding checked offline
+- [x] 2. Add its row to `claude_test/README.md` (marked not run on hardware)
+- [x] 3. README.md: AiC-D section (map link, servo on by default, EMG keeps servo on, no brake), status table
+- [ ] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main
+- [ ] 5. Keep the probe and its README row uncommitted until the bench run

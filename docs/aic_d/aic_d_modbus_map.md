@@ -273,12 +273,19 @@ The DLL names suggested a driver mode at 0x03F2 and an alarm code at
 
 ## Open points
 
-1. **Servo off by communication** is a candidate: holding register
-   0x138A bit 5 "Servo Off" (**A**), with the servo state at 0x03F6
-   bit 4. Its polarity, and whether it is kept across power cycles, are
-   unknown. The 2019 DLL does not write it. **The Ai-M-56LA has no
-   brake**: on the hoist (Z) axis a servo off drops the load, so test
-   this bit only with the load set down.
+1. **Servo on/off.** The AiC needs no servo-on command: the driver
+   powers the motor whenever the Servo On/Off input (CN pin 16) is not
+   active, and cuts it while that input is active (manual §9.1.2.12).
+   The "Servo Off" parameter, holding register 0x138A bit 5 (**A**),
+   does the same by communication: Enable cuts the phase current,
+   Disable restores it, and it cannot be changed while the motor runs
+   (manual §12.3.7). The servo state is 0x03F6 bit 4. Still unknown:
+   the factory active level of the input (0x1389 bit 5), which decides
+   whether an unwired pin means servo off, and whether 0x138A bit 5
+   survives a power cycle. The EMG command stops the motor without
+   servo off (manual §9.1.2.4). **The Ai-M-56LA has no brake**: on the
+   hoist (Z) axis a servo off drops the load, so test this bit only
+   with the load set down.
 2. **Position override coil 0x001C** is confirmed by **A** and **M** but
    absent from the 2019 DLL; read the firmware version (0x0064) to see
    whether the driver is newer.
