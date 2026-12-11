@@ -133,13 +133,16 @@ map") was put together from the vendor's own sources instead:
 | The AiC user manual, §10.3 | A short list of the main commands, which agrees |
 | The vendor's control library (a Windows DLL), read without running it | The exact messages it sends; every number agrees with the report |
 
-What this means in practice:
+What this means in practice. Numbers such as `0x0011` are addresses
+inside the controller, written in hexadecimal (base 16), the way the
+map lists them. A "coil" is an on/off switch at such an address:
+turning it on makes the controller act.
 
 - **Moving**: write the target position, then send "go to position"
   (coil 0x0011). Stop with "stop" (0x0016) or "slow down and stop"
   (0x0017).
 - **Watching**: one request reads position, speed, alarms, inputs and
-  outputs at once (16 values from 0x03E7).
+  outputs at once (16 values in a row, starting at address 0x03E7).
 - **The motor holds by itself.** The controller powers the motor
   ("servo on") whenever the Servo On/Off input pin is not active
   (manual §9.1.2.12). There is no "servo on" command, only ways to

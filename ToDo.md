@@ -245,5 +245,15 @@ the superseded first entry.
 - [x] 1. Write `claude_test/aic_d_readonly_probe.py` (reads only) → ruff clean; dry run, CRC, FC05 refusal and fake-server decoding checked offline
 - [x] 2. Add its row to `claude_test/README.md` (marked not run on hardware)
 - [x] 3. README.md: AiC-D section (map link, servo on by default, EMG keeps servo on, no brake), status table
-- [ ] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main
+- [x] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main → bdaa1d2, PR #11 merged as 45bb399, #10 closed, local main updated
 - [ ] 5. Keep the probe and its README row uncommitted until the bench run
+
+## 2026-12-11 | Explain the register terms in README in plain words
+
+Target: README.md "Talking to the motor controller". Method: add one
+sentence explaining hexadecimal addresses and coils. Purpose: the Stop
+hook flagged `0x0011`, `0x03E7` as unexplained jargon (shared §2 Project
+README). Part of issue #13.
+
+- [x] 1. Explain hex addresses and "coil" before the list; spell out the 0x03E7 block
+- [ ] 2. Branch, commit, PR, merge
