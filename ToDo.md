@@ -1,13 +1,83 @@
 # ToDo
 
-## 2026-12-11 | AiCMotorController 퍼블릭 레포 생성 + CommonClaude 서브모듈 적용
+## 2026-12-11 | Create the AiCMotorController public repository and apply the CommonClaude submodule
 
-- [x] `git init` (브랜치 `main`), `.gitignore` 작성 (`.claude/settings.local.json`, `.ruff_cache/`, `__pycache__/` 등)
-- [x] `docs/`, `utils/`의 벤더 자료(설치파일 .exe/.msi, 매뉴얼 PDF) 공개 포함 여부 결정 — 사용자 답변에 따름 → 전부 커밋으로 결정
+- [x] `git init` (branch `main`), write `.gitignore` (`.claude/settings.local.json`, `.ruff_cache/`, `__pycache__/`, etc.)
+- [x] Decide whether the vendor material in `docs/` and `utils/` (.exe/.msi installers, manual PDFs) goes public — per the user's answer → decided to commit everything
 - [x] `git submodule add https://github.com/coport-uni/CommonClaude.git external/CommonClaude`
-- [x] `.claude/settings.json`에 CommonClaude 하네스 적용 — env, PreToolUse/PostToolUse/Stop 훅을 `external/CommonClaude/.claude/hooks/*.sh` 경로로 연결, 기존 `WebFetch(domain:www.sysbas.com)` 권한 유지
-- [x] 레포 루트 `CLAUDE.md` 작성 — `@external/CommonClaude/CLAUDE.md` import + 프로젝트 개요(sLAN_all ↔ Autonics AiC-D 모터 컨트롤러)
-- [x] `README.md` 작성 — 프로젝트 소개, 폴더 구조, 서브모듈 clone 방법(`--recurse-submodules`)
-- [x] 훅 동작 검증 — 각 훅 스크립트를 샘플 입력으로 실행해 정상 종료 확인
-- [x] `gh repo create coport-uni/AiCMotorController --public` 후 initial commit push
-- [x] `gh issue create`로 작업 이슈 등록 및 진행 상황 반영 → #1
+- [x] Apply the CommonClaude harness in `.claude/settings.json` — env plus PreToolUse/PostToolUse/Stop hooks pointed at `external/CommonClaude/.claude/hooks/*.sh`; keep the existing `WebFetch(domain:www.sysbas.com)` permission
+- [x] Write the root `CLAUDE.md` — import `@external/CommonClaude/CLAUDE.md` plus a project overview (sLAN_all ↔ Autonics AiC-D motor controller)
+- [x] Write `README.md` — project introduction, folder layout, how to clone with the submodule (`--recurse-submodules`)
+- [x] Verify the hooks — run each hook script with sample input and confirm it exits correctly
+- [x] `gh repo create coport-uni/AiCMotorController --public`, then push the initial commit
+- [x] Register a GitHub issue with `gh issue create` and record progress → #1
+
+## 2026-12-11 | RS-485 link check between two sLAN/all units (before connecting the AiC-D motor)
+
+Targets: SLAN_1 (192.168.1.140), SLAN_2 (192.168.1.123). Both TCP_Server 4001, RS485NE 115200 8N1, DB9 pins wired 2-2, 1-1, 5-5.
+Method: a diagnostic script (`claude_test/`) on the PC connects to both units over TCP and checks two-way transfer, echo, data integrity, and Modbus RTU frame round-trip time. Device settings are not changed. The motor is not connected.
+Purpose: confirm that both sLAN units and the RS-485 wiring work before wiring the motor directly.
+User approval: "진행해줘" ("go ahead") in chat on 2026-12-11.
+
+- [x] 1. Check that both units answer ping — both answer, 0% loss, 3–7 ms
+- [x] 2. Check TCP 4001 connections (both units) — both connect
+- [x] 3. Two-way text transfer SLAN_1 → SLAN_2 and SLAN_2 → SLAN_1 — after rewiring 1-1, 2-2: match both ways
+- [x] 4. Confirm RS485NE gives no echo (nothing comes back to the sender) — echo 0 B in every test
+- [x] 5. Check integrity of 0x00–0xFF binary and bulk data — 1 KB and 8 KB match both ways
+- [x] 6. Measure Modbus RTU request/response frame round-trip time (against the motor's 5–99 ms response wait) — 100/100 ok, avg 17.9 ms, p95 25.0 ms, max 49.1 ms
+- [x] 7. Summarize and report results
+
+Progress note (2026-12-11): step 3 failed. Byte counts match, but the values arrive bit-inverted (00→ff, ff→00, 01→7f), the same in both directions. Judged to be a wiring problem with RS-485 +/− polarity reversed (TRXD+ ↔ TRXD− swapped). Baud rate, data format, and echo settings are correct. The user will swap the pin 1 and 2 wires on one side, then steps 3, 5 and 6 will be retested. Verification has not passed, so no commit or PR.
+Issue: https://github.com/coport-uni/AiCMotorController/issues/2 · Branch: test/rs485-link-verification · Diagnostic scripts and logs: claude_test/
+Result (2026-12-11): after the user rewired the DB9 pins 1-1 and 2-2, every step passed (ALL PASS, exit 0). The earlier failure was RS-485 polarity reversed somewhere in the physical path (connectors, adapters, wires); whether the wiring itself was crossed is not yet confirmed, pending a rerun with the original connection recreated. Log: claude_test/slan_rs485_link_test_20261211_run3.log
+Cause confirmed (2026-12-11): the user confirmed the failed runs used crossed wiring (pin 1 ↔ pin 2, TX/RX crossed as for RS-232). RS-485 two-wire must be wired straight, + to + and − to −.
+Rerun with the confirmed straight wiring (2026-12-11): ALL PASS again, Modbus 100/100, avg 18.6 ms, max 41.7 ms. Log: claude_test/slan_rs485_link_test_20261211_run4.log
+
+## 2026-12-11 | Translate ToDo.md to English and add a no-deletion rule to CommonClaude
+
+- [x] Translate the 2026-12-11 repository setup entry in this file to English
+      (CommonClaude §2 Language) → whole file translated, including the
+      RS-485 entry; left uncommitted on `test/rs485-link-verification`
+- [x] CommonClaude: branch `docs/no-file-deletion` from `origin/main`
+- [x] CommonClaude: add `§1.1 No File Deletion` to `CLAUDE.md` and a
+      ToDo entry in its `ToDo.md` → also added `§2 Project README`
+      (one-minute goal) at the user's request
+- [x] CommonClaude: register GitHub issue, commit, push, open PR
+      (merge is left to the user) → user asked for the merge; issue #33,
+      PR #34 merged (2c26eb9)
+- [x] Bump `external/CommonClaude` here after the PR is merged → checked
+      out 2c26eb9; gitlink change left uncommitted with the RS-485 work
+
+## 2026-12-11 | Commit the CommonClaude update and update this repo's hooks and harness
+
+Issue: #3 · Branch: `chore/update-commonclaude` (built on `origin/main`
+with a temporary index, so the RS-485 working tree is untouched)
+
+- [x] Bump `external/CommonClaude` 4390147 → 2c26eb9 in a commit on `main`'s base
+- [x] Add `.claude/hooks/pre-shell-delete-guard.sh` (shared §1.1) for
+      Bash and PowerShell; run the secret scan for PowerShell too
+- [x] Stop check: add the deletion rule and the README rule
+- [x] `CLAUDE.md`: name shared §1.1 and §2 Project README, list the local hook
+- [x] Verify: 22 hook cases, 0 mismatches; live block of a PowerShell call
+- [x] Push branch, open PR #4 (ed1085a)
+- [x] Merge PR #4 — merge was blocked by a permission check; waiting
+      for the user → merged at the user's request (61eaf7c)
+- [x] Rewrite `README.md` for shared §2 Project README (flagged by the
+      Stop check): plain-language terms table, SGConfig search screenshot,
+      Windows Quick Start from clone to first run, status table → 359a050
+      on PR #4
+
+## 2026-12-11 | README: emphasize RS-485 straight wiring and add the link test to Quick Start
+
+Target: root `README.md` (the version from PR #4, 359a050, as it is in the working tree).
+Method: follow shared §2 Project README (one-minute goal: Quick Start from clone, media showing it working, plain words for readers outside the field). Add a short wiring section that stresses RS-485 is wired straight (+ to +, − to −) and only RS-232 is crossed, with the sLAN↔sLAN and sLAN↔motor pin tables and what a crossed cable looks like (every bit flipped). Add the two-adapter link test as a Quick Start step and update the status table.
+Purpose: the first test failed because the cable was crossed RS-232 style; the README should stop the next reader from repeating that, especially when wiring the motor (pin numbers differ: sLAN 2→CN4 3, sLAN 1→CN4 6).
+Waiting for: user approval of this entry.
+
+- [x] 1. Add a "Wiring" section near the top with the straight-wiring rule in bold and both pin tables → warning box under the demo, plus RS-232 vs RS-485 table, box↔box and box↔AiC-D tables, crossed-cable example
+- [x] 2. Quick Start step: run `claude_test/slan_rs485_link_test.py` against two wired adapters, with its expected `ALL PASS` output → step 3, plus a Box settings table
+- [x] 3. Let the link test take the two adapter addresses as command-line arguments (defaults unchanged), so the Quick Start command works without editing the file; rerun it on the real adapters with the operator present and keep the log → positional IPs and --port; run5 on the real adapters: ALL PASS, Modbus 100/100, avg 17.6 ms (claude_test/slan_rs485_link_test_20261211_run5_args.log)
+- [x] 4. Status table: mark the RS-485 link step verified, link the passing log
+- [x] 5. Media: use a photo of the two wired adapters if the user provides one; otherwise keep the SGConfig screenshot and show the test output as text → no photo yet; SGConfig screenshot plus a shortened real test output
+- [x] 6. Check the README against shared §2 (Quick Start works on a fresh clone, media present, terms explained in plain words) → links and pasted output checked against the files
+Issue: https://github.com/coport-uni/AiCMotorController/issues/5

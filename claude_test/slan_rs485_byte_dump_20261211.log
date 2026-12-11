@@ -1,0 +1,19 @@
+stale A:  | stale B: 
+1->2 sent 00                                               got ff
+1->2 sent ff                                               got 00
+1->2 sent 55                                               got 55
+1->2 sent aa                                               got 55
+1->2 sent 01                                               got 7f
+1->2 sent 80                                               got fe
+1->2 sent 41                                               got 5f
+1->2 sent 48 45 4c 4c 4f                                   got ab 9d 9d 85 fd
+1->2 sent 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f  got fd fb f9 f7 f5 f3 f1 ef ed eb e9 e7 e5 e3 e1 ff
+2->1 sent 00                                               got ff
+2->1 sent ff                                               got 00
+2->1 sent 55                                               got aa
+2->1 sent aa                                               got 55
+2->1 sent 01                                               got 7f
+2->1 sent 80                                               got fe
+2->1 sent 41                                               got be
+2->1 sent 48 45 4c 4c 4f                                   got ab 9d 9d 85 fd
+2->1 sent 00 01 02 03 04 05 06 07 08 09 0a 0b 0c 0d 0e 0f  got fd fb f9 f7 f5 f3 f1 ef ed eb e9 e7 e5 e3 e1 ff
