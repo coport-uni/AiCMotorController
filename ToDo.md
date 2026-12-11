@@ -176,3 +176,32 @@ Target layout:
       CLAUDE.md §1 table; check README still meets shared §2 → README demo image, screenshot note and layout table; CLAUDE.md §1 table; image link checked
 - [x] 12. Ask the user which new vendor material (CAD 35 MB, software 131 MB) to commit;
       then issue, branch `docs/sort-docs`, commit, PR → user asked to sort, open a PR and merge, so all moved material is committed; issue #8, branch `docs/sort-docs`
+
+Note (2026-12-11): the entry "Add the AiC-D communication manual and pick
+LeRobot's gamepad teleoperator" above was never approved and is superseded
+by the docs sort (#8) and the register-map entry below.
+
+## 2026-12-11 | Recover the AiC-D Modbus register map from AiCLibrary.dll
+
+Target: `docs/aic_d/software/AiC_Library/x64/AiCLibrary.dll` (vendor DLL,
+read only) and a new register table under `docs/aic_d/`.
+Method: no COM port or COM Redirector is installed on this PC, so start
+with static analysis: disassemble each exported `autaic_*` function and
+read the Modbus function code, address and count it passes to the frame
+builder. Validate the method first against addresses already confirmed in
+AiCU1 §10.3 (e.g. ABS move coil 0x0011). Fall back to a live capture via a
+virtual COM port pointed at a local logging server if needed. Nothing is
+sent to the sLAN_all or the motor in this task.
+Purpose: confirm the AiC-D addresses that are still candidates (position
+and status read, servo on/off, alarm reset, parameters) while the user
+exports the atMotion Modbus map report in parallel.
+Approved by the user on 2026-12-11 ("내가 1번하는동안 2번을 진행해줄래?").
+
+- [x] 1. Install pefile + capstone into the session scratchpad (not the repo)
+- [x] 2. Script in `claude_test/` that lists the DLL exports and disassembles them → `aic_dll_disasm.py` (whole functions via .pdata)
+- [x] 3. Validate against §10.3 addresses (ABS 0x0011, INC 0x0012, CW 0x000F, stops 0x0016/0x0017, override 0x001C) → all match except 0x001C, which the 2019 DLL does not use
+- [x] 4. Extract function code / address / count for every export → `aic_dll_frames.py`, 331 single-node frames, 307 with a fixed address, CSV kept
+- [x] 5. Write `docs/aic_d/aic_d_modbus_map.md`: each row with its source
+      (§10.3 confirmed / DLL / AiC-MT candidate) and a "verified on hardware" column
+      → `docs/aic_d/aic_d_modbus_map.md`; HW column empty, bench check plan included
+- [x] 6. Update `claude_test/README.md`, ruff on the script, issue, PR
