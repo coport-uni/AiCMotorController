@@ -21,11 +21,16 @@
         ]
       },
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
             "command": "bash \"$CLAUDE_PROJECT_DIR\"/external/CommonClaude/.claude/hooks/pre-bash-secret-scan.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/pre-shell-delete-guard.sh",
             "timeout": 10
           }
         ]
@@ -64,7 +69,7 @@
         "hooks": [
           {
             "type": "prompt",
-            "prompt": "Before stopping, verify: 1) If any task was performed, does ToDo.md have a corresponding entry? 2) Was a GitHub issue created via gh? 3) If Python files were modified, did ruff checks pass? 4) If code that talks to the sLAN_all gateway or the AiC-D motor controller was modified, was it run on the real hardware with the operator present, with the output kept (CLAUDE.md 5.1 Verification Gate)? Unverified hardware code must not be committed. 5) If files were added to claude_test/, was claude_test/README.md updated? If any check fails, block and explain what is missing.",
+            "prompt": "Before stopping, verify: 1) If any task was performed, does ToDo.md have a corresponding entry? 2) Was a GitHub issue created via gh? 3) If Python files were modified, did ruff checks pass? 4) If code that talks to the sLAN_all gateway or the AiC-D motor controller was modified, was it run on the real hardware with the operator present, with the output kept (CLAUDE.md 5.1 Verification Gate)? Unverified hardware code must not be committed. 5) If files were added to claude_test/, was claude_test/README.md updated? 6) Was any file deleted, or any deletion command run, against CLAUDE.md 1.1 No File Deletion? Unwanted files must be moved to _to_delete/ instead. 7) If README.md was changed, does it still meet CLAUDE.md 2 Project README: a Quick Start command block from clone to first run, a photo or video of it working, and plain language for readers outside the field? If any check fails, block and explain what is missing.",
             "timeout": 30
           }
         ]

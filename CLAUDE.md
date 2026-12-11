@@ -13,14 +13,21 @@ imported here in full:
 Read that file first. The sections below are **project-level
 additions**. Where they disagree with the shared ruleset, the more
 specific rule here wins (shared §1 Rule Priority). Everything not
-mentioned below applies unchanged, in particular Debug File Management,
-Task Management, the Verification Gate, Commit Messages, Branching and
-Pull Requests.
+mentioned below applies unchanged, in particular §1.1 No File Deletion,
+§2 Project README, Debug File Management, Task Management, the
+Verification Gate, Commit Messages, Branching and Pull Requests.
 
 Enforcement hooks are configured in
-[.claude/settings.json](.claude/settings.json) and point at the scripts
-under `external/CommonClaude/.claude/hooks/`, so updating the submodule
-updates the hooks.
+[.claude/settings.json](.claude/settings.json). Most point at the
+scripts under `external/CommonClaude/.claude/hooks/`, so updating the
+submodule updates them. One hook is local to this repository:
+
+| Hook | Tools | Enforces |
+|---|---|---|
+| [.claude/hooks/pre-shell-delete-guard.sh](.claude/hooks/pre-shell-delete-guard.sh) | Bash, PowerShell | Shared §1.1: blocks `rm`, `Remove-Item`, `git clean`, `git rm`, `shutil.rmtree` and similar deletion commands. |
+
+The guard matches command text, so a commit message that mentions a
+deletion command is blocked too; pass such text with `git commit -F`.
 
 ### Updating the shared ruleset
 
