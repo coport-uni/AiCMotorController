@@ -1,0 +1,57 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working
+with code in this repository.
+
+## Shared conventions
+
+The project-wide ruleset lives in the `CommonClaude` submodule and is
+imported here in full:
+
+@external/CommonClaude/CLAUDE.md
+
+Read that file first. The sections below are **project-level
+additions**. Where they disagree with the shared ruleset, the more
+specific rule here wins (shared §1 Rule Priority). Everything not
+mentioned below applies unchanged, in particular Debug File Management,
+Task Management, the Verification Gate, Commit Messages, Branching and
+Pull Requests.
+
+Enforcement hooks are configured in
+[.claude/settings.json](.claude/settings.json) and point at the scripts
+under `external/CommonClaude/.claude/hooks/`, so updating the submodule
+updates the hooks.
+
+### Updating the shared ruleset
+
+```sh
+git submodule update --remote external/CommonClaude
+git add external/CommonClaude
+git commit -m "chore(claude): update CommonClaude submodule"
+```
+
+A fresh clone needs `git submodule update --init --recursive`, otherwise
+`external/CommonClaude/` is empty and every hook fails.
+
+---
+
+## 1. Project overview
+
+Controlling an Autonics AiC-D series closed-loop stepper motor
+controller from a host PC through a SystemBase sLAN_all
+serial-to-Ethernet gateway.
+
+| Path | Contents |
+|---|---|
+| `docs/` | Vendor manuals and spec sheets, SGConfig setup screenshots. |
+| `utils/` | Vendor tools: SGConfig, COM Redirector, TestView installers. |
+| `claude_test/` | One-off probe scripts and logs (shared §3 scratch area). |
+| `external/CommonClaude/` | Shared conventions submodule. Never edit. |
+
+## 2. Hardware verification
+
+Code that talks to the sLAN_all gateway or the AiC-D controller is
+verified only by a run on the real hardware with the operator present
+(shared §5.1). A motor can move when commanded: confirm with the
+operator that the axis is clear before any run that sends motion
+commands.

@@ -1,0 +1,18 @@
+# Claude Code local settings (may hold personal permissions)
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
