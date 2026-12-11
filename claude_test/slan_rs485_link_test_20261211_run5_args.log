@@ -1,0 +1,16 @@
+[PASS] TCP connect SLAN_1 192.168.1.140 & SLAN_2 192.168.1.123 :4001
+[PASS] text SLAN_1 -> SLAN_2 sent=19B recv=19B
+[PASS] text SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[PASS] text SLAN_2 -> SLAN_1 sent=19B recv=19B
+[PASS] text SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+[PASS] binary 0x00-0xFF x4 SLAN_1 -> SLAN_2 sent=1024B recv=1024B
+[PASS] binary 0x00-0xFF x4 SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[PASS] binary 0x00-0xFF x4 SLAN_2 -> SLAN_1 sent=1024B recv=1024B
+[PASS] binary 0x00-0xFF x4 SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+[PASS] bulk 8KB SLAN_1 -> SLAN_2 sent=8192B recv=8192B
+[PASS] bulk 8KB SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[PASS] bulk 8KB SLAN_2 -> SLAN_1 sent=8192B recv=8192B
+[PASS] bulk 8KB SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+[PASS] Modbus RTU frame round trip x100 ok=100/100 err=0 min=13.3 avg=17.6 p95=25.2 max=31.3 ms  req=01 03 00 00 00 01 84 0a rsp=01 03 02 00 2a 39 9b
+ALL PASS
+exit=0 elapsed=9s

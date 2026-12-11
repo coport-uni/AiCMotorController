@@ -1,0 +1,17 @@
+[PASS] TCP connect SLAN_1 & SLAN_2 :4001
+[FAIL] text SLAN_1 -> SLAN_2 sent=19B recv=19B first_mismatch=0
+[PASS] text SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[FAIL] text SLAN_2 -> SLAN_1 sent=19B recv=19B first_mismatch=0
+[PASS] text SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+[FAIL] binary 0x00-0xFF x4 SLAN_1 -> SLAN_2 sent=1024B recv=997B first_mismatch=0
+[PASS] binary 0x00-0xFF x4 SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[FAIL] binary 0x00-0xFF x4 SLAN_2 -> SLAN_1 sent=1024B recv=997B first_mismatch=0
+[PASS] binary 0x00-0xFF x4 SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+[FAIL] bulk 8KB SLAN_1 -> SLAN_2 sent=8192B recv=7970B first_mismatch=0
+[PASS] bulk 8KB SLAN_1 -> SLAN_2 / no echo back to sender echo=0B 
+[FAIL] bulk 8KB SLAN_2 -> SLAN_1 sent=8192B recv=7970B first_mismatch=0
+[PASS] bulk 8KB SLAN_2 -> SLAN_1 / no echo back to sender echo=0B 
+  (aborting Modbus loop: 5 failures, no success)
+[FAIL] Modbus RTU frame round trip x100 ok=0/100 err=5
+SOME FAILED
+exit=2 elapsed=21s
