@@ -1,0 +1,632 @@
+﻿<UserControl
+    x:Class="ACSMotion.Sample.View.MotionControllerView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:Command="http://www.galasoft.ch/mvvmlight"
+    xmlns:behaviors="clr-namespace:ACSMotion.Sample.Behaviors"
+    xmlns:converter="clr-namespace:ACSMotion.Sample.Converters"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:ACSMotion.Sample.View"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Width="1100"
+    Height="900"
+    d:DesignHeight="1000"
+    d:DesignWidth="1200"
+    DataContext="{Binding Source={StaticResource Locator}, Path=MotionControllerViewModel}"
+    mc:Ignorable="d">
+
+    <UserControl.Resources>
+        <converter:BooleanToStringConverter x:Key="BoolToStringConverter" />
+        <converter:BooleanToStringLoadConverter x:Key="BoolToLoadStringConverter" />
+        <converter:IndexConverter x:Key="IndexConverter" />
+
+        <Style x:Key="DisabledGridStyle" TargetType="Grid">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Opacity" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="LightGray" />
+                    <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DisabledStackPanelStyle" TargetType="StackPanel">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="Opacity" Value="1" />
+            <Style.Triggers>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="LightGray" />
+                    <Setter Property="Opacity" Value="0.5" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <Border BorderBrush="Black" BorderThickness="1">
+        <Grid Margin="10">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Row 0 : SDK / Connect -->
+            <Grid Grid.Row="0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Top Controls -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,10" Orientation="Horizontal">
+                    <Button
+                        Width="100"
+                        Margin="0,0,5,0"
+                        Command="{Binding SDKLoadCommand}"
+                        Content="{Binding IsSDKLoad, UpdateSourceTrigger=PropertyChanged, Converter={StaticResource BoolToLoadStringConverter}}" />
+                    <TextBlock Margin="10,0,0,0" VerticalAlignment="Center"
+                               Text="{Binding SDKInfo.BuildDate, UpdateSourceTrigger=PropertyChanged}" />
+                    <TextBlock Margin="20,0,0,0" VerticalAlignment="Center"
+                               Text="{Binding SDKInfo.Version, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <!-- Connection Controls -->
+                <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,10" Orientation="Horizontal">
+                    <Button Width="100" Margin="0,0,5,0" Command="{Binding SearchCommand}"
+                            Content="Search" IsEnabled="{Binding IsSDKLoad}" />
+                    <Button Width="80" Height="20" Margin="0,0,5,0" Command="{Binding ConnectCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Setter Property="Content"
+                                        Value="{Binding SelectedDevice.IsConnected,
+                                                        Mode=TwoWay,
+                                                        Converter={StaticResource BoolToStringConverter},
+                                                        TargetNullValue=''}"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsSDKLoad}" Value="False">
+                                        <Setter Property="Content" Value=""/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                </StackPanel>
+            </Grid>
+
+            <!-- Row 1 : Device + Controls -->
+            <Grid Grid.Row="1" IsEnabled="{Binding IsSDKLoad}" Style="{StaticResource DisabledGridStyle}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <!-- Device List -->
+                <ListView
+                    x:Name="DeviceList"
+                    Grid.Row="0"
+                    Grid.RowSpan="2"
+                    Grid.Column="0"
+                    Margin="0,0,10,0"
+                    BorderBrush="#FFCCCCCC"
+                    BorderThickness="1"
+                    ItemsSource="{Binding Path=SearchDeviceInfos, UpdateSourceTrigger=PropertyChanged}"
+                    SelectedItem="{Binding SelectedDevice, Mode=TwoWay}"
+                    SelectedValuePath="Property.Ip"
+                    SelectedValue="{Binding LastSelectedIp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}">
+
+                    <ListView.ItemContainerStyle>
+                        <Style TargetType="ListViewItem">
+                            <Setter Property="HorizontalAlignment" Value="Center" />
+                            <Setter Property="VerticalContentAlignment" Value="Center" />
+                        </Style>
+                    </ListView.ItemContainerStyle>
+
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Width="100" Header="Device"
+                                            DisplayMemberBinding="{Binding Path=Property.ModelName}" />
+                            <GridViewColumn Width="100" Header="IP"
+                                            DisplayMemberBinding="{Binding Path=Property.Ip}" />
+                            <GridViewColumn Width="120" Header="Connection Status"
+                                            DisplayMemberBinding="{Binding Path=IsConnected}" />
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <!-- Right controls -->
+                <StackPanel
+                    Grid.Row="0"
+                    Grid.Column="1"
+                    VerticalAlignment="Top"
+                    Orientation="Vertical"
+                    Style="{StaticResource DisabledStackPanelStyle}"
+                    IsEnabled="True">
+
+                    <!-- Servo / Emergency / Reset -->
+                    <Grid Height="30" Margin="2,2,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,0,5"
+                                Command="{Binding ServoCommand}"
+                                Content="Servo Enabled" />
+                        <Button Grid.Column="1" Width="250" Margin="10,2,10,2"
+                                Background="Red" Foreground="White"
+                                Command="{Binding EmergencyStopCommand}"
+                                Content="Emergency Stop" />
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <Button Width="100" Height="25" Margin="0,0,5,0"
+                                    Command="{Binding ResetCommand}" Content="Reset" />
+                            <Button Width="100" Height="25" Margin="0,0,5,0"
+                                    Command="{Binding AlramResetCommand}" Content="Alarm Reset" />
+                            <Button Width="100" Height="25"
+                                    Command="{Binding ClearPositionCommand}" Content="Clear Position" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- StopSlow + Positions -->
+                    <Grid Height="30" Margin="2,2,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="1" Width="250" Margin="10,2,10,2"
+                                Background="DeepSkyBlue" Foreground="White"
+                                Command="{Binding StopSlowCommand}" Content="Stop Slow" />
+
+                        <StackPanel Grid.Column="2" Height="20" Orientation="Horizontal">
+                            <TextBlock>Logic Position</TextBlock>
+                            <TextBox Width="90" Margin="5,0" Background="LightGray"
+                                     IsReadOnly="True" Text="{Binding MotionMonitor.PosLogic}" />
+                            <TextBlock>Real Position</TextBlock>
+                            <TextBox Width="90" Margin="5,0" Background="LightGray"
+                                     IsReadOnly="True" Text="{Binding MotionMonitor.PosReal}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- MotionProfile inputs (Jog group) -->
+                    <Grid Height="30" Margin="10,10,10,10" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Grid.ColumnSpan="3" Height="25" Margin="1,1,1,1" Orientation="Horizontal">
+                            <TextBlock>Start Speed</TextBlock>
+                            <TextBox Width="60" Margin="5,0"
+                                     behaviors:ButtonMouseBehavior.ValidationGroup="Jog">
+                                <TextBox.Text>
+                                    <Binding Path="MotionProfile.StartSpeed"
+                                             UpdateSourceTrigger="LostFocus"
+                                             NotifyOnValidationError="True"
+                                             ValidatesOnExceptions="True">
+                                        <Binding.ValidationRules>
+                                            <behaviors:Int32RangeValidationRule IsSpeedField="True"/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+
+                            <TextBlock>MAX Speed</TextBlock>
+                            <TextBox Width="60" Margin="5,0"
+                                     behaviors:ButtonMouseBehavior.ValidationGroup="Jog">
+                                <TextBox.Text>
+                                    <Binding Path="MotionProfile.MaxSpeed"
+                                             UpdateSourceTrigger="LostFocus"
+                                             NotifyOnValidationError="True"
+                                             ValidatesOnExceptions="True">
+                                        <Binding.ValidationRules>
+                                            <behaviors:Int32RangeValidationRule IsSpeedField="True"/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+
+                            <TextBlock>Accel Time</TextBlock>
+                            <TextBox Width="60" Margin="5,0"
+                                     behaviors:ButtonMouseBehavior.ValidationGroup="Jog">
+                                <TextBox.Text>
+                                    <Binding Path="MotionProfile.AccelTime"
+                                             UpdateSourceTrigger="LostFocus"
+                                             NotifyOnValidationError="True"
+                                             ValidatesOnExceptions="True">
+                                        <Binding.ValidationRules>
+                                            <behaviors:Int32RangeValidationRule IsTimeField="True"/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+
+                            <TextBlock>Decel Time</TextBlock>
+                            <TextBox Width="60" Margin="5,0"
+                                     behaviors:ButtonMouseBehavior.ValidationGroup="Jog">
+                                <TextBox.Text>
+                                    <Binding Path="MotionProfile.DecelTime"
+                                             UpdateSourceTrigger="LostFocus"
+                                             NotifyOnValidationError="True"
+                                             ValidatesOnExceptions="True">
+                                        <Binding.ValidationRules>
+                                            <behaviors:Int32RangeValidationRule IsTimeField="True"/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Jog / CW / CCW buttons -->
+                    <Grid Height="25" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="95" />
+                            <ColumnDefinition Width="115" />
+                            <ColumnDefinition Width="115" />
+                            <ColumnDefinition Width="95" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Width="90" Margin="0,0,4,0"
+                                Command="{Binding CWSetCommand}" Content="CW"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Jog"/>
+
+                        <Button Grid.Column="1" Margin="0,0,20,0" Content="CW Jog"
+                                behaviors:ButtonMouseBehavior.MouseDownCommand="{Binding CWJogMouseDownCommand}"
+                                behaviors:ButtonMouseBehavior.MouseUpCommand="{Binding CWJogMouseUPCommand}"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Jog"/>
+
+                        <Button Grid.Column="2" Margin="20,0,4,0"
+                                Command="{Binding CCWCommand}" Content="CCW"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Jog"/>
+
+                        <Button Grid.Column="3" Content="CCW Jog"
+                                behaviors:ButtonMouseBehavior.MouseDownCommand="{Binding CCWJogMouseDownCommand}"
+                                behaviors:ButtonMouseBehavior.MouseUpCommand="{Binding CCWJogMouseUPCommand}"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Jog"/>
+                    </Grid>
+
+                    <!-- Abs/Inc + Position (Move group) -->
+                    <Grid Height="25" Margin="0,10,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="95" />
+                            <ColumnDefinition Width="115" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,4,0" Content="AbsPosition"
+                                Command="{Binding AbsPosCommand}"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Move"/>
+
+                        <Button Grid.Column="1" Width="90" Margin="0,0,20,0" Content="IncPosition"
+                                Command="{Binding IncsPosCommand}"
+                                behaviors:ButtonMouseBehavior.ValidateBeforeExecute="True"
+                                behaviors:ButtonMouseBehavior.ValidationGroup="Move"/>
+
+                        <StackPanel Grid.Column="3" Height="25" HorizontalAlignment="Left" Orientation="Horizontal">
+                            <TextBlock>Position</TextBlock>
+                            <TextBox Width="60" Margin="5,0"
+                                     behaviors:ButtonMouseBehavior.ValidationGroup="Move">
+                                <TextBox.Text>
+                                    <Binding Path="MotionProfile.Position"
+                                             UpdateSourceTrigger="LostFocus"
+                                             NotifyOnValidationError="True"
+                                             ValidatesOnExceptions="True">
+                                        <Binding.ValidationRules>
+                                            <!-- 장비가 음수 포지션 허용하면 True -->
+                                            <behaviors:Int32RangeValidationRule AllowNegativePosition="True"/>
+                                        </Binding.ValidationRules>
+                                    </Binding>
+                                </TextBox.Text>
+                            </TextBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Home -->
+                    <Grid Height="30" Margin="0,10,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,10,5"
+                                Command="{Binding GoHomeCommand}" Content="Home" />
+                        <ComboBox Grid.Column="1" Width="200" Height="30"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  ItemsSource="{Binding HomeModeEnumValues}"
+                                  SelectedItem="{Binding HomeSelected}" />
+                    </Grid>
+
+                    <!-- IO Status -->
+                    <Grid Height="30" Margin="0,2,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,10,5"
+                                Command="{Binding GetIOStatusCommand}" Content="IO Status" />
+
+                        <Grid Grid.Column="1" Grid.ColumnSpan="2" Height="25" HorizontalAlignment="Right">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Pin Input</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.DigitalPinStatus.Pin}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Digital Input1</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.DigitalPinStatus.DigitalInput}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Digital Input2</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.DigitalPinStatus.DigitalInput2}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Digital Input3</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.DigitalPinStatus.DigitalInput3}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Alarm / InPos -->
+                    <Grid Height="30" Margin="0,2,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="300" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,10,5"
+                                Command="{Binding GetAlarmSatusCommand}" Content="Alarm Status" />
+
+                        <Grid Grid.Column="1" Grid.ColumnSpan="2" Height="25" HorizontalAlignment="Left">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                                <ColumnDefinition Width="150" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Alram</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.AlramStatus.Alram}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Warning</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.AlramStatus.Warring}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>Servo On/Off</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="False" Text="{Binding MotionMonitor.ServoEnable}" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" HorizontalAlignment="Right" Orientation="Horizontal">
+                                <TextBlock>InPos</TextBlock>
+                                <TextBox Width="60" Margin="5,0" Background="LightGray"
+                                         IsReadOnly="True" Text="{Binding MotionMonitor.InPosition}" />
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Running mode -->
+                    <Grid Height="30" Margin="0,2,2,2" VerticalAlignment="Top">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="100" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <Button Grid.Column="0" Margin="0,0,10,5"
+                                Command="{Binding GetRunningModeCommand}" Content="Running Mode" />
+                        <TextBox Grid.Column="1" Margin="5,2,-72,2" Background="LightGray"
+                                 IsReadOnly="True" Text="{Binding MotionMonitor.RunningMode, Mode=TwoWay}" Grid.ColumnSpan="2" />
+                    </Grid>
+                </StackPanel>
+            </Grid>
+
+            <!-- Row 3 : Loop Profiles -->
+            <Grid Grid.Row="3">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Margin="5,5,5,5" Text="반복조건" />
+
+                <ListView
+                    Grid.Row="1"
+                    Grid.Column="0"
+                    Width="550"
+                    Height="200"
+                    Margin="0,0,10,0"
+                    HorizontalAlignment="Left"
+                    BorderBrush="#FFCCCCCC"
+                    BorderThickness="1"
+                    ItemsSource="{Binding Path=LoopMotionProfiles, UpdateSourceTrigger=PropertyChanged}">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Index">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Margin="10,0,0,0" HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBlock.Text>
+                                                <MultiBinding Converter="{StaticResource IndexConverter}">
+                                                    <Binding RelativeSource="{RelativeSource FindAncestor, AncestorType={x:Type ListViewItem}}" />
+                                                    <Binding RelativeSource="{RelativeSource FindAncestor, AncestorType={x:Type ListView}}" />
+                                                </MultiBinding>
+                                            </TextBlock.Text>
+                                        </TextBlock>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- Start Speed -->
+                            <GridViewColumn Width="100" Header="Start Speed">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Margin="30,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBox.Text>
+                                                <Binding Path="StartSpeed"
+                                                         UpdateSourceTrigger="LostFocus"
+                                                         NotifyOnValidationError="True"
+                                                         ValidatesOnExceptions="True">
+                                                    <Binding.ValidationRules>
+                                                        <behaviors:Int32RangeValidationRule IsSpeedField="True"/>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- Max Speed -->
+                            <GridViewColumn Width="100" Header="Max Speed">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Margin="30,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBox.Text>
+                                                <Binding Path="MaxSpeed"
+                                                         UpdateSourceTrigger="LostFocus"
+                                                         NotifyOnValidationError="True"
+                                                         ValidatesOnExceptions="True">
+                                                    <Binding.ValidationRules>
+                                                        <behaviors:Int32RangeValidationRule IsSpeedField="True"/>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- Accel Time -->
+                            <GridViewColumn Width="100" Header="Accel Time">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Margin="30,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBox.Text>
+                                                <Binding Path="AccelTime"
+                                                         UpdateSourceTrigger="LostFocus"
+                                                         NotifyOnValidationError="True"
+                                                         ValidatesOnExceptions="True">
+                                                    <Binding.ValidationRules>
+                                                        <behaviors:Int32RangeValidationRule IsTimeField="True"/>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- Decel Time -->
+                            <GridViewColumn Width="100" Header="Decel Time">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Margin="30,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBox.Text>
+                                                <Binding Path="DecelTime"
+                                                         UpdateSourceTrigger="LostFocus"
+                                                         NotifyOnValidationError="True"
+                                                         ValidatesOnExceptions="True">
+                                                    <Binding.ValidationRules>
+                                                        <behaviors:Int32RangeValidationRule IsTimeField="True"/>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+
+                            <!-- Position -->
+                            <GridViewColumn Width="100" Header="Position">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Margin="30,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" TextAlignment="Center">
+                                            <TextBox.Text>
+                                                <Binding Path="Position"
+                                                         UpdateSourceTrigger="LostFocus"
+                                                         NotifyOnValidationError="True"
+                                                         ValidatesOnExceptions="True">
+                                                    <Binding.ValidationRules>
+                                                        <behaviors:Int32RangeValidationRule AllowNegativePosition="True"/>
+                                                    </Binding.ValidationRules>
+                                                </Binding>
+                                            </TextBox.Text>
+                                        </TextBox>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+
+                <StackPanel Grid.Row="4" Height="25" Margin="1,1,1,1" Orientation="Horizontal">
+                    <Button Width="80" Margin="10,1,10,1" Command="{Binding AddLoopMotion}" Content="ADD" />
+                    <Button Width="80" Margin="10,1,10,1" Command="{Binding DeleteLoopMotion}" Content="Delete" />
+                    <Button Width="80" Margin="10,1,10,1" Command="{Binding StartLoopMotion}" Content="Start" />
+                    <Button Width="80" Margin="10,1,10,1" Command="{Binding StopLoopMotion}" Content="Stop" />
+                </StackPanel>
+            </Grid>
+
+            <!-- Row 4 : Logs -->
+            <Grid Grid.Row="4" Margin="10,10,10,10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ListView Grid.Row="1" Height="170" ItemsSource="{Binding CommandLogs}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel>
+                                <TextBlock Text="{Binding}" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Grid>
+        </Grid>
+    </Border>
+</UserControl>

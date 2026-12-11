@@ -4,7 +4,7 @@ Drive a motor from a PC over an ordinary office network (Ethernet), using
 a small box that turns network traffic into the serial signal the motor
 controller understands.
 
-![SGConfig finds both network-to-serial boxes on the network](docs/20261211_04_SGConfig_Search_list.png)
+![SGConfig finds both network-to-serial boxes on the network](docs/slan_all/setup_screenshots/20261211_04_SGConfig_Search_list.png)
 
 *Both boxes (`SLAN_1`, `SLAN_2`) answer on the local network and show
 their addresses.*
@@ -110,7 +110,8 @@ If you see this, swap the + and − wires at one end.
 ## Box settings
 
 Set both boxes in SGConfig ("Configure" button), then click "Apply". The
-screenshots `docs/20261211_0*_SGConfig_*.png` show each screen, in order.
+screenshots `docs/slan_all/setup_screenshots/20261211_0*_SGConfig_*.png`
+show each screen, in order.
 
 | Setting | Value | Why |
 |---|---|---|
@@ -142,7 +143,9 @@ screenshots `docs/20261211_0*_SGConfig_*.png` show each screen, in order.
 
 | Path | Contents |
 |---|---|
-| `docs/` | Manuals and data sheets for the box and the motor controller, plus setup screenshots. |
+| `docs/slan_all/` | The network-to-serial box (sLAN_all): manuals, setup screenshots, package inserts. |
+| `docs/aic_d/` | The motor controller used here (AiC-D series): manuals, CAD drawings, the vendor control library. |
+| `docs/aic_mt/` | The network version of the same controller (AiC-MT), kept for its full Modbus register list. |
 | `utils/` | Vendor Windows programs: SGConfig (set up boxes), COM Redirector (virtual serial port), TestView (send and watch serial data). |
 | `claude_test/` | Test scripts and their logs, including the box-to-box link test. See its [README](claude_test/README.md). |
 | `external/CommonClaude/` | Shared rules for Claude Code sessions (git submodule). |

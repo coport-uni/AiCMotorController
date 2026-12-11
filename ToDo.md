@@ -81,3 +81,98 @@ Waiting for: user approval of this entry.
 - [x] 5. Media: use a photo of the two wired adapters if the user provides one; otherwise keep the SGConfig screenshot and show the test output as text → no photo yet; SGConfig screenshot plus a shortened real test output
 - [x] 6. Check the README against shared §2 (Quick Start works on a fresh clone, media present, terms explained in plain words) → links and pasted output checked against the files
 Issue: https://github.com/coport-uni/AiCMotorController/issues/5
+
+## 2026-12-11 | Clean up merged branches
+
+Requested by the user ("머지된 브랜치는 정리해줘"). Branch refs only; no files are deleted. Shared §1.1: targets listed one by one, approval first, then a separate run.
+Approved by the user ("3개 삭제해줘"). Issue: #7
+
+- [x] Local `test/rs485-link-verification` (merged via PR #6, a9c5869) — `git branch -d` → deleted (was 75dc4eb)
+- [x] Remote `origin/test/rs485-link-verification` (PR #6 merged) — `git push origin --delete` → deleted
+- [x] Remote `origin/chore/update-commonclaude` (PR #4 merged, 61eaf7c) — `git push origin --delete` → deleted
+- [x] Confirm with `git branch -a` that only `main` remains → main, origin/main only
+
+## 2026-12-11 | Add the AiC-D communication manual and pick LeRobot's gamepad teleoperator
+
+Target: `docs/` (add the AiC-D Modbus RTU communication manual) and the
+OHT plan's teleoperation choice.
+Method: get the official Autonics "AiC-D User Manual for Communication"
+PDF from the AiC-D series page (autonics.com/us/series/AiC-D, Manuals
+tab), check its cover and document code, and add it under `docs/`. Use
+LeRobot's official `gamepad` teleoperator
+(`lerobot/teleoperators/gamepad`, `GamepadTeleop`) instead of a custom
+one; the keyboard teleoperator of LerobotUR7eAgent is a separate,
+SSH-specific package and is not reused for the pad.
+Purpose: the register map is needed before any driver code; reusing the
+official teleop avoids maintaining our own gamepad code.
+Findings so far: the Autonics page loads its download list by script, and
+the automated fetch was blocked, so the PDF needs a manual download or an
+explicit approval. Mirrors found only cover other series (AiCA-D, AiC-CL,
+AiC-D-CL), whose register maps may differ, so they are not used.
+Waiting for: user approval of this entry.
+
+- [ ] 1. Get the AiC-D communication manual PDF (official source) and
+      check that the cover names AiC-D (not AiCA-D / AiC-CL / AiC-D-CL)
+- [ ] 2. Save it as `docs/Autonics_AiC-D_Series_CommManual_EN.pdf`
+      (English file name, as the other manuals) and list it in README
+- [ ] 3. Extract the registers needed for the OHT: servo on/off, alarm
+      reset, position read, absolute/relative move, jog/stop, speed and
+      accel, home search, position override, ID and baud parameters
+- [ ] 4. Record the gamepad teleop facts in a doc note: type `gamepad`,
+      `GamepadTeleopConfig(use_gripper, hidapi_fallback,
+      right_stick_axis)`, actions `delta_x/delta_y/delta_z` in [-1, 1]
+      plus `gripper` 0/1/2, SDL (pygame-ce) backend, extra `gamepad`
+- [ ] 5. Write down the mapping for the OHT: left stick vertical
+      (`delta_x`) → travel X, right stick vertical (`delta_z`) → hoist Z,
+      RB held = intervention; and the open design point: a processor
+      step (like `GamepadToBaseActionProcessorStep`) that turns deltas
+      into absolute `x.pos`/`z.pos` targets for recording
+- [ ] 6. Check every claim against the manual and LeRobot source, then
+      issue, branch `docs/aic-comm-manual`, commit, PR
+
+## 2026-12-11 | Sort docs/ by kind of material
+
+Target: everything under `docs/` (17 tracked files, plus the new untracked
+`docs/CAD/` and `docs/software/`, 432 files, none over 20 MB).
+Method: group by device, then by kind. Tracked files move with `git mv`
+(keeps history), untracked ones with `mv -n`; every move is listed below
+by full path and runs only after approval. No file is deleted; an empty
+`docs/software/` left behind is reported, not removed.
+Purpose: `docs/` now mixes sLAN_all manuals, AiC-D manuals, CAD, vendor
+SDKs and an AiC-MT kit in one flat folder; the Modbus map work needs to
+find the right source quickly.
+Approved by the user on 2026-12-11. Issue: https://github.com/coport-uni/AiCMotorController/issues/8
+
+Target layout:
+
+    docs/slan_all/manuals/            sLAN_all, SGConfig, COM Redirector, TestView manuals
+    docs/slan_all/setup_screenshots/  SGConfig screenshots
+    docs/slan_all/package_inserts/    warranty card and download guide photos
+    docs/aic_d/manuals/               AiC-D datasheet, user manuals
+    docs/aic_d/cad/                   motor/driver CAD
+    docs/aic_d/software/              AiC_Library, HMI sample programs
+    docs/aic_mt/                      AiC-MT manual, ACSMotion SDK, PLC/HMI samples
+
+- [x] 1. `git mv` docs/20261211_0{1..6}_SGConfig_*.png → docs/slan_all/setup_screenshots/
+- [x] 2. `git mv` docs/sLAN_all_Spec_Sheet_Kor_v1.2.pdf, docs/sLAN_all_UserManual_Kor_v1.2.pdf,
+      docs/sLAN_all_UserManual_Kor_v2.0.pdf, docs/sLAN_all_V2.0_Spec_Sheet_Kor_v2.0.pdf,
+      docs/SGConfig_UserManual_Kor.pdf, "docs/SystemBase COM Redirector v4.0_UserManual_Kor.pdf",
+      docs/TestView_v3.1_UserManual_Kor_v1.1.pdf → docs/slan_all/manuals/
+- [x] 3. `git mv` docs/KakaoTalk_20261211_130732007.jpg, docs/KakaoTalk_20261211_130732007_01.jpg
+      → docs/slan_all/package_inserts/
+- [x] 4. `git mv` docs/Autonics_AiC-D_Series_Datasheet_EN.pdf, docs/Autonics_AiC-D_Series_UserManual_EN.pdf
+      → docs/aic_d/manuals/
+- [x] 5. `mv -n` docs/software/AiC_User_Manual_MMD-AiCU1-V3.4_EN.pdf → docs/aic_d/manuals/
+- [x] 6. `mv -n` docs/CAD → docs/aic_d/cad
+- [x] 7. `mv -n` docs/software/AiC_Library → docs/aic_d/software/AiC_Library
+- [x] 8. `mv -n` docs/software/AiC_GP-A070_sample_program_KOR.smd, AiC_GP-A104_sample_program_KOR.smd,
+      AiC_LP-A070_sample_program_KOR.smd, AiC_LP-A104_sample_program_KOR.smd, config.ini
+      (all in docs/software/) → docs/aic_d/software/hmi_sample/
+- [x] 9. `mv -n` docs/software/AiC-D-MT_KO_TCD250035AA_20250807_MANUAL_W.pdf,
+      docs/software/acsdk_ACSMotion_251028, "docs/software/AiC-MT, HMI-A Series sample(KOR)",
+      "docs/software/AiC-MT, LS XGT Sample Program(KOR)" → docs/aic_mt/
+- [x] 10. Check every move landed (`git status`, file counts before/after: 17 tracked, 432 untracked) → 17 tracked and 456 total files before and after; `docs/software/` left empty (not deleted)
+- [x] 11. Update paths in README.md (demo image, screenshot note, layout table) and the
+      CLAUDE.md §1 table; check README still meets shared §2 → README demo image, screenshot note and layout table; CLAUDE.md §1 table; image link checked
+- [x] 12. Ask the user which new vendor material (CAD 35 MB, software 131 MB) to commit;
+      then issue, branch `docs/sort-docs`, commit, PR → user asked to sort, open a PR and merge, so all moved material is committed; issue #8, branch `docs/sort-docs`

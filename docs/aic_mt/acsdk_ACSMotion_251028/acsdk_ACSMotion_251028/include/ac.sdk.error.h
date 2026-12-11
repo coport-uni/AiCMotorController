@@ -1,0 +1,53 @@
+#pragma once
+
+//define error code
+#define		AC_ERROR_FREEFAIL	-1000
+#define		AC_ERROR_NOFILE		-1001
+#define		AC_ERROR_NULL		-1002
+#define		AC_ERROR_PARSING	-1003
+
+#define		AC_ERROR_TIMEOUT	-1004
+#define		AC_ERROR_FAIL		-1005
+
+#define		AC_ERROR_NOT_SUPPORTED_CATEGORY		-1006
+#define		AC_ERROR_NOT_SUPPORTED_PARAMETER	-1008
+
+#define		AC_ERROR_LENGTH			-1009
+#define		AC_ERROR_OPENFAIL		-1010
+#define		AC_ERROR_NOT_DEFINED	-1011
+#define		AC_ERROR_PARSING_JSON	-1012
+#define		AC_ERROR_CHANGE_FAIL	-1013
+#define		AC_ERROR_INDEX			-1014
+#define		AC_ERROR_UNKNOWN		-1015
+
+#define		AC_ERROR_SERIAL_ERROR	-1
+
+//modbus error code
+#define		AC_ERROR_CRC16			-1100
+#define		AC_ERROR_MODBUS_01		-1101
+#define		AC_ERROR_MODBUS_02		-1102
+#define		AC_ERROR_MODBUS_03		-1103
+#define		AC_ERROR_MODBUS_04		-1104
+#define		AC_ERROR_MODBUS_05		-1105
+#define		AC_ERROR_MODBUS_06		-1106
+#define		AC_ERROR_MODBUS_0A		-1107
+#define		AC_ERROR_MODBUS_0B		-1108
+#define		AC_ERROR_MODBUS_00		-1109
+//#define		AC_ERROR_LRC			-1110
+
+//cheksum error
+#define		AC_ERROR_CHECKSUM		-1120
+
+//model error
+#define		AC_ERROR_MODEL			-1200
+
+//gRPC
+#define		AC_ERROR_TRASIENT_FAIL	-1300
+#define		AC_ERROR_BUSY			-1301
+#define		AC_ERROR_SHUTDOWN		-1302
+#define		AC_ERROR_WRITE_FAIL		-1303
+//#define		AC_ERROR_CHANNEL_IDLE	-1304
+#define		AC_ERROR_CHANNEL_CONNECTING	-1305
+
+//PLC Error
+#define		AC_ERROR_OVERFLOW_LENGTH	-1400
