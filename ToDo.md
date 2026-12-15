@@ -498,3 +498,4 @@ that waits for even one 61 ms answer cannot reach 20 Hz.
 - [ ] 6. Real Ctrl-C: run the replay in its own console and send a console `CTRL_C_EVENT` to it (`AttachConsole` + `GenerateConsoleCtrlEvent`) during a move; pass = commanded speed 0 within 0.5 s, exit without a traceback loop; then one run with the user pressing Ctrl-C in a terminal
 - [ ] 7. 4c on Z+, X- and Z- through both paths (API and replay): both stop at the soft limit (+/-2000 pulses) within 1 pulse
 - [ ] 8. Rerun the stage 2b sync and watchdog checks and 4a-4d; ruff, unit tests, record results, README rows, PR
+- [ ] 9. README demo media (CommonClaude §2 Project README): the top image is an SGConfig screenshot; add a photo or short video of both motors moving, taken by the user, under `docs/` and at the top of README.md
