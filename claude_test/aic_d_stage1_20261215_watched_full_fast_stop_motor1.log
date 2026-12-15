@@ -1,0 +1,131 @@
+2026-12-15 19:21:26 fast-stop on 192.168.1.140:4001 node 1
+session start: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+travel limit -2000..2000
+
+== fast stop 1/5 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write fast stop: req=01 05 00 16 ff 00 6d fe rsp=01 05 00 16 ff 00 6d fe ok
+   0.17s cmd=   281 enc=   279 cmd_spd=   0 enc_spd=  41 rpm=  5 state=0x0000 limits=0x0000 out=0x0010
+   0.16s cmd=   281 enc=   280 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.33s cmd=   281 enc=   280 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.50s cmd=   281 enc=   281 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] fast stop: still after 0.245 s, stopping distance 32 pulses, stopped at 281 (target 1000), settled True
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   261 enc=   270 cmd_spd= 196 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.36s cmd=   220 enc=   234 cmd_spd= 249 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   0.52s cmd=   179 enc=   193 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=   136 enc=   151 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=    95 enc=   110 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.03s cmd=    54 enc=    69 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=    15 enc=    27 cmd_spd= 183 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=     0 enc=     2 cmd_spd=   0 enc_spd=  49 rpm=  6 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.88s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+
+== fast stop 2/5 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write fast stop: req=01 05 00 16 ff 00 6d fe rsp=01 05 00 16 ff 00 6d fe ok
+   0.18s cmd=   283 enc=   281 cmd_spd=   0 enc_spd=  41 rpm=  5 state=0x0000 limits=0x0000 out=0x0010
+   0.17s cmd=   283 enc=   282 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.33s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] fast stop: still after 0.244 s, stopping distance 30 pulses, stopped at 283 (target 1000), settled True
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   265 enc=   273 cmd_spd= 188 enc_spd= 158 rpm= 19 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   226 enc=   240 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   184 enc=   199 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   143 enc=   157 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   101 enc=   115 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=    60 enc=    74 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=    20 enc=    34 cmd_spd= 204 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=     0 enc=     4 cmd_spd=   0 enc_spd=  74 rpm=  9 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+
+== fast stop 3/5 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write fast stop: req=01 05 00 16 ff 00 6d fe rsp=01 05 00 16 ff 00 6d fe ok
+   0.18s cmd=   282 enc=   279 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   0.18s cmd=   282 enc=   281 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   282 enc=   282 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] fast stop: still after 0.247 s, stopping distance 32 pulses, stopped at 282 (target 1000), settled True
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.19s cmd=   264 enc=   272 cmd_spd= 188 enc_spd= 125 rpm= 15 state=0x0000 limits=0x0000 out=0x0010
+   0.36s cmd=   221 enc=   235 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   0.52s cmd=   180 enc=   194 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=   139 enc=   153 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=    96 enc=   111 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.02s cmd=    55 enc=    70 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=    16 enc=    29 cmd_spd= 190 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.37s cmd=     0 enc=     2 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   1.54s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.87s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+
+== fast stop 4/5 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write fast stop: req=01 05 00 16 ff 00 6d fe rsp=01 05 00 16 ff 00 6d fe ok
+   0.18s cmd=   279 enc=   277 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   0.17s cmd=   279 enc=   278 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.33s cmd=   279 enc=   279 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] fast stop: still after 0.241 s, stopping distance 28 pulses, stopped at 279 (target 1000), settled True
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   261 enc=   269 cmd_spd= 188 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   221 enc=   235 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.52s cmd=   179 enc=   194 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=   135 enc=   150 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=    94 enc=   109 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.02s cmd=    53 enc=    68 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=    14 enc=    27 cmd_spd= 180 enc_spd= 175 rpm= 21 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=     0 enc=     2 cmd_spd=   0 enc_spd=  41 rpm=  5 state=0x0000 limits=0x0000 out=0x0010
+   1.54s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.87s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+
+== fast stop 5/5 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write fast stop: req=01 05 00 16 ff 00 6d fe rsp=01 05 00 16 ff 00 6d fe ok
+   0.17s cmd=   281 enc=   279 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   0.17s cmd=   281 enc=   280 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   281 enc=   280 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.50s cmd=   281 enc=   281 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] fast stop: still after 0.239 s, stopping distance 30 pulses, stopped at 281 (target 1000), settled True
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   263 enc=   271 cmd_spd= 188 enc_spd= 133 rpm= 16 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   225 enc=   239 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   182 enc=   197 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   140 enc=   155 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.83s cmd=   100 enc=   115 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   0.99s cmd=    62 enc=    76 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.16s cmd=    21 enc=    34 cmd_spd= 206 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   1.33s cmd=     0 enc=     4 cmd_spd=   0 enc_spd=  74 rpm=  9 state=0x0000 limits=0x0000 out=0x0010
+   1.50s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   1.66s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+ALL PASS

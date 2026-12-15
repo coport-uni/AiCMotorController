@@ -273,7 +273,15 @@ def test_emg(bench, count):
             servo = after["outputs"] >> rev.servo_on_bit_03f6 & 1
             if not servo and servo_off_s is None:
                 servo_off_s = t
-            if servo and not rev.fault_text(after) and t > 0.5:
+            # The servo comes back before the axis has settled: the
+            # 19:21 watched run saw it still creeping when the next move
+            # was asked for, so wait for In-position and zero speed too.
+            settled = (
+                after["outputs"] >> rev.in_position_bit_03f6 & 1
+                and not after["cmd_speed"]
+                and not after["enc_speed"]
+            )
+            if servo and settled and not rev.fault_text(after) and t > 0.5:
                 break
         cleared = (
             after is not None
