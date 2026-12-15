@@ -16,3 +16,6 @@ __pycache__/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python build metadata from editable installs
+*.egg-info/
