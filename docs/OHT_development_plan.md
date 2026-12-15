@@ -143,6 +143,18 @@ mechanism exists, 1 turn counts as 10 mm (1 mm = 50 pulses).
 | Observation during a move | Matches the encoder log within 1 pulse at rest |
 | First target too far from the current position | Refused, encoder change 0 |
 
+Stage 3 results (2026-12-15 21:18-21:20, both motors, user at the bench,
+`claude_test/aic_oht_stage3_20261215.log`): unmodified LeRobot 0.7.0
+(submodule `external/lerobot`) lists and runs `--robot.type=aic_oht`
+(`lerobot-calibrate`, exit 0, encoder change 0); 266 observations in
+60 s, all equal, encoder change 0; X and then Z to +10 mm and back
+through `send_action`, observation and encoder equal at rest (500
+pulses); a 20 mm first action refused with `StartPoseError`, encoder
+change 0. The 10 mm per turn is still a placeholder: there are no limit
+sensors and no mechanism yet. Open for stage 4: the watchdog stays
+armed after a move has ended and stops an axis that is already at rest
+(harmless, but it logs a warning).
+
 ### Stage 4: motion through LeRobot commands
 
 This separates "LeRobot can move the motors" from "the keyboard works":
@@ -199,6 +211,9 @@ offer a hold-to-run button. Accuracy limits wait for the mechanism data
 below.
 
 - Limit sensors: 10 stops per direction, each before the hard end.
+- Scale: measure pulses per mm on each axis and set `pulses_per_mm`
+  and `soft_limit_mm` of `aic_oht` to the measured travel (today 1 turn
+  counts as 10 mm, a placeholder).
 - Homing: 10 repeats within the allowed spread.
 - Load: 25, 50, then 100 %, 20 round trips each, no overload alarm.
 
