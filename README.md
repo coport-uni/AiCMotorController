@@ -131,6 +131,7 @@ show each screen, in order.
 | Baudrate, data bits, stop bits, parity | 115200, 8, 1, None | The motor controller's factory setting |
 | Flow control | None | Not used on RS-485 |
 | Operation | TCP_Server, port 4001 | The PC connects to each box on this port |
+| Nodelay (Operation Mode tab) | On | Without it a box sends a long answer in two pieces and waits about 50 ms for the PC before sending the second; one status read took 61 ms instead of 15 ms (2026-12-15, issue #31) |
 
 ## Talking to the motor controller
 
