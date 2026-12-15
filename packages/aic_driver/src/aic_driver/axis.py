@@ -7,12 +7,20 @@ targets inside the soft limits, never "run until told to stop".
 
 from __future__ import annotations
 
+import logging
 import time
 from dataclasses import dataclass
 from typing import Callable
 
 from aic_driver import modbus
 from aic_driver.connection import Connection
+
+logger = logging.getLogger(__name__)
+
+# A driver finishing a move refuses start coils (exception 4); this is how
+# long, and how often, a start is tried again.
+start_retry_s = 1.0
+start_retry_pause_s = 0.02
 
 monitor_address = 0x03E7
 monitor_count = 16
@@ -198,15 +206,35 @@ class Axis:
     def start_move(self, coil: int) -> None:
         """Send the start coil returned by ``prepare_move``.
 
+        A move can end between ``prepare_move`` and this call. While the
+        driver finishes a move it refuses both the override and the
+        absolute-move coil with exception 4 and does nothing (bench,
+        2026-12-15). A refused coil was not executed, so the
+        absolute-move coil is sent again until the driver takes it: the
+        new target is already loaded.
+
         Raises:
             ConnectionLost: If the box cannot be reached or the answer
                 was lost; the move may or may not have started.
+            modbus.ModbusError: If the driver still refuses after
+                ``start_retry_s``.
         """
         if coil not in (modbus.coil_abs_move, modbus.coil_position_override):
             raise ValueError(f"0x{coil:04X} does not start a move")
-        self.connection.write(
-            modbus.build_write_coil(self.connection.node, coil)
-        )
+        node = self.connection.node
+        deadline = time.monotonic() + start_retry_s
+        while True:
+            try:
+                self.connection.write(modbus.build_write_coil(node, coil))
+                return
+            except modbus.ModbusError as error:
+                busy = error.code == modbus.exception_device_failure
+                if not busy or time.monotonic() > deadline:
+                    raise
+            if coil != modbus.coil_abs_move:
+                logger.info("%s: move ending, restarting it", self.name)
+            coil = modbus.coil_abs_move
+            time.sleep(start_retry_pause_s)
 
     def stop(self, immediate: bool = False) -> None:
         """Stop the axis; safe to repeat, so it is retried after a drop.

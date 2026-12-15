@@ -41,8 +41,22 @@ coil_on = 0xFF00
 exception_flag = 0x80
 
 
+# Exception code the AiC-D returns for an override coil at rest (bench,
+# 2026-12-15); Modbus calls it "slave device failure".
+exception_device_failure = 4
+
+
 class ModbusError(Exception):
-    """An answer that is malformed, has a bad CRC or is an exception."""
+    """An answer that is malformed, has a bad CRC or is an exception.
+
+    Attributes:
+        code: The Modbus exception code, or None if the answer was not a
+            Modbus exception.
+    """
+
+    def __init__(self, message: str, code: int | None = None) -> None:
+        super().__init__(message)
+        self.code = code
 
 
 def crc16(data: bytes) -> bytes:
@@ -139,7 +153,7 @@ def check_answer(request: bytes, answer: bytes) -> bytes:
     if answer[0] != request[0]:
         raise ModbusError(f"answer from node {answer[0]}")
     if answer[1] == request[1] | exception_flag:
-        raise ModbusError(f"exception code {answer[2]}")
+        raise ModbusError(f"exception code {answer[2]}", code=answer[2])
     if answer[1] != request[1]:
         raise ModbusError(f"answer function 0x{answer[1]:02X}")
     if len(answer) != expected_length(request):

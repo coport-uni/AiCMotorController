@@ -36,6 +36,12 @@ decelerating stop took 0.52-0.60 s, too slow). Pass
 If another program already holds a box, opening it raises `BoxBusy`:
 each box accepts one connection at a time.
 
+A move can end between reading the axis and sending its start command.
+The AiC-D then refuses the start (Modbus exception 4) without doing
+anything, so the driver sends the absolute-move start again for up to
+1 s. A new target that lies behind a running move is fine: the motor
+slows down, reverses and stops at the new target.
+
 ## Drop-outs
 
 One box (SLAN_2) refuses new connections for about 8 s after it has
