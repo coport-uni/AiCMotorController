@@ -1,0 +1,19 @@
+2026-12-15 18:15:05 aic_driver hardware check ['cold', 'warm']
+
+== cold 18:15:05: closed, idle 600 s
+  18:25:05 open x (192.168.1.140): 0.12 s
+  18:25:07 aic_driver.connection INFO 192.168.1.141: connect attempt 1 failed after 2.01 s: timed out
+  18:25:10 aic_driver.connection INFO 192.168.1.141: connect attempt 2 failed after 2.02 s: timed out
+  18:25:12 aic_driver.connection INFO 192.168.1.141: connect attempt 3 failed after 2.00 s: timed out
+  18:25:14 aic_driver.connection INFO 192.168.1.141: connected on attempt 4
+  18:25:14 open z (192.168.1.141): 8.67 s
+  18:25:14 after idle x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:25:14 after idle z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:25:16 [PASS] cold x -> 250: encoder 250, error +0, 1.70 s
+  18:25:16 [PASS] cold z -> 250: encoder 250, error +0, 1.87 s
+  18:25:18 [PASS] cold x -> 0: encoder 0, error +0, 1.78 s
+  18:25:18 [PASS] cold z -> 0: encoder 0, error +0, 1.94 s
+
+== warm 18:25:18: open with keep-alive, idle 600 s
+  18:25:18 start x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:25:18 start z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0

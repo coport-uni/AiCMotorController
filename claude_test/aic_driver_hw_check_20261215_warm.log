@@ -1,0 +1,16 @@
+2026-12-15 18:42:07 aic_driver hardware check ['warm']
+
+== warm 18:42:07: open with keep-alive, idle 540 s
+  18:42:09 start x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:42:09 start z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:51:09 after idle x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:51:09 after idle z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:51:11 [PASS] warm x -> 250: encoder 250, error +0, 1.85 s
+  18:51:11 [PASS] warm z -> 250: encoder 250, error +0, 1.92 s
+  18:51:12 [PASS] warm x -> 0: encoder 0, error +0, 1.80 s
+  18:51:13 [PASS] warm z -> 0: encoder 0, error +0, 1.96 s
+  18:51:13 end x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  18:51:13 end z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+
+warm: PASS
+ALL PASS

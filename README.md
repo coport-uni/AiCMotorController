@@ -206,6 +206,7 @@ a draft of the commands are in the
 | `docs/slan_all/` | The network-to-serial box (sLAN_all): manuals, setup screenshots, package inserts. |
 | `docs/aic_d/` | The motor controller used here (AiC-D series): manuals, CAD drawings, the vendor control library, its register map and the atMotion map report. |
 | `docs/oht_development_plan.md` | What is built next, in which order, and how each step is checked. |
+| `packages/aic_driver/` | Python driver for the motors: moves, stops and status over the network, and it rides out the boxes' short drop-outs by itself. See its [README](packages/aic_driver/README.md). |
 | `docs/aic_mt/` | The network version of the same controller (AiC-MT). Its register numbers differ; kept for reference only. |
 | `utils/` | Vendor Windows programs: SGConfig (set up boxes), COM Redirector (virtual serial port), TestView (send and watch serial data). |
 | `claude_test/` | Test scripts and their logs, including the box-to-box link test. See its [README](claude_test/README.md). |

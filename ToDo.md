@@ -361,4 +361,25 @@ fast one exchange is, before writing `aic_driver`.
 - [x] 4. Position override: find how 0x0008 is read, then extend/shorten x10 -> abs move: new absolute target, 20/20 both; rel move: added to the target
 - [x] 5. 1000 reads timing; 20 reconnects; second connection -> median 61 ms, p95 67-71 ms; 20/20; second connection refused
 - [x] 6. Reconnect after 10 min idle x3 (SLAN_2 #18) -> SLAN_2 7.9-8.8 s every time; follows the box through IP change (.142) and cable/port swap; back on .141
-- [ ] 7. Record results; README index; PR (full runs 16:46-17:06 unwatched; watched rerun 17:18-17:21 all pass)
+- [x] 7. Record results; README index; PR (full runs 16:46-17:06 unwatched; watched rerun 17:18-17:21 all pass) -> PR #22
+
+## 2026-12-15 | Stage 2a: aic_driver with drop-out handling
+
+Target: new package `packages/aic_driver/` (Modbus RTU over TCP to one
+AiC-D through one sLAN_all box, plus a two-axis wrapper), tests under
+`tests/`, a hardware check script in `claude_test/`.
+Method: one connection per box that retries the first connect and every
+reconnect for up to 20 s, re-sends a failed read once after
+reconnecting, reads the monitor at least every 30 s while idle (keep
+alive), and never re-sends a motion command by itself after a drop.
+Soft limits and the coil/register allow list from stage 1 are kept.
+Purpose: the user asked that the driver cope with the SLAN_2 drop-out
+("드라이버가 이런 끊김에 대응할 수 있도록 구성해줘"); SLAN_2 is back on
+.141.
+
+- [x] 1. Package layout, pyproject (Python >=3.10), ruff config
+- [x] 2. Modbus frames (CRC, FC01/03/04/05/16), allow list, unit tests -> 30 tests pass
+- [x] 3. Connection with connect/reconnect retry (20 s), keep-alive, unit tests against a fake server that drops out
+- [x] 4. Axis API: status, move_to (soft limit, override while moving), stop; two-axis wrapper
+- [x] 5. Hardware: 10 min idle, then a driver read and a short move on SLAN_2 succeed without the caller seeing an error; both axes ±1 pulse -> move, cold (10 min closed, .141 reconnect 8.7 s) and warm (9 min open, 0 reconnects) all pass, error 0
+- [x] 6. README index, PR
