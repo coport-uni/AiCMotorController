@@ -470,4 +470,4 @@ target, so a Ctrl-C would not stop the motors.
 - [x] 5. 4b `lerobot-replay` with a generated episode (+10 mm and back on X, then Z; dataset in the scratch folder, English path): exit code 0, encoder peak +500 and final 0 within 1 pulse -> 22:10 PASS (first runs 22:03/22:07 failed on exception 4, fixed)
 - [x] 6. 4c target beyond the soft limit through both paths: both stop at the same position (+40 mm = 2000 pulses) within 1 pulse -> 22:12 PASS, 2000 and 2000
 - [x] 7. 4d Ctrl-C (`KeyboardInterrupt` in the replay's main thread) during 4b: commanded speed 0 within 0.5 s -> 22:15 PASS, 0.14 s
-- [ ] 8. Ruff, unit tests, record results, README rows, PR
+- [x] 8. Ruff, unit tests, record results, README rows, PR -> PR #30 (stacked on #28, #26)
