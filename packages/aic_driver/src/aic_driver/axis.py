@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import time
 from dataclasses import dataclass
+from typing import Callable
 
 from aic_driver import modbus
 from aic_driver.connection import Connection
@@ -154,31 +155,57 @@ class Axis:
                 sent in these cases.
             ConnectionLost: If the box cannot be reached.
         """
+        self.start_move(self.prepare_move(target, profile))
+
+    def prepare_move(self, target: int, profile: Profile = Profile()) -> int:
+        """Load ``target`` (and the profile) without starting the move.
+
+        Split from ``start_move`` so that two axes can be prepared one
+        after the other and then started together. Writing the target
+        register does not change a running move: in stage 1 a new target
+        plus an absolute-move coil sent while moving was ignored, so
+        only the override coil changes it.
+
+        Returns:
+            The coil that starts the move: absolute move at rest, or
+            position override if the axis is already moving.
+
+        Raises:
+            AxisError: As for ``move_to``; nothing is sent then.
+            ConnectionLost: If the box cannot be reached.
+        """
         self.check_target(target)
         if not 0 < profile.start_pps <= profile.max_pps <= self.max_speed_pps:
             raise AxisError(f"{self.name}: profile speed outside the limit")
         now = self.status()
         self._check_ready(now)
         node = self.connection.node
-        target_words = modbus.split32(target)
-        if now.moving:
+        if not now.moving:
             self.connection.write(
-                modbus.build_write_registers(node, target_address, target_words)
+                modbus.build_write_registers(
+                    node, profile_address, profile.registers()
+                )
             )
-            self.connection.write(
-                modbus.build_write_coil(node, modbus.coil_position_override)
-            )
-            return
         self.connection.write(
             modbus.build_write_registers(
-                node, profile_address, profile.registers()
+                node, target_address, modbus.split32(target)
             )
         )
+        if now.moving:
+            return modbus.coil_position_override
+        return modbus.coil_abs_move
+
+    def start_move(self, coil: int) -> None:
+        """Send the start coil returned by ``prepare_move``.
+
+        Raises:
+            ConnectionLost: If the box cannot be reached or the answer
+                was lost; the move may or may not have started.
+        """
+        if coil not in (modbus.coil_abs_move, modbus.coil_position_override):
+            raise ValueError(f"0x{coil:04X} does not start a move")
         self.connection.write(
-            modbus.build_write_registers(node, target_address, target_words)
-        )
-        self.connection.write(
-            modbus.build_write_coil(node, modbus.coil_abs_move)
+            modbus.build_write_coil(self.connection.node, coil)
         )
 
     def stop(self, immediate: bool = False) -> None:
@@ -196,9 +223,20 @@ class Axis:
         )
 
     def wait_settled(
-        self, target: int, timeout_s: float, poll_s: float = 0.05
+        self,
+        target: int,
+        timeout_s: float,
+        poll_s: float = 0.05,
+        on_poll: Callable[[], None] | None = None,
     ) -> Status:
         """Poll until the axis rests at ``target`` with In-position.
+
+        Args:
+            target: The position the axis should rest at.
+            timeout_s: How long to wait.
+            poll_s: Pause between reads.
+            on_poll: Called after every read, for example to feed a
+                watchdog while waiting.
 
         Raises:
             AxisError: On a fault while waiting (the axis is stopped).
@@ -207,6 +245,8 @@ class Axis:
         deadline = time.monotonic() + timeout_s
         while True:
             now = self.status()
+            if on_poll is not None:
+                on_poll()
             if now.fault:
                 self.stop()
                 raise AxisError(f"{self.name}: fault 0x{now.fault:04X}")

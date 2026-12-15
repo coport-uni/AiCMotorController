@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import socket
 import threading
+import time
 
 from aic_driver import modbus
 
@@ -29,9 +30,20 @@ class FakeAiC:
         reads: Number of read requests answered.
         servo_on: Output bit 4.
         emergency: State bit 13.
+        hold_motion: If True, a start coil leaves the axis moving (speed
+            reported, position unchanged) until a stop coil, instead of
+            jumping to the target.
+        moving: True while a held motion runs.
+        answer_delay_s: Pause before every answer, like the 61 ms of
+            the real box.
+        write_times: ``time.monotonic()`` of every write, in order.
     """
 
     def __init__(self) -> None:
+        self.hold_motion = False
+        self.moving = False
+        self.answer_delay_s = 0.0
+        self.write_times: list[float] = []
         self.silent_connections = 0
         self.close_after: int | None = None
         self.position = 0
@@ -89,7 +101,10 @@ class FakeAiC:
                     if self.close_after <= 0:
                         self.close_after = None
                         return
-                client.sendall(self._answer(request))
+                answer = self._answer(request)
+                if self.answer_delay_s:
+                    time.sleep(self.answer_delay_s)
+                client.sendall(answer)
 
     @staticmethod
     def _recv_exact(client: socket.socket, n: int) -> bytes:
@@ -114,12 +129,18 @@ class FakeAiC:
             body = bytes([node, function, len(payload)]) + payload
             return body + modbus.crc16(body)
         self.writes.append(request)
+        self.write_times.append(time.monotonic())
         if function == modbus.write_registers and address == 0x0008:
             w = modbus.words(request[7:-2])
             self.target = modbus.int32(w[0], w[1])
         if function == modbus.write_coil:
             if address in (modbus.coil_abs_move, modbus.coil_position_override):
-                self.position = self.target
+                if self.hold_motion:
+                    self.moving = True
+                else:
+                    self.position = self.target
+            if address in (modbus.coil_slow_stop, modbus.coil_immediate_stop):
+                self.moving = False
             if address == modbus.coil_emergency_stop:
                 self.emergency = True
             if address == modbus.coil_alarm_reset:
@@ -128,6 +149,11 @@ class FakeAiC:
 
     def _monitor(self) -> list[int]:
         pos = modbus.split32(self.position)
-        outputs = (1 << 1) | (int(self.servo_on) << 4)
+        speed = modbus.split32(250 if self.moving else 0)
+        in_position = 0 if self.moving else 1
+        outputs = (in_position << 1) | (int(self.servo_on) << 4)
         state = (1 << 13) if self.emergency else 0
-        return [0, *pos, *pos, 0, 0, 0, 0, 0, 0, state, 0, 0, 0, outputs]
+        return [
+            0, *pos, *pos, *speed, *speed,
+            0, 0, state, 0, 0, 0, outputs,
+        ]  # fmt: skip
