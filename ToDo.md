@@ -416,4 +416,4 @@ before Z starts, so Z starts about 240 ms late.
 - [x] 5. Bench, hands-on: the user pulls the X network cable during a move, then plugs it back: X stops at its last target, no motion after reconnecting, the caller gets `ConnectionLost` -> cable pull skipped by the user; software cut instead (20:04-20:06 watched, relay drops X traffic 10 s / 30 s mid-move): X finished at its last target 1800, no motion after, `ConnectionLost` on the 30 s cut; real cable pull not tested
 - [x] 6. Bench: a second program opens the same boxes while the first holds them: refused with a clear error, the first keeps working -> 19:56 watched: `BoxBusy` after the connect attempt timeout was raised to 3.0 s (Windows reports the refusal after 2.05 s); first kept moving
 - [x] 7. Bench: 30 min of moves with a 10 min pause, both motors, keep-alive on: no unrecovered communication error -> 20:06-20:36 watched: 242 moves at target, no exception, 0 reconnects
-- [ ] 8. Ruff, unit tests, record results, README rows, PR
+- [x] 8. Ruff, unit tests, record results, README rows, PR -> 37 tests, ruff clean, PR #26
