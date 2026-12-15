@@ -383,3 +383,16 @@ Purpose: the user asked that the driver cope with the SLAN_2 drop-out
 - [x] 4. Axis API: status, move_to (soft limit, override while moving), stop; two-axis wrapper
 - [x] 5. Hardware: 10 min idle, then a driver read and a short move on SLAN_2 succeed without the caller seeing an error; both axes ±1 pulse -> move, cold (10 min closed, .141 reconnect 8.7 s) and warm (9 min open, 0 reconnects) all pass, error 0
 - [x] 6. README index, PR
+
+## 2026-12-15 | Stage 2b: rest of the aic_driver pass criteria (not started)
+
+Target: `packages/aic_driver/` and a claude_test bench script.
+Method: the stage 2 rows of `docs/oht_development_plan.md` that PR #24
+did not test. Start only after the user asks for it.
+Purpose: finish stage 2 before the LeRobot plugin (stage 3).
+
+- [ ] 1. Both axes start within 50 ms of each other (20 round trips, ±1 pulse)
+- [ ] 2. Caller stops sending commands: decelerating stop within 0.5 s
+- [ ] 3. Network cable pulled during a move: stops at the last target, no motion after reconnecting (hands-on: the user pulls the cable)
+- [ ] 4. A second program is refused while the first holds the motors
+- [ ] 5. 30 min of motion with a 10 min pause: no unrecovered error
