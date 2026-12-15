@@ -364,6 +364,10 @@ read about every 0.17 s. Logs:
 | 2 | +500 | +500 | +500 (1.000 turn) | 0 | ≈ 2.7 s |
 | 2 | −500 | −500 | −500 | 0 | ≈ 2.7 s |
 
+A second run of both motors later the same day gave the same result
+(logs `aic_d_one_rev_test_20261215_motor{1,2}_run2.log` in
+`claude_test/`).
+
 What this settles:
 
 - The drivers accept FC16 and FC05 writes; each answer echoes the

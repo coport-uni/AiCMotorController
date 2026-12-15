@@ -309,3 +309,13 @@ first TCP connect timed out during the motion test, and the user saw "2번
 - [x] 2. Reproduce after 90 s idle and record SLAN_2's MAC at each failed ping (IP conflict?) → not reproduced after 90 s or 300 s idle (20/20, 30/30), MAC always 00-05-F4-06-76-18; SGConfig (user screenshot): same mask/gateway/firmware, distinct MACs. sLAN manual p.25: IP conflict is the most common cause; check by unplugging the box and pinging, and by trying another hub port
 - [x] 3. Move the diagnostic script into claude_test/ with a README row; report the likely cause and the fix to try → `claude_test/slan2_idle_check.ps1` + two logs
 - [ ] 4. With the user: unplug SLAN_2 and ping .141 (IP conflict test); ask whether SGConfig changes or reboots happened at the two drop-outs
+
+## 2026-12-15 | Rerun the one-revolution test on both motors
+
+Same script and move as the earlier entry (issue #16), at the user's
+request ("지금 다시 모터 기동을 테스트해볼래?"), user at the bench as in the
+first motion run.
+
+- [x] 1. Motor 1 (192.168.1.140) → ALL PASS, ±500, error 0; log `claude_test/aic_d_one_rev_test_20261215_motor1_run2.log`
+- [x] 2. Motor 2 (192.168.1.141) → ALL PASS, ±500, error 0, connected on the first try; log `..._motor2_run2.log`
+- [x] 3. Record in claude_test/README.md and the map; commit
