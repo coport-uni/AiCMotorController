@@ -471,3 +471,30 @@ target, so a Ctrl-C would not stop the motors.
 - [x] 6. 4c target beyond the soft limit through both paths: both stop at the same position (+40 mm = 2000 pulses) within 1 pulse -> 22:12 PASS, 2000 and 2000
 - [x] 7. 4d Ctrl-C (`KeyboardInterrupt` in the replay's main thread) during 4b: commanded speed 0 within 0.5 s -> 22:15 PASS, 0.14 s
 - [x] 8. Ruff, unit tests, record results, README rows, PR -> PR #30 (stacked on #28, #26)
+
+## 2026-12-15 | Stage 4 follow-up: 20 Hz control, real Ctrl-C, 4c on Z and minus
+
+Target: `packages/aic_driver/` (`connection.py`, `axis.py`,
+`two_axis.py`), `packages/lerobot_robot_aic_oht/` (`aic_oht.py`),
+unit tests, `claude_test/` timing probe and `aic_oht_stage4_check.py`,
+results in `docs/OHT_development_plan.md`.
+User asked: "컨트롤 C 모방할 수는 없나? 제어주기는 어떻게 개선할 수
+있을까? 20HZ 정도는 해야할 것 같은데, 4c on Z and minus".
+Purpose: stage 4 replay ran at about 3 Hz (`send_action` mean 285 ms,
+observe 64 ms); keyboard and gamepad control (stage 5, 6) need about
+20 Hz. 4d used `_thread.interrupt_main()`, not a console Ctrl-C. 4c
+covered only X in the + direction.
+Branch: cut from `feat/aic-oht-stage4` (PR #30, stacked on #28, #26).
+Findings: one exchange takes about 61 ms, but the bytes on the wire at
+115200 bps take about 4 ms; 20 Hz leaves 50 ms per frame, so a frame
+that waits for even one 61 ms answer cannot reach 20 Hz.
+
+- [ ] 0. Deferred from stage 2b: real cable pull, then merge PR #26, #28, #30
+- [ ] 1. Read-only timing probe (no motion): split one exchange into PC send -> first answer byte -> last byte; compare short and long answers, ping time, and the AiC response wait time 0x1453 (code 2, unknown unit) and the sLAN Latency/Nodelay settings (now 0 / off); record where the 61 ms goes
+- [ ] 2. If a setting is the cause: propose the change to the user with its rollback value before writing any setting (sLAN in SGConfig, or AiC 0x1453); remeasure
+- [ ] 3. Cut exchanges per frame: no status read in `prepare_move` (use the status the cycle already read), profile written once at connect and not per move, no target write when the target is unchanged
+- [ ] 4. Background bus cycle per box: a thread reads status and, when the latest target changed, writes target + start coil; `send_action` only stores the target and `get_observation` returns the last status, so the LeRobot loop does not wait on the bus; watchdog and interrupt stop keep working; unit tests with the fake box
+- [ ] 5. Bench (watched): 4b replay recorded at 20 fps; pass = loop rate >= 19 Hz, encoder peak and final within 1 pulse, record the per-axis update rate
+- [ ] 6. Real Ctrl-C: run the replay in its own console and send a console `CTRL_C_EVENT` to it (`AttachConsole` + `GenerateConsoleCtrlEvent`) during a move; pass = commanded speed 0 within 0.5 s, exit without a traceback loop; then one run with the user pressing Ctrl-C in a terminal
+- [ ] 7. 4c on Z+, X- and Z- through both paths (API and replay): both stop at the soft limit (+/-2000 pulses) within 1 pulse
+- [ ] 8. Rerun the stage 2b sync and watchdog checks and 4a-4d; ruff, unit tests, record results, README rows, PR
