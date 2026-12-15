@@ -417,3 +417,30 @@ before Z starts, so Z starts about 240 ms late.
 - [x] 6. Bench: a second program opens the same boxes while the first holds them: refused with a clear error, the first keeps working -> 19:56 watched: `BoxBusy` after the connect attempt timeout was raised to 3.0 s (Windows reports the refusal after 2.05 s); first kept moving
 - [x] 7. Bench: 30 min of moves with a 10 min pause, both motors, keep-alive on: no unrecovered communication error -> 20:06-20:36 watched: 242 moves at target, no exception, 0 reconnects
 - [x] 8. Ruff, unit tests, record results, README rows, PR -> 37 tests, ruff clean, PR #26
+
+## 2026-12-15 | Stage 3: `aic_oht` LeRobot robot plugin
+
+Target: new `packages/lerobot_robot_aic_oht/` (config and `Robot`
+class on top of `aic_driver.TwoAxis`), unit tests with the fake box,
+new `claude_test/aic_oht_stage3_check.py` and its logs, results in
+`docs/oht_development_plan.md`.
+Method: stage 3 rows of the plan. Same layout as
+`lerobot_robot_ur7e` in coport-uni/LerobotUR7eAgent (distribution
+name `lerobot_robot_*`, `RobotConfig.register_subclass`, LeRobot
+0.7.0). Actions and observations `x.pos`, `z.pos` in mm, 1 mm = 50
+pulses until the mechanism exists. User asked: "리얼 케이블 풀을
+생략하고 다음단계로 진행해줘. 나중에 한번에 테스트해보자".
+Purpose: LeRobot can read and command the OHT, before stage 4
+(motion through LeRobot commands).
+Branch: cut from `feat/aic-driver-stage2b` (PR #26 stays open until
+the real cable pull is done, stage 2b item 5).
+
+- [ ] 0. Deferred from stage 2b: real cable pull during a move, to run with the next bench session; then merge PR #26
+- [x] 1. Install `lerobot==0.7.0` in a Python 3.12 venv on this PC; read the installed `Robot`, `RobotConfig` and plugin discovery code before writing (LeRobot is new here) -> user asked for a submodule ("/external 에 lerobot을 서브모듈로 놓고 oht도 패키지 개념으로 진행해줘"): `external/lerobot` at v0.7.0, installed editable in `.venv`
+- [x] 2. Write the package: config (`x_ip`, `z_ip`, mm soft limits, largest step per action, largest start error), robot (`connect`, `disconnect`, `get_observation`, `send_action` with the limits; uses `TwoAxis` and its watchdog) -> `packages/lerobot_robot_aic_oht` (`AicOHT`, `AicOHTConfig`; OHT in capitals per the user, module names lowercase); plan doc renamed to `docs/OHT_development_plan.md`
+- [x] 3. Unit tests with the fake box: registration, observation in mm, a step clamped, a first target too far refused with nothing sent -> 10 tests pass
+- [x] 4. Bench: a LeRobot command accepts `--robot.type=aic_oht` with LeRobot unmodified; encoder change 0 -> 21:18 watched: `lerobot-calibrate` exit 0, encoder change 0
+- [x] 5. Bench: `connect()` and 60 s of observation: encoder change 0 -> 266 observations all equal, encoder change 0
+- [x] 6. Bench: move +10 mm and back through `send_action`; observation at rest matches the encoder within 1 pulse (10.00 mm = 500 pulses) -> X and Z: observation = encoder exactly (500, 0)
+- [x] 7. Bench: first target too far from the current position: refused, encoder change 0 -> 20 mm refused with `StartPoseError`, encoder change 0
+- [ ] 8. Ruff, unit tests, record results, README rows, PR
