@@ -443,4 +443,4 @@ the real cable pull is done, stage 2b item 5).
 - [x] 5. Bench: `connect()` and 60 s of observation: encoder change 0 -> 266 observations all equal, encoder change 0
 - [x] 6. Bench: move +10 mm and back through `send_action`; observation at rest matches the encoder within 1 pulse (10.00 mm = 500 pulses) -> X and Z: observation = encoder exactly (500, 0)
 - [x] 7. Bench: first target too far from the current position: refused, encoder change 0 -> 20 mm refused with `StartPoseError`, encoder change 0
-- [ ] 8. Ruff, unit tests, record results, README rows, PR
+- [x] 8. Ruff, unit tests, record results, README rows, PR -> PR #28 (stacked on #26)
