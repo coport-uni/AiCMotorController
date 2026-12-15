@@ -246,7 +246,7 @@ the superseded first entry.
 - [x] 2. Add its row to `claude_test/README.md` (marked not run on hardware)
 - [x] 3. README.md: AiC-D section (map link, servo on by default, EMG keeps servo on, no brake), status table
 - [x] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main → bdaa1d2, PR #11 merged as 45bb399, #10 closed, local main updated
-- [ ] 5. Keep the probe and its README row uncommitted until the bench run
+- [x] 5. Keep the probe and its README row uncommitted until the bench run → bench run 2026-12-15, see entry below
 
 ## 2026-12-11 | Explain the register terms in README in plain words
 
@@ -256,4 +256,18 @@ hook flagged `0x0011`, `0x03E7` as unexplained jargon (shared §2 Project
 README). Part of issue #13.
 
 - [x] 1. Explain hex addresses and "coil" before the list; spell out the 0x03E7 block
-- [ ] 2. Branch, commit, PR, merge
+- [x] 2. Branch, commit, PR, merge → PR #14 merged as a5e24d1
+
+## 2026-12-15 | First read-only contact with both AiC-D drivers
+
+Target: motor 1 on sLAN 192.168.1.140, motor 2 on sLAN 192.168.1.141,
+node 1 each, I/O cable unplugged. Method: run
+`claude_test/aic_d_readonly_probe.py` (FC01/03/04 reads only, cannot
+move the motor), keep both logs, record the results in the map and
+README, then commit the probe (now verified on hardware). Requested by
+the user on 2026-12-15 ("저번에 테스트해봤던 프로토콜로 실제 모터와
+통신해보자"), user at the bench. Issue #13.
+
+- [x] 1. Run the probe on motor 1 and motor 2 → both 9/9 reads, exit 0; logs `claude_test/aic_d_readonly_probe_20261215_motor{1,2}.log`
+- [x] 2. Record results: map "Bench results 2026-12-15", README servo note and status, claude_test/README rows
+- [x] 3. Branch, commit probe + logs + docs, PR → branch `test/aic-d-readonly-bench`

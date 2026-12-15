@@ -147,19 +147,18 @@ turning it on makes the controller act.
   ("servo on") whenever the Servo On/Off input pin is not active
   (manual §9.1.2.12). There is no "servo on" command, only ways to
   switch it off: that input pin, or the "Servo Off" setting (bit 5 of
-  0x138A). Whether an unwired pin counts as active depends on the pin's
-  level setting (bit 5 of 0x1389), whose factory value the manual does
-  not give: the first read on the bench shows it, and so does the
-  orange SERVO lamp on the controller.
+  0x138A). Our two controllers come set so that an unwired pin is
+  inactive (bit 5 of 0x1389 = 1): with the I/O cable unplugged, both
+  report the servo on (bench read, 2026-12-15).
 - **No brake.** The motor used here (Ai-M-56LA) has no brake, so
   switching the servo off lets a hanging load fall. To stop in an
   emergency use the emergency-stop command (0x000B): it stops at once
   and keeps the motor powered.
 
 > [!NOTE]
-> The map has not been checked on a real controller yet. The first
-> check only reads values and cannot move the motor; the plan is at the
-> end of the map.
+> Reading works on both real controllers (2026-12-15): every value
+> came back and made sense. Commands that move the motor or change a
+> setting have not been tried yet.
 
 ## What is in the setup
 
@@ -179,7 +178,7 @@ turning it on makes the controller act.
 | PC finds both boxes on the network | Done |
 | Two boxes talk to each other over the RS-485 cable | Verified on 2026-12-11: [passing log](claude_test/slan_rs485_link_test_20261211_run5_args.log) |
 | Register map of the motor controller | Done from vendor sources: [map](docs/aic_d/aic_d_modbus_map.md) |
-| PC reads the motor controller through a box (read only) | Waiting for the controller to arrive |
+| PC reads the motor controller through a box (read only) | Verified on 2026-12-15 on both controllers (`192.168.1.140`, `192.168.1.141`): [results](docs/aic_d/aic_d_modbus_map.md#bench-results-2026-12-15) |
 | PC moves the motor through a box | Not started |
 
 ## Repository layout
