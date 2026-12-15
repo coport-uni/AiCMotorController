@@ -5,8 +5,9 @@ driver AiC-D-56LA + motor Ai-M-56LA). The vendor's communication manual
 is not public, so the map is assembled from the vendor's own tools and
 library.
 
-**Reads were checked on two real drivers on 2026-12-15; no write has
-been tried yet.** See [Bench results](#bench-results-2026-12-15). The
+**Checked on two real drivers on 2026-12-15: the reads, and a relative
+move (profile 0x0002–0x0007, distance 0x0008, coil 0x0012).** Other
+writes have not been tried yet. See [Bench results](#bench-results-2026-12-15). The
 "HW" column turns to ✅ only after a read or write on the bench with the
 operator present (shared CLAUDE.md §5.1).
 
@@ -56,7 +57,7 @@ register 0x03F0 on, so it is no longer used here.
 | 0x000F | Run / jog CW (continuous) | Run CW | `ContPulseCW` | A M D | |
 | 0x0010 | Run / jog CCW (continuous) | Run CCW | `ContPulseCCW` | A M D | |
 | 0x0011 | Move to absolute position (holding 0x0008) | Go ABS Position | `ABSMove` | A M D | |
-| 0x0012 | Move by relative position (holding 0x0008) | Go Relative Position | `INCMove` | A M D | |
+| 0x0012 | Move by relative position (holding 0x0008) | Go Relative Position | `INCMove` | A M D | ✅ |
 | 0x0013 | Start index mode | Start Index Mode | `IndexModeRun` | A D | |
 | 0x0014 | Start program mode | Start Program Mode | — | A M | |
 | 0x0015 | Start home search | Home Search | `HomeModeRun` | A M D | |
@@ -312,8 +313,8 @@ value makes sense. Never write 0x14BA or 0x14BB.
 
 ## Bench results 2026-12-15
 
-Two AiC-D-56LA drivers, node 1 each, one per sLAN_all (192.168.1.140 and
-192.168.1.141, port 4001), motors idle, **I/O cable not connected**
+Two AiC-D-56LA drivers, node 1 each, one per sLAN_all (motor 1 on
+SLAN_1 at 192.168.1.140, motor 2 on SLAN_2 at 192.168.1.141, port 4001), motors idle, **I/O cable not connected**
 (only power, motor and RS-485), run by
 [claude_test/aic_d_readonly_probe.py](../../claude_test/aic_d_readonly_probe.py).
 Both answered all 9 reads with valid CRC and gave identical values (two
@@ -343,3 +344,38 @@ What this settles:
 - **Firmware 180508A5** is older than the 2019 DLL; whether it supports
   override coil 0x001C (open point 2) is still to be tried.
 - Reads cannot tell the two drivers apart: their values are identical.
+
+### First motion: one revolution and back
+
+Same setup. The user approved the run ("좋아 1,2 번 순서대로 기동해줘")
+in answer to the question whether the axes were clear and the operator
+at the bench, and saw both motors turn ("둘다 움직이긴하네"). Run by
+[claude_test/aic_d_one_rev_test.py](../../claude_test/aic_d_one_rev_test.py):
+FC16 0x0002 ×6 (start 100 pps, max 250 pps, accel 200 ms, decel 200 ms),
+FC16 0x0008 ×2 (distance), FC05 0x0012 `FF00`, then the monitor block
+read about every 0.17 s. Logs:
+[motor 1](../../claude_test/aic_d_one_rev_test_20261215_motor1.log),
+[motor 2](../../claude_test/aic_d_one_rev_test_20261215_motor2.log).
+
+| Motor | Move | Commanded (0x03E8) | Encoder (0x03EA) | Error | Time to in-position |
+|---|---|---|---|---|---|
+| 1 | +500 | +500 | +500 (1.000 turn) | 0 | ≈ 2.7 s |
+| 1 | −500 | −500 | −500 | 0 | ≈ 2.7 s |
+| 2 | +500 | +500 | +500 (1.000 turn) | 0 | ≈ 2.7 s |
+| 2 | −500 | −500 | −500 | 0 | ≈ 2.7 s |
+
+What this settles:
+
+- The drivers accept FC16 and FC05 writes; each answer echoes the
+  request header, as Modbus specifies.
+- The distance is a signed 32-bit value, high word first: −500 was sent
+  as `FF FF FE 0C` and moved backwards.
+- **The encoder sees the turn:** 0x03EA follows 0x03E8 with a lag of
+  about 15 pulses at 250 pps and ends exactly on the target, and 500
+  encoder pulses are one revolution at the factory resolution.
+- 0x03F6 bit 1 (In-position) drops when the move starts and comes back
+  about 0.5 s after the commanded position reaches the target, once the
+  encoder has settled. No alarm bit was set at any time.
+- 0x03EE (actual speed) is noisy at this speed (140–316 pps while the
+  command is a steady 249 pps); use positions, not speeds, to judge a
+  move.

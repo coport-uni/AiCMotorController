@@ -271,3 +271,27 @@ the user on 2026-12-15 ("저번에 테스트해봤던 프로토콜로 실제 모
 - [x] 1. Run the probe on motor 1 and motor 2 → both 9/9 reads, exit 0; logs `claude_test/aic_d_readonly_probe_20261215_motor{1,2}.log`
 - [x] 2. Record results: map "Bench results 2026-12-15", README servo note and status, claude_test/README rows
 - [x] 3. Branch, commit probe + logs + docs, PR → branch `test/aic-d-readonly-bench`
+
+## 2026-12-15 | Turn both AiC-D motors one revolution and check the encoder
+
+Target: motor 1 (sLAN 192.168.1.140) and motor 2 (sLAN 192.168.1.141),
+node 1 each. Method: new `claude_test/aic_d_one_rev_test.py`: check no
+alarm and servo on, write speed/accel (holding 0x0002–0x0007) and the
+move distance (0x0008), send the relative-move coil 0x0012, poll the
+monitor block until the move ends, then compare the commanded position
+(0x03E8) with the encoder position (0x03EA). +500 pulses (one turn at
+500 PPR) at 250 pps, then −500 back. Writes only to 0x0002–0x0009 and
+coils 0x0012/0x0016/0x0017; distance capped at ±2000, speed at 500 pps;
+any alarm, timeout or Ctrl+C sends a decelerating stop. The motion run
+needs the operator at the bench and the axis clear (§5.1).
+Purpose: first motion, and proof that the driver sees the turn.
+Requested by the user on 2026-12-15 ("지금 2개의 모터 모두 한 바퀴
+이동하는 것을 해보자. 실제드라이버 상으로 한바귀 기동한 것이
+감지되는지?도 확인해줘"). Issue #16. Mid-task the user fixed the
+addresses: SLAN_1 + motor 1 = 192.168.1.140, SLAN_2 + motor 2 =
+192.168.1.141; README and map updated to match (old logs keep .123).
+
+- [x] 1. Write the script; ruff; offline test against a fake driver → dry run, limits refused, simulated move PASS, 2 % encoder error FAIL, alarm → stop
+- [x] 2. Confirm with the operator: axis clear, at the bench → user: "좋아 1,2 번 순서대로 기동해줘"
+- [x] 3. Run on motor 1, then motor 2; keep logs → both ALL PASS, encoder ±500 = commanded, error 0; motor 2's first attempt timed out at TCP connect (nothing sent), retry passed; user saw both turn ("둘다 움직이긴하네")
+- [x] 4. Record results (map HW column, README status, claude_test index); commit, PR

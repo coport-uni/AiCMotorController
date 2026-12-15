@@ -1,0 +1,48 @@
+﻿Target 192.168.1.140:4001 node 1, profile start=100 max=250 pps acc=200 dec=200 ms, moves=[(500, 'forward'), (-500, 'back')]
+
+== move forward +500 pulses ==
+  before: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  write profile 0x0002-0x0007: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write distance 500: req=01 10 00 08 00 02 04 00 00 01 f4 f2 1e rsp=01 10 00 08 00 02 c0 0a ok
+  write relative move (forward): req=01 05 00 12 ff 00 2c 3f rsp=01 05 00 12 ff 00 2c 3f ok
+   0.17s cmd=    17 enc=     8 cmd_spd= 185 enc_spd= 158 rpm= 19 state=0x0000 limits=0x0000 out=0x0010
+   0.39s cmd=    55 enc=    40 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.56s cmd=   111 enc=    96 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   0.73s cmd=   152 enc=   137 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.89s cmd=   193 enc=   178 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.05s cmd=   234 enc=   219 cmd_spd= 249 enc_spd= 316 rpm= 38 state=0x0000 limits=0x0000 out=0x0010
+   1.22s cmd=   276 enc=   260 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.39s cmd=   317 enc=   301 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.55s cmd=   359 enc=   344 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.72s cmd=   400 enc=   385 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.88s cmd=   441 enc=   426 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.05s cmd=   481 enc=   466 cmd_spd= 201 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.22s cmd=   500 enc=   495 cmd_spd=   0 enc_spd=  66 rpm=  8 state=0x0000 limits=0x0000 out=0x0010
+   2.38s cmd=   500 enc=   499 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   2.55s cmd=   500 enc=   499 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.72s cmd=   500 enc=   500 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] forward: commanded +500, encoder +500 (+1.000 turn), error +0
+
+== move back -500 pulses ==
+  before: cmd=   500 enc=   500 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  write profile 0x0002-0x0007: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write distance -500: req=01 10 00 08 00 02 04 ff ff fe 0c b2 48 rsp=01 10 00 08 00 02 c0 0a ok
+  write relative move (back): req=01 05 00 12 ff 00 2c 3f rsp=01 05 00 12 ff 00 2c 3f ok
+   0.18s cmd=   482 enc=   490 cmd_spd= 188 enc_spd= 149 rpm= 18 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   442 enc=   456 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   401 enc=   416 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   359 enc=   374 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   318 enc=   332 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   277 enc=   292 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   236 enc=   250 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=   193 enc=   208 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=   152 enc=   167 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=   110 enc=   125 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=    69 enc=    83 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=    28 enc=    42 cmd_spd= 231 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=     0 enc=     8 cmd_spd=   0 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   2.51s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.68s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] back: commanded -500, encoder -500 (-1.000 turn), error +0
+ALL PASS

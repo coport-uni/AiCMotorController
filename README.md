@@ -21,7 +21,9 @@ ALL PASS
 ```
 
 *(shortened; the full output is in
-[claude_test/slan_rs485_link_test_20261211_run5_args.log](claude_test/slan_rs485_link_test_20261211_run5_args.log))*
+[claude_test/slan_rs485_link_test_20261211_run5_args.log](claude_test/slan_rs485_link_test_20261211_run5_args.log).
+That run was on 2026-12-11, before `SLAN_2` got its fixed address, so
+it shows `192.168.1.123`; see [Fixed addresses](#fixed-addresses).)*
 
 > [!WARNING]
 > **Wire RS-485 straight: + to +, − to −. Do not cross the wires.**
@@ -47,12 +49,22 @@ cd AiCMotorController
 
 # 3. Check that the two boxes talk over the serial cable
 #    (put your two IP addresses from step 2; needs no extra Python packages)
-python claude_test\slan_rs485_link_test.py 192.168.1.140 192.168.1.123
+python claude_test\slan_rs485_link_test.py 192.168.1.140 192.168.1.141
 ```
 
 Step 3 should end with `ALL PASS`. If every byte arrives changed (for
 example `first_mismatch=0`), the + and − wires are crossed: see
 [Wiring](#wiring).
+
+## Fixed addresses
+
+Each box drives one motor controller and keeps a fixed IP address.
+Scripts take these addresses as arguments.
+
+| Box | Motor controller | IP address | Port |
+|---|---|---|---|
+| `SLAN_1` | Motor 1 (AiC-D-56LA, ID 1) | `192.168.1.140` | 4001 |
+| `SLAN_2` | Motor 2 (AiC-D-56LA, ID 1) | `192.168.1.141` | 4001 |
 
 ## Wiring
 
@@ -156,9 +168,10 @@ turning it on makes the controller act.
   and keeps the motor powered.
 
 > [!NOTE]
-> Reading works on both real controllers (2026-12-15): every value
-> came back and made sense. Commands that move the motor or change a
-> setting have not been tried yet.
+> Checked on both real controllers on 2026-12-15: reading works, and a
+> slow one-turn move there and back lands exactly on target. Other
+> commands (continuous run, home search, settings) have not been tried
+> yet.
 
 ## What is in the setup
 
@@ -179,7 +192,7 @@ turning it on makes the controller act.
 | Two boxes talk to each other over the RS-485 cable | Verified on 2026-12-11: [passing log](claude_test/slan_rs485_link_test_20261211_run5_args.log) |
 | Register map of the motor controller | Done from vendor sources: [map](docs/aic_d/aic_d_modbus_map.md) |
 | PC reads the motor controller through a box (read only) | Verified on 2026-12-15 on both controllers (`192.168.1.140`, `192.168.1.141`): [results](docs/aic_d/aic_d_modbus_map.md#bench-results-2026-12-15) |
-| PC moves the motor through a box | Not started |
+| PC moves the motor through a box | Verified on 2026-12-15: both motors turned one revolution and back, and each controller's encoder counted exactly one turn ([results](docs/aic_d/aic_d_modbus_map.md#first-motion-one-revolution-and-back)) |
 
 ## Repository layout
 
