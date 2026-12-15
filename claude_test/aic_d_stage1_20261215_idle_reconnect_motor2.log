@@ -1,0 +1,12 @@
+2026-12-15 17:21:20 idle-reconnect on 192.168.1.141:4001 node 1
+  17:21:21 try 1: 0.17 s
+  idle 600 s
+  arp before try: 192.168.1.141         00-05-f4-06-76-18     悼利
+    connect failed after 2.01 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     悼利
+    connect failed after 4.55 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     悼利
+    connect failed after 7.09 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     悼利
+  17:31:29 try 2: 8.81 s
+  idle 600 s

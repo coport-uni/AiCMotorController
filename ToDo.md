@@ -360,5 +360,5 @@ fast one exchange is, before writing `aic_driver`.
 - [x] 3. 20 chained absolute moves; new absolute move while moving -> errors 0; driver keeps the first target
 - [x] 4. Position override: find how 0x0008 is read, then extend/shorten x10 -> abs move: new absolute target, 20/20 both; rel move: added to the target
 - [x] 5. 1000 reads timing; 20 reconnects; second connection -> median 61 ms, p95 67-71 ms; 20/20; second connection refused
-- [ ] 6. Reconnect after 10 min idle x3 (SLAN_2 #18)
+- [x] 6. Reconnect after 10 min idle x3 (SLAN_2 #18) -> SLAN_2 7.9-8.8 s every time; follows the box through IP change (.142) and cable/port swap; back on .141
 - [ ] 7. Record results; README index; PR (full runs 16:46-17:06 unwatched; watched rerun 17:18-17:21 all pass)
