@@ -1,0 +1,41 @@
+2026-12-15 21:18:42 aic_oht stage 3 check ['type', 'observe', 'move', 'refuse']
+
+== type 21:18:42: lerobot-calibrate --robot.type=aic_oht
+  21:18:51 encoders before: x 0, z 0
+  21:18:51 running: --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=bench
+  21:18:57 |            'watchdog_s': 0.25,
+  21:18:57 |            'x_ip': '192.168.1.140',
+  21:18:57 |            'x_port': 4001,
+  21:18:57 |            'z_ip': '192.168.1.141',
+  21:18:57 |            'z_port': 4001},
+  21:18:57 |  'teleop': None}
+  21:18:57 | INFO 2026-12-15 21:18:56 \aic_oht.py:117 bench AicOHT connected at {'x': 0.0, 'z': 0.0}
+  21:18:57 | INFO 2026-12-15 21:18:56 \aic_oht.py:140 bench AicOHT disconnected
+  21:18:57 encoders after: x 0, z 0
+  21:18:57 [PASS] exit code 0; encoder change x +0, z +0
+
+== observe 21:18:57: connect() and 60 s of get_observation()
+  21:18:58 encoders before: x 0, z 0
+  21:18:59 first observation {'x.pos': 0.0, 'z.pos': 0.0}
+  21:20:00 encoders after: x 0, z 0
+  21:20:00 [PASS] 266 observations, 0 differed from the first; encoder change x +0, z +0
+
+== move 21:20:00: send_action x then z to +10 mm and back
+  21:20:01 encoders before: x 0, z 0
+  21:20:06 [PASS] x -> +10 mm: sent {'x.pos': 10.0, 'z.pos': 0.0}, observation {'x.pos': 10.0, 'z.pos': 0.0}, encoder x 500 z 0
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+  21:20:09 [PASS] x -> +0 mm: sent {'x.pos': 0.0, 'z.pos': 0.0}, observation {'x.pos': 0.0, 'z.pos': 0.0}, encoder x 0 z 0
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+  21:20:13 [PASS] z -> +10 mm: sent {'x.pos': 0.0, 'z.pos': 10.0}, observation {'x.pos': 0.0, 'z.pos': 10.0}, encoder x 0 z 500
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+  21:20:16 [PASS] z -> +0 mm: sent {'x.pos': 0.0, 'z.pos': 0.0}, observation {'x.pos': 0.0, 'z.pos': 0.0}, encoder x 0 z 0
+  21:20:17 encoders after: x 0, z 0
+
+== refuse 21:20:17: first action 20 mm away
+  21:20:18 encoders before: x 0, z 0
+  21:20:19 StartPoseError: first x.pos target 20.00 mm is 20.00 mm from the measured 0.00 mm (limit 10.00 mm); nothing sent
+  21:20:21 encoders after: x 0, z 0
+  21:20:21 [PASS] refused: True; encoder change x +0, z +0
+
+type: PASS, observe: PASS, move: PASS, refuse: PASS
+ALL PASS
