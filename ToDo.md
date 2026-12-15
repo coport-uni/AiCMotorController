@@ -295,3 +295,17 @@ addresses: SLAN_1 + motor 1 = 192.168.1.140, SLAN_2 + motor 2 =
 - [x] 2. Confirm with the operator: axis clear, at the bench → user: "좋아 1,2 번 순서대로 기동해줘"
 - [x] 3. Run on motor 1, then motor 2; keep logs → both ALL PASS, encoder ±500 = commanded, error 0; motor 2's first attempt timed out at TCP connect (nothing sent), retry passed; user saw both turn ("둘다 움직이긴하네")
 - [x] 4. Record results (map HW column, README status, claude_test index); commit, PR
+
+## 2026-12-15 | Find why SLAN_2 (192.168.1.141) misses the first connection
+
+Target: SLAN_2 at 192.168.1.141 (motor 2). Method: network reads only
+(ping, ARP/neighbor table, tracert, TCP connect), compared with SLAN_1 at
+192.168.1.140; nothing is sent to the motor drivers. Purpose: motor 2's
+first TCP connect timed out during the motion test, and the user saw "2번
+은 처음이 안된" before. Requested by the user on 2026-12-15 ("일단 원인을
+파악해보고").
+
+- [x] 1. Compare routes and reachability → same subnet, one hop; SLAN_1 always answers; SLAN_2 misses the first ~7 pings (~10 s) after idle, then stays up
+- [x] 2. Reproduce after 90 s idle and record SLAN_2's MAC at each failed ping (IP conflict?) → not reproduced after 90 s or 300 s idle (20/20, 30/30), MAC always 00-05-F4-06-76-18; SGConfig (user screenshot): same mask/gateway/firmware, distinct MACs. sLAN manual p.25: IP conflict is the most common cause; check by unplugging the box and pinging, and by trying another hub port
+- [x] 3. Move the diagnostic script into claude_test/ with a README row; report the likely cause and the fix to try → `claude_test/slan2_idle_check.ps1` + two logs
+- [ ] 4. With the user: unplug SLAN_2 and ping .141 (IP conflict test); ask whether SGConfig changes or reboots happened at the two drop-outs
