@@ -319,3 +319,26 @@ first motion run.
 - [x] 1. Motor 1 (192.168.1.140) → ALL PASS, ±500, error 0; log `claude_test/aic_d_one_rev_test_20261215_motor1_run2.log`
 - [x] 2. Motor 2 (192.168.1.141) → ALL PASS, ±500, error 0, connected on the first try; log `..._motor2_run2.log`
 - [x] 3. Record in claude_test/README.md and the map; commit
+
+Note (2026-12-15): the SLAN_2 drop-out (#18) came back at about 16:37,
+after 18 min idle and with no settings change, so the "reboot after a
+settings change" explanation does not hold. #18 stays open.
+
+## 2026-12-15 | Write the OHT development plan (SSH keyboard first)
+
+Target: new `docs/oht_development_plan.md`, a link in README.md, and
+corrections of wrong times in claude_test/README.md.
+Method: keyboard over SSH before the gamepad; a stage between the Robot
+plugin and the keyboard that moves the motors through LeRobot commands
+and checks the encoder; Claude runs the unloaded stages itself and
+verifies by encoder; Quick Start draft for SSH keyboard control.
+Purpose: an agreed order of work and pass criteria before writing the
+driver.
+Requested by the user on 2026-12-15 ("3,4 번 사이에 lerobot robot
+커맨드로도 모터가 움직이는 것을 인코더로 감지하는 단계를 추가해줘. ...
+이에 맞게 계획서를 다시 작성해줘").
+
+- [x] 1. Check the reference project (UR7e keyboard plugin, A/B/C checks) and LeRobot 0.7.0 commands
+- [x] 2. Check that a Linux container on this PC reaches both boxes -> yes; `claude_test/slan_tcp_open_check.py`
+- [x] 3. Write the plan; link it from README; correct the wrong times
+- [ ] 4. User reviews the plan; merge
