@@ -400,6 +400,12 @@ motors move with no noise or anything unusual. A second watched
 rerun (19:10-19:16) repeated the override probe, the 1000 reads,
 the 20 reconnects and the second connection on both motors with the
 same results, so every stage 1 result now has a watched run.
+The full-length stops, EMG, chained moves and override were then
+repeated with the user watching (19:21-19:31, `*_watched_full_*`
+logs) and passed on both motors. After an alarm reset the servo
+comes back before the axis has settled: wait for In-position and
+zero speed (about 1.9 s after the reset) before the next move, or
+the move is refused as "moving".
 
 | Test | Result |
 |---|---|
