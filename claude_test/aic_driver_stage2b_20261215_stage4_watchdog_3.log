@@ -1,0 +1,9 @@
+  21:35:32 aic_driver.two_axis WARNING watchdog: no command for 0.27 s, stopping both axes
+2026-12-15 21:35:32 aic_driver stage 2b check ['watchdog']
+
+== watchdog 21:35:32: start 0 -> +1000, then send nothing
+  21:35:34 [PASS] watchdog fired 0.36 s after the last command; motion ended and within 2 pulses of rest: x, z 0.23 s, 0.23 s (limit 0.5 s); stopped at x 94, z 94 (target 1000)
+  21:35:35 returned: x 0, z 0
+
+watchdog: PASS
+ALL PASS

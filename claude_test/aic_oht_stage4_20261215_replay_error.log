@@ -1,0 +1,68 @@
+INFO 2026-12-15 22:04:32 t_replay.py:108 {'dataset': {'episode': 0,
+             'fps': 10,
+             'repo_id': 'local/aic_oht_round_trip',
+             'root': 'C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/stage4_data/aic_oht_round_trip'},
+ 'play_sounds': False,
+ 'robot': {'calibration_dir': None,
+           'disconnect_settle_s': 10.0,
+           'id': 'bench',
+           'max_step_mm': 10.0,
+           'node': 1,
+           'pulses_per_mm': 50.0,
+           'soft_limit_mm': 40.0,
+           'watchdog_s': 0.25,
+           'x_ip': '192.168.1.140',
+           'x_port': 4001,
+           'z_ip': '192.168.1.141',
+           'z_port': 4001}}
+WARNING 2026-12-15 22:04:32 rt_utils.py:102 TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-12-15 22:04:32 \aic_oht.py:123 bench AicOHT connected at {'x': 0.4, 'z': 0.0}
+INFO 2026-12-15 22:04:32 ls\utils.py:151 Replaying episode
+WARNING 2026-12-15 22:04:34 le_timer.py:407 Control loop is running slower (4.8 Hz) than the target FPS (10 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-15 22:04:34 le_timer.py:617 Cadence summary — whole run · target 10 Hz (100.0 ms budget per tick): 11 ticks, 10 judged
+  effective cadence: 7.99 Hz over 1.4 s measured
+  ticks over the 100.0 ms work budget: 1/10 (10.0%) — work mean 78.0 ms, worst 209.0 ms
+  loop-body steps (share of measured work):
+    read_frame  mean   0.24 ms · worst   0.50 ms ·   0.3% of work · 12 calls
+    observe     mean  63.32 ms · worst  71.62 ms ·  72.6% of work · 12 calls
+    send        mean  42.36 ms · worst 206.19 ms ·  48.5% of work · 12 calls
+  pacing headroom: 29.9 ms slept per tick on average (max 43.8 ms) — near zero means the loop is saturated
+WARNING 2026-12-15 22:04:34 \aic_oht.py:231 bench AicOHT: ModbusError, stopped: commanded speed 0 after 0.06 s
+INFO 2026-12-15 22:04:34 \aic_oht.py:155 bench AicOHT disconnected
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\.venv\Scripts\lerobot-replay.exe\__main__.py", line 10, in <module>
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\external\lerobot\src\lerobot\scripts\lerobot_replay.py", line 157, in main
+    replay()
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\external\lerobot\src\lerobot\configs\parser.py", line 468, in wrapper_inner
+    response = fn(cfg, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\external\lerobot\src\lerobot\scripts\lerobot_replay.py", line 141, in replay
+    _ = robot.send_action(processed_action)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\external\lerobot\src\lerobot\utils\decorators.py", line 29, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\lerobot_robot_aic_oht\src\lerobot_robot_aic_oht\aic_oht.py", line 214, in send_action
+    self.oht.move_to(*pulses)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\two_axis.py", line 163, in move_to
+    self._start_together(coils[self.x.name], coils[self.z.name])
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\two_axis.py", line 225, in _start_together
+    raise errors[0]
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\two_axis.py", line 235, in run
+    action(axis)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\two_axis.py", line 223, in <lambda>
+    errors = self._on_both(lambda axis: axis.start_move(coils[axis.name]))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\axis.py", line 207, in start_move
+    self.connection.write(
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\connection.py", line 195, in write
+    self._exchange(request)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\connection.py", line 287, in _exchange
+    return modbus.check_answer(request, answer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\modbus.py", line 142, in check_answer
+    raise ModbusError(f"exception code {answer[2]}")
+aic_driver.modbus.ModbusError: exception code 4

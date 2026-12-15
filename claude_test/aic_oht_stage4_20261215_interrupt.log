@@ -1,0 +1,14 @@
+2026-12-15 22:15:48 aic_oht stage 4 check ['interrupt'], data root C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/stage4_data
+
+== interrupt 22:15:48: KeyboardInterrupt 6 s after the first send_action
+  22:15:49 encoders before: x 0, z 0
+  22:16:02 logged replay exit code 3221225786 after 13.1 s
+  22:16:02 |     if lock.acquire(block, timeout):
+  22:16:02 |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  22:16:02 | KeyboardInterrupt
+  22:16:02 encoders after the interrupt: x 162, z 0
+  22:16:02 [PASS] commanded speed 0 0.14 s after the interrupt (stop sent 0.06 s after it); X rests at 162 of 500
+  22:16:05 encoders returned: x 0, z 0
+
+interrupt: PASS
+ALL PASS
