@@ -50,23 +50,23 @@ register 0x03F0 on, so it is no longer used here.
 | Addr | Action | atMotion name | DLL function | Src | HW |
 |---|---|---|---|---|---|
 | 0x000A | Driver reset | Reset | `SetReset` | A D | |
-| 0x000B | Emergency stop | EMG | `SetEmgStop` | A D | |
-| 0x000C | Alarm reset | Alarm Reset | `SetALMReset` | A D | |
+| 0x000B | Emergency stop | EMG | `SetEmgStop` | A D | ✅ |
+| 0x000C | Alarm reset | Alarm Reset | `SetALMReset` | A D | ✅ servo off ≈ 1.5 s |
 | 0x000D | Clear logical (command) position | Clear Logic Position | `ClrLogicalPos` | A D | |
 | 0x000E | Clear actual (encoder) position | Clear Real Position | `ClrActualPos` | A D | |
 | 0x000F | Run / jog CW (continuous) | Run CW | `ContPulseCW` | A M D | |
 | 0x0010 | Run / jog CCW (continuous) | Run CCW | `ContPulseCCW` | A M D | |
-| 0x0011 | Move to absolute position (holding 0x0008) | Go ABS Position | `ABSMove` | A M D | |
+| 0x0011 | Move to absolute position (holding 0x0008) | Go ABS Position | `ABSMove` | A M D | ✅ |
 | 0x0012 | Move by relative position (holding 0x0008) | Go Relative Position | `INCMove` | A M D | ✅ |
 | 0x0013 | Start index mode | Start Index Mode | `IndexModeRun` | A D | |
 | 0x0014 | Start program mode | Start Program Mode | — | A M | |
 | 0x0015 | Start home search | Home Search | `HomeModeRun` | A M D | |
-| 0x0016 | Immediate stop | Stop Direct | `InstantStop` | A M D | |
-| 0x0017 | Decelerating stop | Stop Slow | `SlowStop` | A M D | |
+| 0x0016 | Immediate stop | Stop Direct | `InstantStop` | A M D | ✅ |
+| 0x0017 | Decelerating stop | Stop Slow | `SlowStop` | A M D | ✅ |
 | 0x0018 | Pause program mode | Pause | — | A M | |
 | 0x0019 | End program mode | Stop Program Mode | — | A M | |
 | 0x001A | Delete the stored program | Delete Program Mode | — | A | |
-| 0x001C | Position override: take the new target in holding 0x0008 while moving | PositionOverride | — (not in the 2019 DLL) | A M | |
+| 0x001C | Position override: take a new 0x0008 while moving. During an absolute move 0x0008 is the new absolute target; during a relative move it is **added to the current target** | PositionOverride | — (not in the 2019 DLL) | A M | ✅ |
 | 0x14BB | Memory initialize (factory reset). **Never write.** | Memory Initialize | — | A | |
 
 There is **no servo-on command coil**. Servo off is a setting bit, see
@@ -341,8 +341,8 @@ What this settles:
   inactive, and the servo is on (0x03F6 bit 4 = 1) without any command.
   All input bits (0x03F4, 0x03F5) read 0, as expected with no cable.
 - **Setting coils = register bits**, at least in value (open point 3).
-- **Firmware 180508A5** is older than the 2019 DLL; whether it supports
-  override coil 0x001C (open point 2) is still to be tried.
+- **Firmware 180508A5** is older than the 2019 DLL, yet it supports
+  override coil 0x001C (stage 1, below).
 - Reads cannot tell the two drivers apart: their values are identical.
 
 ### First motion: one revolution and back
@@ -383,3 +383,44 @@ What this settles:
 - 0x03EE (actual speed) is noisy at this speed (140–316 pps while the
   command is a steady 249 pps); use positions, not speeds, to judge a
   move.
+
+### Stage 1: motor primitives
+
+Same setup, shafts bare, 2026-12-15 from 16:46. The user allowed Claude
+to run these tests without asking before each one ("축이 비어 있고
+모터만 놓여져 있는 상태이니 확인없이 진행하면 될 것 같아"). Run by
+[claude_test/aic_d_stage1_test.py](../../claude_test/aic_d_stage1_test.py),
+profile 100-250 pps with 200 ms ramps; logs
+`claude_test/aic_d_stage1_20261215_*_motor{1,2}.log`. Both motors gave
+the same results. The full runs (16:46-17:06) were not watched; a
+shortened rerun of the stops, EMG, chained moves and override (17:18-17:21,
+`*_watched_*` logs) was made with the user watching the motors and the
+24 V switch at hand, and gave the same results. The user saw both
+motors move with no noise or anything unusual.
+
+| Test | Result |
+|---|---|
+| Decelerating stop 0x0017, 5 times | Pass. Commanded speed 0 within 0.41-0.45 s; encoder = command after settling |
+| Immediate stop 0x0016, 5 times | Pass. Speed 0 within 0.25 s, about half the stopping distance |
+| EMG 0x000B, 3 times | Pass. Speed 0 within 0.25 s, 0x03F2 bit 13 on, servo stays on |
+| Alarm reset 0x000C after EMG | Clears the alarm, but the **servo turns off for about 1.5 s** (0x03F6 = 0x0003) and the position shifts 0-3 pulses when it comes back |
+| 20 absolute moves 0x0011 in a row | Pass, every error 0 |
+| New absolute move while moving | Ignored: the driver finishes the first target |
+| Override 0x001C, 10 extend + 10 shorten | Pass 20/20: new absolute target, no stop in between, error 0 |
+| Override during a relative move | Value is added to the current target (+800, then 1000, ended at +2300) |
+| 1000 monitor reads (FC04 ×16) | 0 errors; median 61 ms, p95 67-71 ms, max 106-136 ms |
+| 20 reconnects | 20/20; SLAN_2 needed 5.2 s on the first one after about 10 min idle (#18) |
+| Second TCP connection | Refused by the box; the first keeps working |
+
+Consequences for the driver:
+
+- **Never send alarm reset with a load on the Z axis.** The motor has
+  no brake, so the 1.5 s servo off after the reset would drop it. Use
+  the decelerating or immediate stop for routine stops; keep EMG for
+  emergencies and reset only with the load set down.
+- To change the target of a running move, use override 0x001C with an
+  absolute move. A second 0x0011 is ignored, and an override of a
+  relative move adds to the target.
+- One exchange takes about 61 ms (p95 up to 71 ms), so a cycle with one
+  read and one write runs at about 7 Hz, and the plan's 10 Hz needs one
+  exchange per cycle.

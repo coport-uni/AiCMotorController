@@ -1,0 +1,118 @@
+2026-12-15 17:19:22 override on 192.168.1.140:4001 node 1
+session start: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+travel limit -2000..2000
+
+== override extend 1/1 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -400: req=01 10 00 08 00 02 04 ff ff fe 70 b3 a9 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -400: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   -19 enc=   -10 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.36s cmd=   -61 enc=   -46 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   0.53s cmd=  -104 enc=   -88 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=  -145 enc=  -129 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=  -186 enc=  -170 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.02s cmd=  -228 enc=  -213 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=  -269 enc=  -254 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=  -312 enc=  -296 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.52s cmd=  -353 enc=  -337 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.69s cmd=  -389 enc=  -377 cmd_spd= 166 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=  -400 enc=  -398 cmd_spd=   0 enc_spd=  41 rpm=  5 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=  -400 enc=  -399 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.19s cmd=  -400 enc=  -400 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0012
+[PASS] to start: target -400, error 0
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 400: req=01 10 00 08 00 02 04 00 00 01 90 f3 f5 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 400: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write 0x0008 = 700: req=01 10 00 08 00 02 04 00 00 02 bc f2 d8 rsp=01 10 00 08 00 02 c0 0a ok
+  write override 0x0008 = 700: req=01 05 00 1c ff 00 4d fc rsp=01 05 00 1c ff 00 4d fc ok
+  extend  0.18s cmd=  -152 enc=  -167 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+  extend  0.35s cmd=  -107 enc=  -122 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+  extend  0.52s cmd=   -66 enc=   -81 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+  extend  0.69s cmd=   -24 enc=   -38 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+  extend  0.86s cmd=    19 enc=     3 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.02s cmd=    60 enc=    44 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.19s cmd=   101 enc=    85 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.36s cmd=   142 enc=   127 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.52s cmd=   184 enc=   169 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.69s cmd=   225 enc=   210 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+  extend  1.86s cmd=   268 enc=   252 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.03s cmd=   310 enc=   294 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.20s cmd=   352 enc=   337 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.36s cmd=   392 enc=   377 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.53s cmd=   434 enc=   419 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.70s cmd=   476 enc=   460 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+  extend  2.87s cmd=   518 enc=   502 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.03s cmd=   560 enc=   545 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.20s cmd=   601 enc=   586 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.37s cmd=   644 enc=   628 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.54s cmd=   683 enc=   669 cmd_spd= 194 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.70s cmd=   700 enc=   696 cmd_spd=   0 enc_spd=  66 rpm=  9 state=0x0000 limits=0x0000 out=0x0010
+  extend  3.87s cmd=   700 enc=   699 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+  extend  4.04s cmd=   700 enc=   699 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+  extend  4.21s cmd=   700 enc=   700 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] override extend: end 700 (want 700), no stop True, error +0
+
+== override shorten 1/1 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -400: req=01 10 00 08 00 02 04 ff ff fe 70 b3 a9 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -400: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   681 enc=   690 cmd_spd= 192 enc_spd= 116 rpm= 14 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   642 enc=   656 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.52s cmd=   598 enc=   612 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=   555 enc=   570 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=   514 enc=   529 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.03s cmd=   472 enc=   487 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=   431 enc=   445 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=   389 enc=   403 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=   348 enc=   362 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.69s cmd=   305 enc=   320 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=   264 enc=   278 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=   222 enc=   236 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=   181 enc=   195 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.40s cmd=   132 enc=   147 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.58s cmd=    85 enc=    99 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.75s cmd=    44 enc=    58 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   2.91s cmd=     3 enc=    17 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   3.08s cmd=   -40 enc=   -24 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   3.25s cmd=   -81 enc=   -65 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.41s cmd=  -122 enc=  -107 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   3.58s cmd=  -164 enc=  -149 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   3.75s cmd=  -205 enc=  -190 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.92s cmd=  -248 enc=  -232 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   4.08s cmd=  -289 enc=  -273 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   4.25s cmd=  -331 enc=  -316 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   4.42s cmd=  -372 enc=  -357 cmd_spd= 231 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   4.59s cmd=  -400 enc=  -391 cmd_spd=   0 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   4.75s cmd=  -400 enc=  -399 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   4.92s cmd=  -400 enc=  -399 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   5.09s cmd=  -400 enc=  -400 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] to start: target -400, error 0
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 400: req=01 10 00 08 00 02 04 00 00 01 90 f3 f5 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 400: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write 0x0008 = 100: req=01 10 00 08 00 02 04 00 00 00 64 f3 e2 rsp=01 10 00 08 00 02 c0 0a ok
+  write override 0x0008 = 100: req=01 05 00 1c ff 00 4d fc rsp=01 05 00 1c ff 00 4d fc ok
+  shorten  0.18s cmd=  -155 enc=  -169 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+  shorten  0.35s cmd=  -112 enc=  -127 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+  shorten  0.51s cmd=   -70 enc=   -84 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+  shorten  0.68s cmd=   -28 enc=   -42 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+  shorten  0.85s cmd=    14 enc=    -1 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.01s cmd=    55 enc=    39 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.18s cmd=    91 enc=    78 cmd_spd= 160 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.35s cmd=   100 enc=    98 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.52s cmd=   100 enc=    99 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.68s cmd=   100 enc=    99 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+  shorten  1.85s cmd=   100 enc=   100 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] override shorten: end 100 (want 100), no stop True, error +0
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=    82 enc=    90 cmd_spd= 188 enc_spd= 149 rpm= 18 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=    44 enc=    57 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=     8 enc=    18 cmd_spd= 151 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=     0 enc=     1 cmd_spd=   0 enc_spd=  24 rpm=  3 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+override: 2/2 pass
+ALL PASS

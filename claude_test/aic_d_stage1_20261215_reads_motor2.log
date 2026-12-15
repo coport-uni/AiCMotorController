@@ -1,0 +1,5 @@
+2026-12-15 16:50:17 reads on 192.168.1.141:4001 node 1
+session start: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+travel limit -2000..2000
+[PASS] 1000 monitor reads (FC04, 16 words, request to answer): errors 0, median 60.8 ms, p95 67.3 ms, max 105.4 ms, min 51.0 ms
+ALL PASS
