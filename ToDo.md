@@ -246,7 +246,7 @@ the superseded first entry.
 - [x] 2. Add its row to `claude_test/README.md` (marked not run on hardware)
 - [x] 3. README.md: AiC-D section (map link, servo on by default, EMG keeps servo on, no brake), status table
 - [x] 4. Commit README and ToDo on `docs/aic-modbus-map`, update PR #11 Testing, merge, update local main → bdaa1d2, PR #11 merged as 45bb399, #10 closed, local main updated
-- [ ] 5. Keep the probe and its README row uncommitted until the bench run
+- [x] 5. Keep the probe and its README row uncommitted until the bench run → bench run 2026-12-15, see entry below
 
 ## 2026-12-11 | Explain the register terms in README in plain words
 
@@ -256,4 +256,89 @@ hook flagged `0x0011`, `0x03E7` as unexplained jargon (shared §2 Project
 README). Part of issue #13.
 
 - [x] 1. Explain hex addresses and "coil" before the list; spell out the 0x03E7 block
-- [ ] 2. Branch, commit, PR, merge
+- [x] 2. Branch, commit, PR, merge → PR #14 merged as a5e24d1
+
+## 2026-12-15 | First read-only contact with both AiC-D drivers
+
+Target: motor 1 on sLAN 192.168.1.140, motor 2 on sLAN 192.168.1.141,
+node 1 each, I/O cable unplugged. Method: run
+`claude_test/aic_d_readonly_probe.py` (FC01/03/04 reads only, cannot
+move the motor), keep both logs, record the results in the map and
+README, then commit the probe (now verified on hardware). Requested by
+the user on 2026-12-15 ("저번에 테스트해봤던 프로토콜로 실제 모터와
+통신해보자"), user at the bench. Issue #13.
+
+- [x] 1. Run the probe on motor 1 and motor 2 → both 9/9 reads, exit 0; logs `claude_test/aic_d_readonly_probe_20261215_motor{1,2}.log`
+- [x] 2. Record results: map "Bench results 2026-12-15", README servo note and status, claude_test/README rows
+- [x] 3. Branch, commit probe + logs + docs, PR → branch `test/aic-d-readonly-bench`
+
+## 2026-12-15 | Turn both AiC-D motors one revolution and check the encoder
+
+Target: motor 1 (sLAN 192.168.1.140) and motor 2 (sLAN 192.168.1.141),
+node 1 each. Method: new `claude_test/aic_d_one_rev_test.py`: check no
+alarm and servo on, write speed/accel (holding 0x0002–0x0007) and the
+move distance (0x0008), send the relative-move coil 0x0012, poll the
+monitor block until the move ends, then compare the commanded position
+(0x03E8) with the encoder position (0x03EA). +500 pulses (one turn at
+500 PPR) at 250 pps, then −500 back. Writes only to 0x0002–0x0009 and
+coils 0x0012/0x0016/0x0017; distance capped at ±2000, speed at 500 pps;
+any alarm, timeout or Ctrl+C sends a decelerating stop. The motion run
+needs the operator at the bench and the axis clear (§5.1).
+Purpose: first motion, and proof that the driver sees the turn.
+Requested by the user on 2026-12-15 ("지금 2개의 모터 모두 한 바퀴
+이동하는 것을 해보자. 실제드라이버 상으로 한바귀 기동한 것이
+감지되는지?도 확인해줘"). Issue #16. Mid-task the user fixed the
+addresses: SLAN_1 + motor 1 = 192.168.1.140, SLAN_2 + motor 2 =
+192.168.1.141; README and map updated to match (old logs keep .123).
+
+- [x] 1. Write the script; ruff; offline test against a fake driver → dry run, limits refused, simulated move PASS, 2 % encoder error FAIL, alarm → stop
+- [x] 2. Confirm with the operator: axis clear, at the bench → user: "좋아 1,2 번 순서대로 기동해줘"
+- [x] 3. Run on motor 1, then motor 2; keep logs → both ALL PASS, encoder ±500 = commanded, error 0; motor 2's first attempt timed out at TCP connect (nothing sent), retry passed; user saw both turn ("둘다 움직이긴하네")
+- [x] 4. Record results (map HW column, README status, claude_test index); commit, PR
+
+## 2026-12-15 | Find why SLAN_2 (192.168.1.141) misses the first connection
+
+Target: SLAN_2 at 192.168.1.141 (motor 2). Method: network reads only
+(ping, ARP/neighbor table, tracert, TCP connect), compared with SLAN_1 at
+192.168.1.140; nothing is sent to the motor drivers. Purpose: motor 2's
+first TCP connect timed out during the motion test, and the user saw "2번
+은 처음이 안된" before. Requested by the user on 2026-12-15 ("일단 원인을
+파악해보고").
+
+- [x] 1. Compare routes and reachability → same subnet, one hop; SLAN_1 always answers; SLAN_2 misses the first ~7 pings (~10 s) after idle, then stays up
+- [x] 2. Reproduce after 90 s idle and record SLAN_2's MAC at each failed ping (IP conflict?) → not reproduced after 90 s or 300 s idle (20/20, 30/30), MAC always 00-05-F4-06-76-18; SGConfig (user screenshot): same mask/gateway/firmware, distinct MACs. sLAN manual p.25: IP conflict is the most common cause; check by unplugging the box and pinging, and by trying another hub port
+- [x] 3. Move the diagnostic script into claude_test/ with a README row; report the likely cause and the fix to try → `claude_test/slan2_idle_check.ps1` + two logs
+- [ ] 4. With the user: unplug SLAN_2 and ping .141 (IP conflict test); ask whether SGConfig changes or reboots happened at the two drop-outs
+
+## 2026-12-15 | Rerun the one-revolution test on both motors
+
+Same script and move as the earlier entry (issue #16), at the user's
+request ("지금 다시 모터 기동을 테스트해볼래?"), user at the bench as in the
+first motion run.
+
+- [x] 1. Motor 1 (192.168.1.140) → ALL PASS, ±500, error 0; log `claude_test/aic_d_one_rev_test_20261215_motor1_run2.log`
+- [x] 2. Motor 2 (192.168.1.141) → ALL PASS, ±500, error 0, connected on the first try; log `..._motor2_run2.log`
+- [x] 3. Record in claude_test/README.md and the map; commit
+
+Note (2026-12-15): the SLAN_2 drop-out (#18) came back at about 16:37,
+after 18 min idle and with no settings change, so the "reboot after a
+settings change" explanation does not hold. #18 stays open.
+
+## 2026-12-15 | Write the OHT development plan (SSH keyboard first)
+
+Target: new `docs/oht_development_plan.md`, a link in README.md, and
+corrections of wrong times in claude_test/README.md.
+Method: keyboard over SSH before the gamepad; a stage between the Robot
+plugin and the keyboard that moves the motors through LeRobot commands
+and checks the encoder; Claude runs the unloaded stages itself and
+verifies by encoder; Quick Start draft for SSH keyboard control.
+Purpose: an agreed order of work and pass criteria before writing the
+driver.
+Requested by the user on 2026-12-15 ("3,4 번 사이에 lerobot robot
+커맨드로도 모터가 움직이는 것을 인코더로 감지하는 단계를 추가해줘. ...
+이에 맞게 계획서를 다시 작성해줘").
+
+- [x] 1. Check the reference project (UR7e keyboard plugin, A/B/C checks) and LeRobot 0.7.0 commands
+- [x] 2. Check that a Linux container on this PC reaches both boxes -> yes; `claude_test/slan_tcp_open_check.py`
+- [x] 3. Write the plan; link it from README; correct the wrong times
+- [ ] 4. User reviews the plan; merge

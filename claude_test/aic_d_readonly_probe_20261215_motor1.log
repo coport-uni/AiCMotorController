@@ -1,0 +1,91 @@
+﻿Connected to 192.168.1.140:4001, node 1
+
+[firmware version] FC04 0x0064 x4
+  req=01 04 00 64 00 04 b0 16 rsp=01 04 08 31 38 30 35 30 38 41 35 a8 68
+  text = '180508A5'
+
+[model name] FC04 0x0068 x5
+  req=01 04 00 68 00 05 b1 d5 rsp=01 04 0a 41 69 43 2d 44 2d 35 36 4c 41 41 69
+  text = 'AiC-D-56LA'
+
+[area info] FC04 0x0075 x8
+  req=01 04 00 75 00 08 e0 16 rsp=01 04 10 00 00 00 00 00 00 00 00 00 02 00 00 00 64 00 00 37 33
+  words = ['0x0000', '0x0000', '0x0000', '0x0000', '0x0002', '0x0000', '0x0064', '0x0000']
+
+[monitor block] FC04 0x03E7 x16
+  req=01 04 03 e7 00 10 41 b5 rsp=01 04 20 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 12 13 74
+  0x03E7 running mode     = 0
+  0x03E8 logical position = 0 pulse
+  0x03EA actual position  = 0 pulse
+  0x03EC logical speed    = 0 pps
+  0x03EE actual speed     = 0 pps
+  0x03F0 motor speed      = 0 rpm
+  0x03F1 program step     = 0
+  0x03F2 alarms/state     = 0x0000: (none)
+  0x03F3 limits/home      = 0x0000: (none)
+  0x03F4 inputs 1         = 0x0000: (none)
+  0x03F5 inputs 2         = 0x0000: (none)
+  0x03F6 outputs          = 0x0012: In-position, Servo On
+  servo is ON (0x03F6 bit 4)
+
+[setting bits] FC03 0x1388 x3
+  req=01 03 13 88 00 03 81 65 rsp=01 03 06 ff 80 ff ff 00 03 74 81
+  0x1388.0  Limit stop mode          = 0
+  0x1388.1  S-curve                  = 0
+  0x1388.2  Input filter             = 0
+  0x1388.3  Software limit           = 0
+  0x1388.4  Power-on home search     = 0
+  0x1388.5  Power-on program start   = 0
+  0x1388.6  Stop current fix         = 0
+  0x1388.7  Level Start              = 1
+  0x1388.8  Level Step0              = 1
+  0x1388.9  Level Step1              = 1
+  0x1388.10 Level Step2              = 1
+  0x1388.11 Level Step3              = 1
+  0x1388.12 Level Step4              = 1
+  0x1388.13 Level Step5              = 1
+  0x1388.14 Level MD0                = 1
+  0x1388.15 Level MD1                = 1
+  0x1389.0  Level Pause              = 1
+  0x1389.1  Level Stop               = 1
+  0x1389.2  Level EMG                = 1
+  0x1389.3  Level Home               = 1
+  0x1389.4  Level Alarm Reset        = 1
+  0x1389.5  Level Servo On/Off       = 1
+  0x1389.6  Level Limit              = 1
+  0x1389.7  Level IN0                = 1
+  0x1389.8  Level IN1                = 1
+  0x1389.9  Level IN2                = 1
+  0x1389.10 Level IN3                = 1
+  0x1389.11 Level IN4                = 1
+  0x1389.12 Level IN5                = 1
+  0x1389.13 Level IN6                = 1
+  0x1389.14 Level IN7                = 1
+  0x1389.15 Level IN8                = 1
+  0x138A.0  SD                       = 1
+  0x138A.1  Control mode             = 1
+  0x138A.2  Motor direction          = 0
+  0x138A.3  Output mode (alarm)      = 0
+  0x138A.4  IN8/Brake select         = 0
+  0x138A.5  Servo Off                = 0
+  0x138A.6  Brake Off                = 0
+
+[setting coils] FC01 0x001E x36
+  req=01 01 00 1e 00 24 5c 17 rsp=01 01 05 80 ff ff ff 03 91 59
+  coils 0x001E-0x0041 = 000000011111111111111111111111111100
+
+[compare] coils 0x001E-0x0041 vs 0x1388-0x138A bits: SAME
+
+[home search complete] FC03 0x13C7 x1
+  req=01 03 13 c7 00 01 31 73 rsp=01 03 02 00 00 b8 44
+  value = 0
+
+[resolution] FC03 0x1427 x1
+  req=01 03 14 27 00 01 31 f1 rsp=01 03 02 00 00 b8 44
+  index = 0 (0 = 500 PPR)
+
+[comm settings] FC03 0x1450 x4
+  req=01 03 14 50 00 04 41 e8 rsp=01 03 08 00 04 00 00 00 01 00 02 00 16
+  baud, parity, stop, wait = [4, 0, 1, 2]
+
+9/9 reads answered

@@ -21,7 +21,9 @@ ALL PASS
 ```
 
 *(shortened; the full output is in
-[claude_test/slan_rs485_link_test_20261211_run5_args.log](claude_test/slan_rs485_link_test_20261211_run5_args.log))*
+[claude_test/slan_rs485_link_test_20261211_run5_args.log](claude_test/slan_rs485_link_test_20261211_run5_args.log).
+That run was on 2026-12-11, before `SLAN_2` got its fixed address, so
+it shows `192.168.1.123`; see [Fixed addresses](#fixed-addresses).)*
 
 > [!WARNING]
 > **Wire RS-485 straight: + to +, − to −. Do not cross the wires.**
@@ -47,12 +49,22 @@ cd AiCMotorController
 
 # 3. Check that the two boxes talk over the serial cable
 #    (put your two IP addresses from step 2; needs no extra Python packages)
-python claude_test\slan_rs485_link_test.py 192.168.1.140 192.168.1.123
+python claude_test\slan_rs485_link_test.py 192.168.1.140 192.168.1.141
 ```
 
 Step 3 should end with `ALL PASS`. If every byte arrives changed (for
 example `first_mismatch=0`), the + and − wires are crossed: see
 [Wiring](#wiring).
+
+## Fixed addresses
+
+Each box drives one motor controller and keeps a fixed IP address.
+Scripts take these addresses as arguments.
+
+| Box | Motor controller | IP address | Port |
+|---|---|---|---|
+| `SLAN_1` | Motor 1 (AiC-D-56LA, ID 1) | `192.168.1.140` | 4001 |
+| `SLAN_2` | Motor 2 (AiC-D-56LA, ID 1) | `192.168.1.141` | 4001 |
 
 ## Wiring
 
@@ -147,19 +159,19 @@ turning it on makes the controller act.
   ("servo on") whenever the Servo On/Off input pin is not active
   (manual §9.1.2.12). There is no "servo on" command, only ways to
   switch it off: that input pin, or the "Servo Off" setting (bit 5 of
-  0x138A). Whether an unwired pin counts as active depends on the pin's
-  level setting (bit 5 of 0x1389), whose factory value the manual does
-  not give: the first read on the bench shows it, and so does the
-  orange SERVO lamp on the controller.
+  0x138A). Our two controllers come set so that an unwired pin is
+  inactive (bit 5 of 0x1389 = 1): with the I/O cable unplugged, both
+  report the servo on (bench read, 2026-12-15).
 - **No brake.** The motor used here (Ai-M-56LA) has no brake, so
   switching the servo off lets a hanging load fall. To stop in an
   emergency use the emergency-stop command (0x000B): it stops at once
   and keeps the motor powered.
 
 > [!NOTE]
-> The map has not been checked on a real controller yet. The first
-> check only reads values and cannot move the motor; the plan is at the
-> end of the map.
+> Checked on both real controllers on 2026-12-15: reading works, and a
+> slow one-turn move there and back lands exactly on target. Other
+> commands (continuous run, home search, settings) have not been tried
+> yet.
 
 ## What is in the setup
 
@@ -179,8 +191,13 @@ turning it on makes the controller act.
 | PC finds both boxes on the network | Done |
 | Two boxes talk to each other over the RS-485 cable | Verified on 2026-12-11: [passing log](claude_test/slan_rs485_link_test_20261211_run5_args.log) |
 | Register map of the motor controller | Done from vendor sources: [map](docs/aic_d/aic_d_modbus_map.md) |
-| PC reads the motor controller through a box (read only) | Waiting for the controller to arrive |
-| PC moves the motor through a box | Not started |
+| PC reads the motor controller through a box (read only) | Verified on 2026-12-15 on both controllers (`192.168.1.140`, `192.168.1.141`): [results](docs/aic_d/aic_d_modbus_map.md#bench-results-2026-12-15) |
+| PC moves the motor through a box | Verified on 2026-12-15: both motors turned one revolution and back, and each controller's encoder counted exactly one turn ([results](docs/aic_d/aic_d_modbus_map.md#first-motion-one-revolution-and-back)) |
+
+Next: driving both motors from a keyboard over SSH, through LeRobot (an
+open-source robot control toolkit). The stages, their pass criteria and
+a draft of the commands are in the
+[development plan](docs/oht_development_plan.md).
 
 ## Repository layout
 
@@ -188,6 +205,7 @@ turning it on makes the controller act.
 |---|---|
 | `docs/slan_all/` | The network-to-serial box (sLAN_all): manuals, setup screenshots, package inserts. |
 | `docs/aic_d/` | The motor controller used here (AiC-D series): manuals, CAD drawings, the vendor control library, its register map and the atMotion map report. |
+| `docs/oht_development_plan.md` | What is built next, in which order, and how each step is checked. |
 | `docs/aic_mt/` | The network version of the same controller (AiC-MT). Its register numbers differ; kept for reference only. |
 | `utils/` | Vendor Windows programs: SGConfig (set up boxes), COM Redirector (virtual serial port), TestView (send and watch serial data). |
 | `claude_test/` | Test scripts and their logs, including the box-to-box link test. See its [README](claude_test/README.md). |

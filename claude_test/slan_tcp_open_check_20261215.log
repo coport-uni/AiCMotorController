@@ -1,0 +1,13 @@
+run at 2026-12-15 16:37:39 (second run; the first run's output is in claude_test/README.md)
+Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.35 3.10.12
+{'uv': None, 'python3.12': None, 'sshd': '/usr/sbin/sshd', 'tmux': None, 'git': '/usr/bin/git'}
+192.168.1.140 try 1 open 8.7 ms
+192.168.1.140 try 2 open 525.6 ms
+192.168.1.140 try 3 open 518.6 ms
+192.168.1.140 try 4 open 519.9 ms
+192.168.1.140 try 5 open 516.0 ms
+192.168.1.141 try 1 open 5.1 ms
+192.168.1.141 try 2 open 524.1 ms
+192.168.1.141 try 3 open 510.7 ms
+192.168.1.141 try 4 open 511.4 ms
+192.168.1.141 try 5 open 515.4 ms
