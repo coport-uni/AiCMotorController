@@ -47,8 +47,10 @@ def round_trip(oht, distance, label):
     for target in (distance, 0):
         t0 = time.perf_counter()
         oht.move_to(target, target)
-        for axis in oht.axes:
-            s = axis.wait_settled(target, settle_timeout_s)
+        # TwoAxis.wait_settled feeds the stage 2b watchdog while waiting.
+        for axis, s in zip(
+            oht.axes, oht.wait_settled(target, target, settle_timeout_s)
+        ):
             err = s.encoder - target
             good = abs(err) <= 1
             ok &= good

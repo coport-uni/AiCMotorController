@@ -1,0 +1,27 @@
+watchdog: no command for 0.27 s, stopping both axes
+watchdog fired at 0.25
+0.063 x cmd=1 enc=0 cmd_spd=106 enc_spd=8 inpos=False
+0.109 z cmd=9 enc=3 cmd_spd=151 enc_spd=108 inpos=False
+0.172 x cmd=20 enc=10 cmd_spd=196 enc_spd=133 inpos=False
+0.234 z cmd=33 enc=20 cmd_spd=241 enc_spd=183 inpos=False
+0.297 x cmd=48 enc=33 cmd_spd=249 enc_spd=258 inpos=False
+0.375 z cmd=51 enc=45 cmd_spd=0 enc_spd=83 inpos=False
+0.438 x cmd=64 enc=59 cmd_spd=0 enc_spd=108 inpos=False
+0.500 z cmd=51 enc=50 cmd_spd=0 enc_spd=16 inpos=False
+0.563 x cmd=64 enc=63 cmd_spd=0 enc_spd=8 inpos=False
+0.625 z cmd=51 enc=50 cmd_spd=0 enc_spd=0 inpos=False
+0.688 x cmd=64 enc=63 cmd_spd=0 enc_spd=0 inpos=False
+0.750 z cmd=51 enc=50 cmd_spd=0 enc_spd=0 inpos=False
+0.813 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+0.859 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+0.938 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+1.000 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+1.063 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+1.125 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+1.188 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+1.250 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+1.313 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+1.375 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+1.438 x cmd=64 enc=64 cmd_spd=0 enc_spd=0 inpos=True
+1.500 z cmd=51 enc=51 cmd_spd=0 enc_spd=0 inpos=True
+returned [0, 0]

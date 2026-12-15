@@ -1,0 +1,14 @@
+2026-12-15 20:06:25 aic_driver stage 2b check ['long']
+
+== long 20:06:25: 10.0 min moves, 10.0 min pause, 10.0 min moves
+  20:16:26 before: 120 moves so far, all at target
+  20:16:26 pausing 10.0 min with the connections open
+  20:26:26 after pause x: cmd=0 enc=0 spd=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:26:26 after pause z: cmd=0 enc=0 spd=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:36:33 after: 242 moves so far, all at target
+  20:36:33 end x: cmd=0 enc=0 spd=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:36:33 end z: cmd=0 enc=0 spd=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:36:33 [PASS] 242 moves, no exception; reconnects x 0 z 0
+
+long: PASS
+ALL PASS

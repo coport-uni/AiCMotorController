@@ -1,0 +1,12 @@
+2026-12-15 20:38:01 aic_driver hardware check ['move']
+
+== move 20:38:01
+  20:38:01 start x: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:38:01 start z: cmd=0 enc=0 fault=0x0000 servo=True inpos=True reconnects=0
+  20:38:04 [PASS] move x -> 500: encoder 500, error +0, 2.95 s
+  20:38:04 [PASS] move z -> 500: encoder 500, error +0, 2.95 s
+  20:38:07 [PASS] move x -> 0: encoder 0, error +0, 2.95 s
+  20:38:07 [PASS] move z -> 0: encoder 0, error +0, 2.95 s
+
+move: PASS
+ALL PASS

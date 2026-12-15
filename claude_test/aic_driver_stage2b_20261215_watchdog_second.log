@@ -1,0 +1,21 @@
+  19:54:46 aic_driver.two_axis WARNING watchdog: no command for 0.28 s, stopping both axes
+2026-12-15 19:54:46 aic_driver stage 2b check ['watchdog', 'second']
+
+== watchdog 19:54:46: start 0 -> +1000, then send nothing
+  19:54:47 [PASS] watchdog fired 0.38 s after the last command; both still 0.48 s later at x 100, z 89 (target was 1000)
+  19:54:48 returned: x 0, z 0
+
+== second 19:54:48: a second program tries to open the boxes
+  19:54:52 first program -> 500: x 500, z 500
+  19:54:55 first program -> 0: x 0, z 0
+  19:54:58 first program -> 500: x 500, z 500
+  19:55:01 first program -> 0: x 0, z 0
+  19:55:04 first program -> 500: x 500, z 500
+  19:55:07 first program -> 0: x 0, z 0
+  19:55:10 first program -> 500: x 500, z 500
+  19:55:13 first program -> 0: x 0, z 0
+  19:55:13 SECOND: other error ConnectionLost: 192.168.1.140: no connection within 20 s (timed out)
+  19:55:13 [FAIL] second program refused: False; first kept moving: True
+
+watchdog: PASS, second: FAIL
+SOME FAILED

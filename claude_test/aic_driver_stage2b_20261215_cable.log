@@ -1,0 +1,32 @@
+2026-12-15 19:57:10 aic_driver stage 2b check ['cable']
+
+== cable 19:57:10: HANDS-ON, pull the X (SLAN_1, .140) network cable while X moves
+  19:57:10 X moving to 1800
+  19:57:18 X moving to 0
+  19:57:27 X moving to 1800
+  19:57:35 X moving to 0
+  19:57:43 X moving to 1800
+  19:57:51 X moving to 0
+  19:58:00 X moving to 1800
+  19:58:08 X moving to 0
+  19:58:16 X moving to 1800
+  19:58:24 X moving to 0
+  19:58:32 X moving to 1800
+  19:58:41 X moving to 0
+  19:58:49 X moving to 1800
+  19:58:57 X moving to 0
+  19:59:05 X moving to 1800
+  19:59:13 X moving to 0
+  19:59:22 X moving to 1800
+  19:59:30 X moving to 0
+  19:59:38 X moving to 1800
+  19:59:46 X moving to 0
+  19:59:54 X moving to 1800
+  20:00:03 X moving to 0
+  20:00:11 X moving to 1800
+  20:00:19 X moving to 0
+  20:00:27 X moving to 1800
+  20:00:35 X moving to 0
+  20:00:43 X moving to 1800
+  20:00:52 X moving to 0
+  20:01:00 X moving to 1800

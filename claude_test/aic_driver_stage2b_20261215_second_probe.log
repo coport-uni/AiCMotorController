@@ -1,0 +1,9 @@
+19:55:40 first connection held
+try 1: ConnectionRefusedError after 2.08 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 2: ConnectionRefusedError after 2.06 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 3: ConnectionRefusedError after 2.06 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 4: ConnectionRefusedError after 2.08 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 5: ConnectionRefusedError after 2.03 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 6: ConnectionRefusedError after 2.05 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 7: ConnectionRefusedError after 2.06 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다
+try 8: ConnectionRefusedError after 2.03 s: [WinError 10061] 대상 컴퓨터에서 연결을 거부했으므로 연결하지 못했습니다

@@ -1,0 +1,16 @@
+2026-12-15 19:56:26 aic_driver stage 2b check ['second']
+
+== second 19:56:26: a second program tries to open the boxes
+  19:56:29 first program -> 500: x 500, z 500
+  19:56:32 first program -> 0: x 0, z 0
+  19:56:35 first program -> 500: x 500, z 500
+  19:56:38 first program -> 0: x 0, z 0
+  19:56:41 first program -> 500: x 500, z 500
+  19:56:44 first program -> 0: x 0, z 0
+  19:56:47 first program -> 500: x 500, z 500
+  19:56:50 first program -> 0: x 0, z 0
+  19:56:50 SECOND: BoxBusy: 192.168.1.140: connection refused for 20 s; another program probably holds this box
+  19:56:50 [PASS] second program refused: True; first kept moving: True
+
+second: PASS
+ALL PASS
