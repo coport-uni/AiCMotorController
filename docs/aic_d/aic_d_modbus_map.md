@@ -430,6 +430,12 @@ Consequences for the driver:
 - To change the target of a running move, use override 0x001C with an
   absolute move. A second 0x0011 is ignored, and an override of a
   relative move adds to the target.
+- Stage 4 (2026-12-15): an override whose target lies behind the running
+  move decelerates, reverses and ends exactly at the new target. At rest
+  the override coil is refused with exception 4 and does nothing; while
+  the driver finishes a move it refuses the absolute-move coil with
+  exception 4 too. A refused coil is not executed, so it can be sent
+  again. The speed registers 0x03EC and 0x03EE hold the magnitude only.
 - One exchange takes about 61 ms (p95 up to 71 ms), so a cycle with one
   read and one write runs at about 7 Hz, and the plan's 10 Hz needs one
   exchange per cycle.

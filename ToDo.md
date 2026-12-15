@@ -463,11 +463,11 @@ stage 1 never tested; the current `disconnect()` waits for the last
 target, so a Ctrl-C would not stop the motors.
 
 - [ ] 0. Deferred from stage 2b: real cable pull, then merge PR #26 and #28
-- [ ] 1. Bench probe (watched): position override that reverses a running move (target behind the current position); record what the driver does
-- [ ] 2. `TwoAxis`: read and load both axes in parallel; the watchdog skips the stop when both axes are already at rest (stage 3 follow-up); unit tests; rerun the stage 2b sync and watchdog checks
-- [ ] 3. `AicOHT.disconnect`: on an exception (Ctrl-C) send an immediate stop and confirm commanded speed 0 before closing, and log the time; unit test
-- [ ] 4. 4a Python API: `make_robot_from_config()` + `send_action()`: X +10 mm and back, then Z, then both: encoder +500 and back to 0 within 1 pulse, the idle axis stays at 0
-- [ ] 5. 4b `lerobot-replay` with a generated episode (+10 mm and back on X, then Z; dataset in the scratch folder, English path): exit code 0, encoder peak +500 and final 0 within 1 pulse
-- [ ] 6. 4c target beyond the soft limit through both paths: both stop at the same position (+40 mm = 2000 pulses) within 1 pulse
-- [ ] 7. 4d Ctrl-C (`KeyboardInterrupt` in the replay's main thread) during 4b: commanded speed 0 within 0.5 s
+- [x] 1. Bench probe (watched): position override that reverses a running move (target behind the current position); record what the driver does -> 21:29: decelerates, reverses, ends exactly at the new target on both axes; speed registers have no sign
+- [x] 2. `TwoAxis`: read and load both axes in parallel; the watchdog skips the stop when both axes are already at rest (stage 3 follow-up); unit tests; rerun the stage 2b sync and watchdog checks -> done; sync 21:35 and 22:17 PASS, watchdog PASS (0.23 s); also found exception 4 on start coils while a move ends, `Axis.start_move` now retries for up to 1 s
+- [x] 3. `AicOHT.disconnect`: on an exception (Ctrl-C) send an immediate stop and confirm commanded speed 0 before closing, and log the time; unit test -> done, unit test
+- [x] 4. 4a Python API: `make_robot_from_config()` + `send_action()`: X +10 mm and back, then Z, then both: encoder +500 and back to 0 within 1 pulse, the idle axis stays at 0 -> 22:10 PASS
+- [x] 5. 4b `lerobot-replay` with a generated episode (+10 mm and back on X, then Z; dataset in the scratch folder, English path): exit code 0, encoder peak +500 and final 0 within 1 pulse -> 22:10 PASS (first runs 22:03/22:07 failed on exception 4, fixed)
+- [x] 6. 4c target beyond the soft limit through both paths: both stop at the same position (+40 mm = 2000 pulses) within 1 pulse -> 22:12 PASS, 2000 and 2000
+- [x] 7. 4d Ctrl-C (`KeyboardInterrupt` in the replay's main thread) during 4b: commanded speed 0 within 0.5 s -> 22:15 PASS, 0.14 s
 - [ ] 8. Ruff, unit tests, record results, README rows, PR
