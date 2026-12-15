@@ -1,0 +1,19 @@
+2026-12-15 18:57:15 abs-while-moving on 192.168.1.141:4001 node 1
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_stage1_test.py", line 644, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_stage1_test.py", line 611, in main
+    bench = Bench(args.slan_ip, args.port, args.node)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_stage1_test.py", line 56, in __init__
+    self.sock = connect(ip, port)
+                ^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_stage1_test.py", line 192, in connect
+    sock = socket.create_connection((ip, port), timeout=timeout_s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\anaconda3\Lib\socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "C:\Users\USER_55_DeepLearning\anaconda3\Lib\socket.py", line 850, in create_connection
+    sock.connect(sa)
+TimeoutError: timed out
