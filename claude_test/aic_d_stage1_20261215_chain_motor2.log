@@ -1,0 +1,555 @@
+2026-12-15 17:03:34 chain on 192.168.1.141:4001 node 1
+session start: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+travel limit -2000..2000
+
+== chain 1/20 -> -660 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -660: req=01 10 00 08 00 02 04 ff ff fd 6c b2 90 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -660: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   -18 enc=    -9 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   -56 enc=   -42 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.50s cmd=   -99 enc=   -83 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=  -140 enc=  -124 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -181 enc=  -165 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.00s cmd=  -222 enc=  -207 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=  -263 enc=  -247 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.33s cmd=  -304 enc=  -289 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   1.50s cmd=  -345 enc=  -330 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.67s cmd=  -386 enc=  -371 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.83s cmd=  -429 enc=  -413 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   2.00s cmd=  -471 enc=  -455 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.16s cmd=  -511 enc=  -495 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   2.33s cmd=  -552 enc=  -537 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   2.50s cmd=  -593 enc=  -577 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.66s cmd=  -635 enc=  -620 cmd_spd= 222 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.83s cmd=  -660 enc=  -652 cmd_spd=   0 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   2.99s cmd=  -660 enc=  -659 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   3.16s cmd=  -660 enc=  -659 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   3.32s cmd=  -660 enc=  -660 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 2/20 -> 450 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 450: req=01 10 00 08 00 02 04 00 00 01 c2 72 08 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 450: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=  -642 enc=  -650 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -604 enc=  -617 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -561 enc=  -576 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=  -520 enc=  -535 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -479 enc=  -494 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.00s cmd=  -438 enc=  -453 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=  -397 enc=  -412 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=  -356 enc=  -370 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.50s cmd=  -314 enc=  -328 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   1.67s cmd=  -271 enc=  -286 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=  -230 enc=  -245 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   2.00s cmd=  -189 enc=  -204 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.17s cmd=  -147 enc=  -161 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.34s cmd=  -106 enc=  -120 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   2.51s cmd=   -63 enc=   -78 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.67s cmd=   -22 enc=   -37 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.84s cmd=    19 enc=     3 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   3.01s cmd=    61 enc=    46 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   3.18s cmd=   104 enc=    88 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   3.34s cmd=   145 enc=   129 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   3.51s cmd=   187 enc=   172 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   3.68s cmd=   228 enc=   212 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.85s cmd=   270 enc=   255 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   4.01s cmd=   311 enc=   296 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   4.18s cmd=   354 enc=   338 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   4.35s cmd=   395 enc=   379 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   4.52s cmd=   434 enc=   420 cmd_spd= 190 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   4.68s cmd=   450 enc=   446 cmd_spd=   0 enc_spd=  66 rpm=  8 state=0x0000 limits=0x0000 out=0x0010
+   4.85s cmd=   450 enc=   449 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   5.02s cmd=   450 enc=   449 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   5.18s cmd=   450 enc=   450 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 3/20 -> 950 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 950: req=01 10 00 08 00 02 04 00 00 03 b6 73 4f rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 950: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   469 enc=   460 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   509 enc=   494 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.53s cmd=   554 enc=   538 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.69s cmd=   595 enc=   579 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=   637 enc=   622 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.03s cmd=   678 enc=   662 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.21s cmd=   723 enc=   708 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.38s cmd=   764 enc=   749 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.54s cmd=   806 enc=   791 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   1.72s cmd=   851 enc=   836 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.89s cmd=   894 enc=   878 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   2.06s cmd=   933 enc=   919 cmd_spd= 194 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.23s cmd=   950 enc=   946 cmd_spd=   0 enc_spd=  74 rpm=  9 state=0x0000 limits=0x0000 out=0x0010
+   2.39s cmd=   950 enc=   949 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.56s cmd=   950 enc=   949 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.73s cmd=   950 enc=   950 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 4/20 -> -840 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -840: req=01 10 00 08 00 02 04 ff ff fc b8 b3 5f rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -840: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   932 enc=   940 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   894 enc=   907 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   851 enc=   866 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=   810 enc=   825 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   768 enc=   782 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   727 enc=   742 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=   686 enc=   700 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=   645 enc=   659 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=   603 enc=   617 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.67s cmd=   561 enc=   576 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=   520 enc=   535 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=   478 enc=   492 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=   437 enc=   451 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=   394 enc=   409 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   2.52s cmd=   348 enc=   363 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.69s cmd=   309 enc=   323 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   2.86s cmd=   266 enc=   281 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   3.02s cmd=   225 enc=   240 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   3.19s cmd=   184 enc=   199 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.35s cmd=   142 enc=   156 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   3.52s cmd=   101 enc=   115 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   3.69s cmd=    59 enc=    74 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   3.86s cmd=    17 enc=    32 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   4.02s cmd=   -24 enc=    -9 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   4.19s cmd=   -66 enc=   -51 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   4.36s cmd=  -107 enc=   -92 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   4.53s cmd=  -148 enc=  -133 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   4.69s cmd=  -191 enc=  -175 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   4.86s cmd=  -232 enc=  -216 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   5.03s cmd=  -274 enc=  -259 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   5.19s cmd=  -315 enc=  -300 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   5.36s cmd=  -356 enc=  -341 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   5.53s cmd=  -399 enc=  -383 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   5.69s cmd=  -440 enc=  -424 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   5.86s cmd=  -481 enc=  -465 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   6.03s cmd=  -523 enc=  -508 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   6.20s cmd=  -564 enc=  -549 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   6.36s cmd=  -607 enc=  -591 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   6.53s cmd=  -648 enc=  -632 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   6.70s cmd=  -690 enc=  -674 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   6.87s cmd=  -731 enc=  -715 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   7.03s cmd=  -774 enc=  -758 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   7.20s cmd=  -814 enc=  -799 cmd_spd= 224 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   7.37s cmd=  -840 enc=  -832 cmd_spd=   0 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   7.53s cmd=  -840 enc=  -839 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   7.70s cmd=  -840 enc=  -839 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   7.87s cmd=  -840 enc=  -840 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 5/20 -> -350 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -350: req=01 10 00 08 00 02 04 ff ff fe a2 33 f4 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -350: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=  -821 enc=  -829 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -782 enc=  -796 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -741 enc=  -755 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=  -699 enc=  -713 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.86s cmd=  -654 enc=  -669 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.02s cmd=  -613 enc=  -627 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=  -571 enc=  -585 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=  -528 enc=  -543 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=  -486 enc=  -500 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.69s cmd=  -445 enc=  -459 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=  -404 enc=  -418 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=  -365 enc=  -377 cmd_spd= 183 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=  -350 enc=  -353 cmd_spd=   0 enc_spd=  49 rpm=  6 state=0x0000 limits=0x0000 out=0x0010
+   2.38s cmd=  -350 enc=  -350 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.55s cmd=  -350 enc=  -350 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 6/20 -> -700 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -700: req=01 10 00 08 00 02 04 ff ff fd 44 b2 8e rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -700: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=  -368 enc=  -359 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -408 enc=  -393 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -449 enc=  -433 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=  -490 enc=  -474 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -532 enc=  -517 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=  -573 enc=  -558 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=  -614 enc=  -599 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=  -657 enc=  -641 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=  -693 enc=  -681 cmd_spd= 151 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=  -700 enc=  -698 cmd_spd=   0 enc_spd=  24 rpm=  3 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=  -700 enc=  -699 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=  -700 enc=  -699 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=  -700 enc=  -700 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 7/20 -> 260 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 260: req=01 10 00 08 00 02 04 00 00 01 04 f2 5a rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 260: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=  -683 enc=  -691 cmd_spd= 184 enc_spd= 149 rpm= 18 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -644 enc=  -657 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -601 enc=  -615 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=  -560 enc=  -575 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -519 enc=  -534 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=  -477 enc=  -491 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=  -436 enc=  -450 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=  -395 enc=  -409 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=  -352 enc=  -367 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   1.67s cmd=  -311 enc=  -326 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=  -270 enc=  -285 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.02s cmd=  -224 enc=  -239 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=  -179 enc=  -194 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   2.37s cmd=  -138 enc=  -152 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.53s cmd=   -97 enc=  -111 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.70s cmd=   -56 enc=   -70 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   2.87s cmd=   -14 enc=   -28 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   3.04s cmd=    28 enc=    12 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   3.20s cmd=    70 enc=    54 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   3.37s cmd=   111 enc=    95 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.53s cmd=   152 enc=   137 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   3.70s cmd=   194 enc=   179 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   3.87s cmd=   235 enc=   220 cmd_spd= 222 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   4.04s cmd=   260 enc=   253 cmd_spd=   0 enc_spd= 125 rpm= 15 state=0x0000 limits=0x0000 out=0x0010
+   4.21s cmd=   260 enc=   259 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   4.37s cmd=   260 enc=   259 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   4.54s cmd=   260 enc=   260 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 8/20 -> 940 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 940: req=01 10 00 08 00 02 04 00 00 03 ac f2 84 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 940: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   278 enc=   269 cmd_spd= 188 enc_spd= 133 rpm= 16 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   318 enc=   303 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   359 enc=   343 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.66s cmd=   400 enc=   384 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.83s cmd=   438 enc=   423 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.00s cmd=   481 enc=   465 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.16s cmd=   522 enc=   507 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.33s cmd=   563 enc=   547 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.50s cmd=   605 enc=   590 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.66s cmd=   646 enc=   631 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.83s cmd=   689 enc=   673 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   2.00s cmd=   730 enc=   714 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.17s cmd=   772 enc=   757 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.33s cmd=   813 enc=   798 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.50s cmd=   854 enc=   839 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   2.67s cmd=   896 enc=   881 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   2.82s cmd=   932 enc=   920 cmd_spd= 154 enc_spd= 149 rpm= 18 state=0x0000 limits=0x0000 out=0x0010
+   2.99s cmd=   940 enc=   938 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   3.16s cmd=   940 enc=   939 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   3.33s cmd=   940 enc=   940 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 9/20 -> 150 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 150: req=01 10 00 08 00 02 04 00 00 00 96 72 67 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 150: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   922 enc=   930 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   884 enc=   897 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   841 enc=   856 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   799 enc=   814 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   758 enc=   772 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   717 enc=   731 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   674 enc=   689 cmd_spd= 249 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=   633 enc=   648 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=   591 enc=   605 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=   550 enc=   565 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=   508 enc=   522 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=   467 enc=   481 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=   424 enc=   439 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=   383 enc=   398 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.51s cmd=   342 enc=   357 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   2.68s cmd=   301 enc=   315 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   2.85s cmd=   259 enc=   273 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   3.02s cmd=   217 enc=   232 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   3.18s cmd=   177 enc=   191 cmd_spd= 227 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   3.35s cmd=   150 enc=   157 cmd_spd=   0 enc_spd= 125 rpm= 15 state=0x0000 limits=0x0000 out=0x0010
+   3.51s cmd=   150 enc=   150 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   3.68s cmd=   150 enc=   150 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   3.85s cmd=   150 enc=   150 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 10/20 -> 200 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 200: req=01 10 00 08 00 02 04 00 00 00 c8 f3 9f rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 200: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   168 enc=   159 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   198 enc=   188 cmd_spd= 121 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   200 enc=   199 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   200 enc=   199 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=   200 enc=   200 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 11/20 -> 660 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 660: req=01 10 00 08 00 02 04 00 00 02 94 f2 c6 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 660: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   219 enc=   210 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   258 enc=   243 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   299 enc=   283 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   340 enc=   324 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   382 enc=   367 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   423 enc=   408 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   466 enc=   450 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=   507 enc=   491 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=   549 enc=   534 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=   590 enc=   575 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=   632 enc=   617 cmd_spd= 231 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=   660 enc=   651 cmd_spd=   0 enc_spd= 158 rpm= 19 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=   660 enc=   659 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=   660 enc=   659 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.52s cmd=   660 enc=   660 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 12/20 -> -30 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -30: req=01 10 00 08 00 02 04 ff ff ff e2 33 94 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -30: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   641 enc=   650 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   602 enc=   616 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   560 enc=   575 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   519 enc=   534 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=   478 enc=   492 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   436 enc=   450 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   395 enc=   409 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=   352 enc=   367 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.52s cmd=   310 enc=   324 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.69s cmd=   269 enc=   283 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.87s cmd=   224 enc=   239 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.04s cmd=   182 enc=   196 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=   139 enc=   154 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   2.37s cmd=    97 enc=   112 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.54s cmd=    56 enc=    70 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.72s cmd=    11 enc=    25 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.89s cmd=   -23 enc=   -11 cmd_spd= 148 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   3.05s cmd=   -30 enc=   -28 cmd_spd=   0 enc_spd=  24 rpm=  3 state=0x0000 limits=0x0000 out=0x0010
+   3.22s cmd=   -30 enc=   -29 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   3.39s cmd=   -30 enc=   -29 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   3.55s cmd=   -30 enc=   -30 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 13/20 -> -470 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -470: req=01 10 00 08 00 02 04 ff ff fe 2a 33 92 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -470: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   -49 enc=   -40 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   -89 enc=   -74 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -130 enc=  -114 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=  -172 enc=  -157 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=  -213 enc=  -198 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.03s cmd=  -258 enc=  -242 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.20s cmd=  -301 enc=  -285 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.37s cmd=  -343 enc=  -327 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=  -384 enc=  -369 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=  -425 enc=  -410 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=  -461 enc=  -449 cmd_spd= 159 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=  -470 enc=  -468 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=  -470 enc=  -469 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.36s cmd=  -470 enc=  -469 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.53s cmd=  -470 enc=  -470 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 14/20 -> -760 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -760: req=01 10 00 08 00 02 04 ff ff fd 08 b3 7b rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -760: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=  -488 enc=  -479 cmd_spd= 188 enc_spd= 133 rpm= 16 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -526 enc=  -512 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -569 enc=  -553 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=  -610 enc=  -594 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -651 enc=  -635 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=  -693 enc=  -678 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=  -734 enc=  -719 cmd_spd= 225 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=  -760 enc=  -752 cmd_spd=   0 enc_spd=  99 rpm= 12 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=  -760 enc=  -759 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=  -760 enc=  -759 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=  -760 enc=  -760 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 15/20 -> 240 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 240: req=01 10 00 08 00 02 04 00 00 00 f0 f2 4d rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 240: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=  -741 enc=  -749 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -702 enc=  -716 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -660 enc=  -675 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=  -618 enc=  -632 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=  -577 enc=  -591 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.02s cmd=  -534 enc=  -549 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=  -493 enc=  -508 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=  -452 enc=  -467 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.52s cmd=  -410 enc=  -424 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=  -369 enc=  -383 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=  -328 enc=  -342 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.02s cmd=  -285 enc=  -300 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=  -244 enc=  -259 cmd_spd= 249 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=  -203 enc=  -218 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.52s cmd=  -160 enc=  -174 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   2.68s cmd=  -119 enc=  -133 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   2.85s cmd=   -78 enc=   -92 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   3.02s cmd=   -36 enc=   -51 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   3.18s cmd=     6 enc=    -8 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   3.35s cmd=    47 enc=    32 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   3.52s cmd=    89 enc=    74 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   3.69s cmd=   131 enc=   115 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   3.86s cmd=   173 enc=   157 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   4.03s cmd=   215 enc=   200 cmd_spd= 222 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   4.20s cmd=   240 enc=   233 cmd_spd=   0 enc_spd= 133 rpm= 16 state=0x0000 limits=0x0000 out=0x0010
+   4.38s cmd=   240 enc=   239 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   4.55s cmd=   240 enc=   239 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   4.71s cmd=   240 enc=   240 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 16/20 -> -930 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -930: req=01 10 00 08 00 02 04 ff ff fc 5e 32 d5 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -930: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   221 enc=   230 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.35s cmd=   181 enc=   195 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   140 enc=   155 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=    98 enc=   112 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=    57 enc=    71 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=    16 enc=    30 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   -25 enc=   -10 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=   -68 enc=   -52 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=  -109 enc=   -93 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=  -150 enc=  -135 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=  -191 enc=  -176 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=  -233 enc=  -218 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=  -274 enc=  -259 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=  -317 enc=  -301 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.52s cmd=  -359 enc=  -344 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.68s cmd=  -400 enc=  -385 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.85s cmd=  -441 enc=  -426 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   3.01s cmd=  -484 enc=  -468 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   3.18s cmd=  -525 enc=  -509 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   3.35s cmd=  -566 enc=  -550 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   3.52s cmd=  -608 enc=  -593 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   3.69s cmd=  -651 enc=  -635 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   3.85s cmd=  -692 enc=  -676 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   4.02s cmd=  -733 enc=  -717 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   4.19s cmd=  -774 enc=  -758 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   4.35s cmd=  -816 enc=  -800 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   4.53s cmd=  -861 enc=  -845 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   4.69s cmd=  -902 enc=  -887 cmd_spd= 232 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   4.85s cmd=  -929 enc=  -919 cmd_spd= 116 enc_spd= 175 rpm= 21 state=0x0000 limits=0x0000 out=0x0010
+   5.02s cmd=  -930 enc=  -929 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   5.19s cmd=  -930 enc=  -929 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   5.36s cmd=  -930 enc=  -930 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 17/20 -> -10 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = -10: req=01 10 00 08 00 02 04 ff ff ff f6 33 9b rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to -10: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=  -911 enc=  -919 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=  -872 enc=  -886 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=  -830 enc=  -845 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=  -789 enc=  -804 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=  -748 enc=  -762 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=  -706 enc=  -720 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=  -665 enc=  -679 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.34s cmd=  -623 enc=  -638 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=  -581 enc=  -595 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=  -539 enc=  -553 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.85s cmd=  -498 enc=  -512 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.02s cmd=  -457 enc=  -471 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=  -414 enc=  -429 cmd_spd= 249 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   2.35s cmd=  -373 enc=  -388 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.53s cmd=  -328 enc=  -343 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   2.69s cmd=  -286 enc=  -300 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.86s cmd=  -246 enc=  -261 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   3.03s cmd=  -204 enc=  -219 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   3.19s cmd=  -163 enc=  -177 cmd_spd= 249 enc_spd= 258 rpm= 31 state=0x0000 limits=0x0000 out=0x0010
+   3.36s cmd=  -122 enc=  -136 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   3.53s cmd=   -79 enc=   -94 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   3.69s cmd=   -38 enc=   -53 cmd_spd= 233 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   3.87s cmd=   -10 enc=   -18 cmd_spd= 105 enc_spd= 166 rpm= 20 state=0x0000 limits=0x0000 out=0x0010
+   4.04s cmd=   -10 enc=   -10 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   4.21s cmd=   -10 enc=   -10 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   4.37s cmd=   -10 enc=   -10 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 18/20 -> 100 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 100: req=01 10 00 08 00 02 04 00 00 00 64 f3 e2 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 100: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=     8 enc=     0 cmd_spd= 189 enc_spd= 133 rpm= 16 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=    48 enc=    33 cmd_spd= 249 enc_spd= 208 rpm= 25 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=    86 enc=    72 cmd_spd= 181 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   100 enc=    97 cmd_spd=   0 enc_spd=  49 rpm=  6 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   100 enc=    99 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   100 enc=    99 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=   100 enc=   100 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 19/20 -> 550 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 550: req=01 10 00 08 00 02 04 00 00 02 26 72 b3 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 550: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   118 enc=   109 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   156 enc=   142 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   199 enc=   184 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.67s cmd=   240 enc=   224 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   281 enc=   266 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   323 enc=   308 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.17s cmd=   364 enc=   349 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=   409 enc=   394 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   1.52s cmd=   451 enc=   436 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   1.69s cmd=   493 enc=   477 cmd_spd= 249 enc_spd= 250 rpm= 30 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=   533 enc=   519 cmd_spd= 193 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=   550 enc=   546 cmd_spd=   0 enc_spd=  74 rpm=  9 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=   550 enc=   549 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0010
+   2.36s cmd=   550 enc=   550 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+
+== chain 20/20 -> 950 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 950: req=01 10 00 08 00 02 04 00 00 03 b6 73 4f rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 950: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.18s cmd=   569 enc=   560 cmd_spd= 192 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   608 enc=   593 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   649 enc=   633 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   690 enc=   674 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   0.84s cmd=   732 enc=   717 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   773 enc=   758 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=   815 enc=   800 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=   857 enc=   841 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.51s cmd=   899 enc=   884 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.68s cmd=   937 enc=   923 cmd_spd= 177 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   1.84s cmd=   950 enc=   947 cmd_spd=   0 enc_spd=  41 rpm=  5 state=0x0000 limits=0x0000 out=0x0010
+   2.01s cmd=   950 enc=   949 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   2.18s cmd=   950 enc=   950 cmd_spd=   0 enc_spd=   8 rpm=  1 state=0x0000 limits=0x0000 out=0x0012
+  error +0
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   932 enc=   940 cmd_spd= 188 enc_spd= 141 rpm= 17 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   892 enc=   906 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   851 enc=   866 cmd_spd= 249 enc_spd= 241 rpm= 29 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   809 enc=   823 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=   768 enc=   782 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=   725 enc=   740 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   1.19s cmd=   683 enc=   698 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   1.36s cmd=   640 enc=   654 cmd_spd= 249 enc_spd= 199 rpm= 24 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=   597 enc=   612 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=   555 enc=   570 cmd_spd= 249 enc_spd= 233 rpm= 28 state=0x0000 limits=0x0000 out=0x0010
+   1.86s cmd=   514 enc=   528 cmd_spd= 249 enc_spd= 225 rpm= 27 state=0x0000 limits=0x0000 out=0x0010
+   2.03s cmd=   472 enc=   486 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   2.20s cmd=   431 enc=   445 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   2.36s cmd=   389 enc=   404 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   2.53s cmd=   348 enc=   362 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   2.70s cmd=   306 enc=   320 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   2.87s cmd=   265 enc=   279 cmd_spd= 249 enc_spd= 216 rpm= 26 state=0x0000 limits=0x0000 out=0x0010
+   3.04s cmd=   222 enc=   237 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   3.20s cmd=   180 enc=   195 cmd_spd= 249 enc_spd= 266 rpm= 32 state=0x0000 limits=0x0000 out=0x0010
+   3.37s cmd=   138 enc=   152 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   3.54s cmd=    98 enc=   112 cmd_spd= 249 enc_spd= 308 rpm= 37 state=0x0000 limits=0x0000 out=0x0010
+   3.70s cmd=    56 enc=    70 cmd_spd= 249 enc_spd= 291 rpm= 35 state=0x0000 limits=0x0000 out=0x0010
+   3.87s cmd=    16 enc=    29 cmd_spd= 188 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   4.04s cmd=     0 enc=     3 cmd_spd=   0 enc_spd=  66 rpm=  8 state=0x0000 limits=0x0000 out=0x0010
+   4.20s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   4.37s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   4.54s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+[PASS] chain: 20 moves, errors [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+ALL PASS

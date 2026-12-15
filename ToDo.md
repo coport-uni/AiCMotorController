@@ -341,4 +341,24 @@ Requested by the user on 2026-12-15 ("3,4 번 사이에 lerobot robot
 - [x] 1. Check the reference project (UR7e keyboard plugin, A/B/C checks) and LeRobot 0.7.0 commands
 - [x] 2. Check that a Linux container on this PC reaches both boxes -> yes; `claude_test/slan_tcp_open_check.py`
 - [x] 3. Write the plan; link it from README; correct the wrong times
-- [ ] 4. User reviews the plan; merge
+- [x] 4. User reviews the plan; merge -> PR #20 merged 2026-12-15
+
+## 2026-12-15 | Stage 1: motor primitives on both motors
+
+Target: new `claude_test/aic_d_stage1_test.py` and its logs, results in
+`docs/aic_d/aic_d_modbus_map.md` and the plan.
+Method: Claude runs each stage 1 test of `docs/oht_development_plan.md`
+on motor 1 (.140) and motor 2 (.141) and judges it by the encoder.
+The user allowed autonomous runs while both shafts are bare ("축이 비어
+있고 모터만 놓여져 있는 상태이니 확인없이 진행하면 될 것 같아. 다만
+하드웨어적 개입이 필요할때는 알려줘").
+Purpose: know which stops, chained moves and override work, and how
+fast one exchange is, before writing `aic_driver`.
+
+- [x] 1. Write the test script (limits: +-2000 pulses from session start, 500 pps) -> `claude_test/aic_d_stage1_test.py`; first override probe overshot the limit to 2300, check fixed
+- [x] 2. Decelerating stop x5, immediate stop x5, EMG x3 + alarm reset -> all pass on both motors; alarm reset turns the servo off for about 1.5 s
+- [x] 3. 20 chained absolute moves; new absolute move while moving -> errors 0; driver keeps the first target
+- [x] 4. Position override: find how 0x0008 is read, then extend/shorten x10 -> abs move: new absolute target, 20/20 both; rel move: added to the target
+- [x] 5. 1000 reads timing; 20 reconnects; second connection -> median 61 ms, p95 67-71 ms; 20/20; second connection refused
+- [x] 6. Reconnect after 10 min idle x3 (SLAN_2 #18) -> SLAN_2 7.9-8.8 s every time; follows the box through IP change (.142) and cable/port swap; back on .141
+- [ ] 7. Record results; README index; PR (full runs 16:46-17:06 unwatched; watched rerun 17:18-17:21 all pass)

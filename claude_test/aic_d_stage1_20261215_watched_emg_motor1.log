@@ -1,0 +1,43 @@
+2026-12-15 17:18:49 emg on 192.168.1.140:4001 node 1
+session start: cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+travel limit -2000..2000
+
+== EMG 1/1 ==
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 1000: req=01 10 00 08 00 02 04 00 00 03 e8 f2 b7 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 1000: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+  write EMG: req=01 05 00 0b ff 00 fd f8 rsp=01 05 00 0b ff 00 fd f8 ok
+   0.17s cmd=   283 enc=   280 cmd_spd=   0 enc_spd=  33 rpm=  4 state=0x2000 limits=0x0000 out=0x0011
+  held: cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x2000 limits=0x0000 out=0x0011
+  write alarm reset: req=01 05 00 0c ff 00 4c 39 rsp=01 05 00 0c ff 00 4c 39 ok
+  reset  0.11s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.24s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.36s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.48s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.60s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.72s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.84s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  0.96s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  1.08s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  1.21s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  1.33s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  1.45s cmd=   283 enc=   283 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0003
+  reset  1.57s cmd=   279 enc=   279 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+[PASS] EMG: still after 0.242 s, stopping distance 31, EMG bit True, servo on during EMG True, ready again 1 after 1.57 s
+[INFO] alarm reset: servo seen off at 0.11 s, encoder moved up to 4 pulses
+  write profile: req=01 10 00 02 00 06 0c 00 00 00 64 00 00 00 fa 00 c8 00 c8 49 08 rsp=01 10 00 02 00 06 e1 cb ok
+  write 0x0008 = 0: req=01 10 00 08 00 02 04 00 00 00 00 f2 09 rsp=01 10 00 08 00 02 c0 0a ok
+  write abs move to 0: req=01 05 00 11 ff 00 dc 3f rsp=01 05 00 11 ff 00 dc 3f ok
+   0.17s cmd=   261 enc=   269 cmd_spd= 188 enc_spd= 108 rpm= 13 state=0x0000 limits=0x0000 out=0x0010
+   0.34s cmd=   221 enc=   235 cmd_spd= 249 enc_spd= 274 rpm= 33 state=0x0000 limits=0x0000 out=0x0010
+   0.51s cmd=   180 enc=   195 cmd_spd= 249 enc_spd= 283 rpm= 34 state=0x0000 limits=0x0000 out=0x0010
+   0.68s cmd=   138 enc=   152 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   0.85s cmd=    96 enc=   110 cmd_spd= 249 enc_spd= 299 rpm= 36 state=0x0000 limits=0x0000 out=0x0010
+   1.01s cmd=    54 enc=    69 cmd_spd= 249 enc_spd= 191 rpm= 23 state=0x0000 limits=0x0000 out=0x0010
+   1.18s cmd=    16 enc=    29 cmd_spd= 188 enc_spd= 183 rpm= 22 state=0x0000 limits=0x0000 out=0x0010
+   1.35s cmd=     0 enc=     3 cmd_spd=   0 enc_spd=  58 rpm=  7 state=0x0000 limits=0x0000 out=0x0010
+   1.53s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.70s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0010
+   1.87s cmd=     0 enc=     0 cmd_spd=   0 enc_spd=   0 rpm=  0 state=0x0000 limits=0x0000 out=0x0012
+[PASS] return: target 0, error 0
+ALL PASS

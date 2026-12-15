@@ -268,8 +268,21 @@ is found, the driver must:
 - keep retrying the first connection for 20 s, and
 - read each box at least once a minute while it is connected.
 
-To narrow it down: swap the two boxes' network cables and see whether
-the fault follows the box or the cable and switch port.
+Narrowed down on the same day (logs
+`claude_test/aic_d_stage1_20261215_idle_reconnect_*`): after 10 min
+idle SLAN_2 needed 7.9-8.8 s every time, SLAN_1 0.16-0.18 s.
+
+| Change | SLAN_2 after 10 min idle | Ruled out |
+|---|---|---|
+| None (.141) | 8.8 s | - |
+| Address moved to .142 | 7.9 s | The IP address |
+| Cables and router ports swapped | 7.9 s | Cable and router port |
+| PC ARP entry checked during the failure | Right MAC | This PC's ARP cache |
+
+A router DHCP entry for SLAN_2's MAC at its old address .123 expired by
+itself and changed nothing. The fault follows the SLAN_2 box, or the
+way the router treats its MAC; a direct PC link without the router
+would separate the two. SLAN_2 is back on .141.
 
 ## Needed from the user
 
