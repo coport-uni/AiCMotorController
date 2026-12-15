@@ -1,0 +1,66 @@
+2026-12-15 19:12:58 reconnect on 192.168.1.141:4001 node 1
+    connect failed after 2.02 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 4.56 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 7.10 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 9.63 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 12.17 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 14.72 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 17.25 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 19.80 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+  19:13:18 try 1: -
+    connect failed after 2.01 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 4.55 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 7.09 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 9.63 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 12.16 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 14.71 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 17.25 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 19.79 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+  19:13:38 try 2: -
+    connect failed after 2.01 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 4.54 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 7.09 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 9.63 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 12.17 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+    connect failed after 14.71 s: timed out
+    arp: 192.168.1.141         00-05-f4-06-76-18     동적
+  19:13:54 try 3: 15.41 s
+  19:13:55 try 4: 0.68 s
+  19:13:55 try 5: 0.68 s
+  19:13:56 try 6: 0.68 s
+  19:13:57 try 7: 0.69 s
+  19:13:57 try 8: 0.67 s
+  19:13:58 try 9: 0.67 s
+  19:13:59 try 10: 0.68 s
+  19:13:59 try 11: 0.68 s
+  19:14:00 try 12: 0.68 s
+  19:14:01 try 13: 0.68 s
+  19:14:01 try 14: 0.68 s
+  19:14:02 try 15: 0.68 s
+  19:14:03 try 16: 0.68 s
+  19:14:03 try 17: 0.67 s
+  19:14:04 try 18: 0.68 s
+  19:14:05 try 19: 0.68 s
+  19:14:05 try 20: 0.68 s
+[FAIL] reconnect x20 (gap 0 s): 18/20 within 20 s, slowest 15.41 s

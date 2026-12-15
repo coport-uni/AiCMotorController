@@ -396,7 +396,10 @@ the same results. The full runs (16:46-17:06) were not watched; a
 shortened rerun of the stops, EMG, chained moves and override (17:18-17:21,
 `*_watched_*` logs) was made with the user watching the motors and the
 24 V switch at hand, and gave the same results. The user saw both
-motors move with no noise or anything unusual.
+motors move with no noise or anything unusual. A second watched
+rerun (19:10-19:16) repeated the override probe, the 1000 reads,
+the 20 reconnects and the second connection on both motors with the
+same results, so every stage 1 result now has a watched run.
 
 | Test | Result |
 |---|---|

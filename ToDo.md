@@ -358,8 +358,8 @@ fast one exchange is, before writing `aic_driver`.
 - [x] 1. Write the test script (limits: +-2000 pulses from session start, 500 pps) -> `claude_test/aic_d_stage1_test.py`; first override probe overshot the limit to 2300, check fixed
 - [x] 2. Decelerating stop x5, immediate stop x5, EMG x3 + alarm reset -> all pass on both motors; alarm reset turns the servo off for about 1.5 s; full runs 16:46-17:06 unwatched, confirmed by the watched rerun 17:18-17:21 (user at the bench)
 - [x] 3. 20 chained absolute moves; new absolute move while moving -> errors 0; driver keeps the first target; chain confirmed by the watched rerun 17:18-17:21, new-move-while-moving by a watched rerun about 18:57
-- [x] 4. Position override: find how 0x0008 is read, then extend/shorten x10 -> abs move: new absolute target, 20/20 both; rel move: added to the target; abs override confirmed by the watched rerun 17:18-17:21; rel-move rule unwatched only, rerun deferred by the user
-- [x] 5. 1000 reads timing; 20 reconnects; second connection -> median 61 ms, p95 67-71 ms; 20/20; second connection refused (no motion); all unwatched only, rerun deferred by the user
+- [x] 4. Position override: find how 0x0008 is read, then extend/shorten x10 -> abs move: new absolute target, 20/20 both; rel move: added to the target; abs override confirmed by the watched rerun 17:18-17:21; rel-move rule unwatched only, rerun deferred by the user; rel-move rule confirmed by the watched rerun 19:10-19:16
+- [x] 5. 1000 reads timing; 20 reconnects; second connection -> median 61 ms, p95 67-71 ms; 20/20; second connection refused (no motion); all unwatched only, rerun deferred by the user; all confirmed by the watched rerun 19:10-19:16 (61.0/60.7 ms median, 20/20, refused)
 - [x] 6. Reconnect after 10 min idle x3 (SLAN_2 #18) -> SLAN_2 7.9-8.8 s every time; follows the box through IP change (.142) and cable/port swap; back on .141
 - [x] 7. Record results; README index; PR (full runs 16:46-17:06 unwatched; watched rerun 17:18-17:21 all pass) -> PR #22
 
