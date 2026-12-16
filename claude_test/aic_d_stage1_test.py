@@ -1,6 +1,6 @@
 """Stage 1 motor primitives: stops, chained moves, override, timing.
 
-One-off bench script for stage 1 of docs/oht_development_plan.md. Each
+One-off bench script for stage 1 of docs/OHT_development_plan.md. Each
 sub-test drives one AiC-D motor and judges the result by the encoder
 (0x03EA) against the commanded position (0x03E8).
 

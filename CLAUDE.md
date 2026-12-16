@@ -55,6 +55,8 @@ serial-to-Ethernet gateway.
 | `docs/aic_mt/` | AiC-MT manual and ACSMotion SDK; its manual lists the full Modbus parameter map. |
 | `utils/` | Vendor tools: SGConfig, COM Redirector, TestView installers. |
 | `claude_test/` | One-off probe scripts and logs (shared §3 scratch area). |
+| `packages/` | `aic_driver` (motor driver) and `lerobot_robot_aic_oht` (LeRobot plugin). |
+| `external/lerobot/` | LeRobot submodule, pinned to v0.7.0. Never edit; install it editable into `.venv`. |
 | `external/CommonClaude/` | Shared conventions submodule. Never edit. |
 
 ## 2. Hardware verification
