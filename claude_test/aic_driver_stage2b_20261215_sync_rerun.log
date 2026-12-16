@@ -1,0 +1,48 @@
+2026-12-15 19:51:01 aic_driver stage 2b check ['sync']
+
+== sync 19:51:01: 20 round trips 0 -> +1000 -> 0
+  19:51:07 [PASS] 1/20 -> 1000: error x +0 z +0, Z behind X by -1.2 ms
+  19:51:12 [PASS] 1/20 -> 0: error x +0 z +0, Z behind X by -0.4 ms
+  19:51:17 [PASS] 2/20 -> 1000: error x +0 z +0, Z behind X by -6.3 ms
+  19:51:22 [PASS] 2/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:27 [PASS] 3/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:32 [PASS] 3/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:37 [PASS] 4/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:42 [PASS] 4/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:47 [PASS] 5/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:52 [PASS] 5/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:51:57 [PASS] 6/20 -> 1000: error x +0 z +0, Z behind X by -5.5 ms
+  19:52:02 [PASS] 6/20 -> 0: error x +0 z +0, Z behind X by -8.3 ms
+  19:52:07 [PASS] 7/20 -> 1000: error x +0 z +0, Z behind X by +1.2 ms
+  19:52:12 [PASS] 7/20 -> 0: error x +0 z +0, Z behind X by -5.6 ms
+  19:52:17 [PASS] 8/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:52:22 [PASS] 8/20 -> 0: error x +0 z +0, Z behind X by -1.2 ms
+  19:52:27 [PASS] 9/20 -> 1000: error x +0 z +0, Z behind X by -3.5 ms
+  19:52:32 [PASS] 9/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:52:38 [PASS] 10/20 -> 1000: error x +0 z +0, Z behind X by -1.1 ms
+  19:52:42 [PASS] 10/20 -> 0: error x +0 z +0, Z behind X by -0.1 ms
+  19:52:48 [PASS] 11/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:52:53 [PASS] 11/20 -> 0: error x +0 z +0, Z behind X by +1.1 ms
+  19:52:58 [PASS] 12/20 -> 1000: error x +0 z +0, Z behind X by -3.4 ms
+  19:53:03 [PASS] 12/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:08 [PASS] 13/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:13 [PASS] 13/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:18 [PASS] 14/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:23 [PASS] 14/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:28 [PASS] 15/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:33 [PASS] 15/20 -> 0: error x +0 z +0, Z behind X by -0.4 ms
+  19:53:38 [PASS] 16/20 -> 1000: error x +0 z +0, Z behind X by -0.2 ms
+  19:53:43 [PASS] 16/20 -> 0: error x +0 z +0, Z behind X by -0.2 ms
+  19:53:48 [PASS] 17/20 -> 1000: error x +0 z +0, Z behind X by -4.1 ms
+  19:53:53 [PASS] 17/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:53:58 [PASS] 18/20 -> 1000: error x +0 z +0, Z behind X by -0.3 ms
+  19:54:03 [PASS] 18/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  19:54:08 [PASS] 19/20 -> 1000: error x +0 z +0, Z behind X by -0.8 ms
+  19:54:13 [PASS] 19/20 -> 0: error x +0 z +0, Z behind X by -0.3 ms
+  19:54:18 [PASS] 20/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  19:54:23 [PASS] 20/20 -> 0: error x +0 z +0, Z behind X by -1.9 ms
+  19:54:23 start gap over 40 moves: median 0.2 ms, max 8.3 ms
+  19:54:23 watchdog trips 0 (want 0)
+
+sync: PASS
+ALL PASS

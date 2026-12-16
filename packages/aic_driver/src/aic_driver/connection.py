@@ -35,7 +35,10 @@ logger = logging.getLogger(__name__)
 default_port = 4001
 # Measured 2026-12-15: SLAN_2 needed up to 8.8 s after 10 min idle.
 default_connect_budget_s = 20.0
-default_connect_attempt_s = 2.0
+# A busy box refuses a second client, but Windows reports the refusal
+# only after about 2.05 s of SYN retries (measured 2026-12-15); a
+# shorter attempt would time out first and hide the refusal.
+default_connect_attempt_s = 3.0
 default_retry_pause_s = 0.5
 # Measured: one monitor read takes median 61 ms, max 136 ms.
 default_response_timeout_s = 0.5
@@ -47,6 +50,14 @@ probe_address = 0x03E7  # First monitor word; answered by every AiC-D.
 
 class ConnectionLost(ConnectionError):
     """The box could not be reached within the retry budget."""
+
+
+class BoxBusy(ConnectionLost):
+    """The box kept refusing the connection.
+
+    A box takes one TCP client at a time and refuses the rest (stage 1,
+    2026-12-15), so this almost always means another program holds it.
+    """
 
 
 class Connection:
@@ -238,6 +249,12 @@ class Connection:
                     error,
                 )
             if self._clock() >= deadline:
+                if isinstance(last_error, ConnectionRefusedError):
+                    raise BoxBusy(
+                        f"{self.host}: connection refused for "
+                        f"{self.connect_budget_s:.0f} s; another program "
+                        "probably holds this box"
+                    )
                 raise ConnectionLost(
                     f"{self.host}: no connection within "
                     f"{self.connect_budget_s:.0f} s ({last_error})"

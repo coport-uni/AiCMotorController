@@ -1,0 +1,67 @@
+2026-12-15 20:04:49 aic_driver stage 2b check ['softcut']
+
+== softcut 20:04:49: X through a relay that cuts the link mid-move
+  20:04:50 -- cut of 10 s (driver connect budget 20 s)
+  20:04:52 X before the cut: enc 474 spd 291
+  20:04:52 link cut
+  20:04:52 aic_driver.two_axis WARNING watchdog: no command for 0.28 s, stopping both axes
+  20:04:53 aic_driver.connection WARNING 127.0.0.1: read failed (0 of 37 bytes within 0.50 s), reconnecting
+  20:04:53 aic_driver.connection INFO 127.0.0.1: connect attempt 1 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:04:54 aic_driver.connection INFO 127.0.0.1: connect attempt 2 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:04:55 aic_driver.connection INFO 127.0.0.1: connect attempt 3 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:04:56 aic_driver.connection INFO 127.0.0.1: connect attempt 4 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:04:57 aic_driver.connection INFO 127.0.0.1: connect attempt 5 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:04:58 aic_driver.connection INFO 127.0.0.1: connect attempt 6 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:04:59 aic_driver.connection INFO 127.0.0.1: connect attempt 7 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:00 aic_driver.connection INFO 127.0.0.1: connect attempt 8 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:01 aic_driver.connection INFO 127.0.0.1: connect attempt 9 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:02 aic_driver.connection INFO 127.0.0.1: connect attempt 10 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:03 aic_driver.connection INFO 127.0.0.1: connected on attempt 11
+  20:05:03 link back after 10.8 s; watchdog trips 1
+  20:05:03 X after the cut: cmd 1800 enc 1800 spd 0
+  20:05:08 [PASS] cut 10 s: X still at 1800 for 5 s (moved: False), never past 1800: True, caller error: none
+  20:05:16 returned: x 0, z 0
+  20:05:16 -- cut of 30 s (driver connect budget 20 s)
+  20:05:19 X before the cut: enc 473 spd 216
+  20:05:19 link cut
+  20:05:19 aic_driver.two_axis WARNING watchdog: no command for 0.28 s, stopping both axes
+  20:05:19 aic_driver.connection WARNING 127.0.0.1: read failed (0 of 37 bytes within 0.50 s), reconnecting
+  20:05:20 aic_driver.connection INFO 127.0.0.1: connect attempt 1 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:21 aic_driver.connection INFO 127.0.0.1: connect attempt 2 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:22 aic_driver.connection INFO 127.0.0.1: connect attempt 3 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:23 aic_driver.connection INFO 127.0.0.1: connect attempt 4 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:24 aic_driver.connection INFO 127.0.0.1: connect attempt 5 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:25 aic_driver.connection INFO 127.0.0.1: connect attempt 6 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:26 aic_driver.connection INFO 127.0.0.1: connect attempt 7 failed after 0.51 s: 0 of 7 bytes within 0.50 s
+  20:05:27 aic_driver.connection INFO 127.0.0.1: connect attempt 8 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:28 aic_driver.connection INFO 127.0.0.1: connect attempt 9 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:29 aic_driver.connection INFO 127.0.0.1: connect attempt 10 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:30 aic_driver.connection INFO 127.0.0.1: connect attempt 11 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:31 aic_driver.connection INFO 127.0.0.1: connect attempt 12 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:32 aic_driver.connection INFO 127.0.0.1: connect attempt 13 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:33 aic_driver.connection INFO 127.0.0.1: connect attempt 14 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:34 aic_driver.connection INFO 127.0.0.1: connect attempt 15 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:35 aic_driver.connection INFO 127.0.0.1: connect attempt 16 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:36 aic_driver.connection INFO 127.0.0.1: connect attempt 17 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:37 aic_driver.connection INFO 127.0.0.1: connect attempt 18 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:38 aic_driver.connection INFO 127.0.0.1: connect attempt 19 failed after 0.53 s: 0 of 7 bytes within 0.50 s
+  20:05:39 aic_driver.connection INFO 127.0.0.1: connect attempt 20 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:40 aic_driver.connection INFO 127.0.0.1: connect attempt 21 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:40 aic_driver.connection INFO 127.0.0.1: connect attempt 1 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:41 aic_driver.connection INFO 127.0.0.1: connect attempt 2 failed after 0.51 s: 0 of 7 bytes within 0.50 s
+  20:05:42 aic_driver.connection INFO 127.0.0.1: connect attempt 3 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:43 aic_driver.connection INFO 127.0.0.1: connect attempt 4 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:44 aic_driver.connection INFO 127.0.0.1: connect attempt 5 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:45 aic_driver.connection INFO 127.0.0.1: connect attempt 6 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:46 aic_driver.connection INFO 127.0.0.1: connect attempt 7 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:47 aic_driver.connection INFO 127.0.0.1: connect attempt 8 failed after 0.52 s: 0 of 7 bytes within 0.50 s
+  20:05:48 aic_driver.connection INFO 127.0.0.1: connect attempt 9 failed after 0.50 s: 0 of 7 bytes within 0.50 s
+  20:05:49 aic_driver.connection INFO 127.0.0.1: connected on attempt 10
+  20:05:49 caller got ConnectionLost after 30.3 s: 127.0.0.1: no connection within 20 s (0 of 7 bytes within 0.50 s)
+  20:05:49 link back after 30.3 s; watchdog trips 2
+  20:05:49 X after the cut: cmd 1800 enc 1800 spd 0
+  20:05:54 [PASS] cut 30 s: X still at 1800 for 5 s (moved: False), never past 1800: True, caller error: ConnectionLost
+  20:06:02 returned: x 0, z 0
+
+softcut: PASS
+ALL PASS

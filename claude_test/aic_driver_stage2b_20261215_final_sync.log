@@ -1,0 +1,49 @@
+2026-12-15 20:42:55 aic_driver stage 2b check ['sync']
+
+== sync 20:42:55: 20 round trips 0 -> +1000 -> 0
+  20:43:00 [PASS] 1/20 -> 1000: error x +0 z +0, Z behind X by +6.3 ms
+  20:43:05 [PASS] 1/20 -> 0: error x +0 z +0, Z behind X by -2.9 ms
+  20:43:10 [PASS] 2/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  20:43:15 [PASS] 2/20 -> 0: error x +0 z +0, Z behind X by -1.2 ms
+  20:43:20 [PASS] 3/20 -> 1000: error x +0 z +0, Z behind X by +4.0 ms
+  20:43:25 [PASS] 3/20 -> 0: error x +0 z +0, Z behind X by +9.2 ms
+  20:43:31 [PASS] 4/20 -> 1000: error x +0 z +0, Z behind X by +3.9 ms
+  20:43:36 [PASS] 4/20 -> 0: error x +0 z +0, Z behind X by +6.8 ms
+  20:43:41 [PASS] 5/20 -> 1000: error x +0 z +0, Z behind X by -4.4 ms
+  20:43:46 [PASS] 5/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  20:43:51 [PASS] 6/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  20:43:56 [PASS] 6/20 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  20:44:01 [PASS] 7/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  20:44:06 [PASS] 7/20 -> 0: error x +0 z +0, Z behind X by +5.3 ms
+  20:44:11 [PASS] 8/20 -> 1000: error x +0 z +0, Z behind X by +8.0 ms
+  20:44:16 [PASS] 8/20 -> 0: error x +0 z +0, Z behind X by +13.0 ms
+  20:44:21 [PASS] 9/20 -> 1000: error x +0 z +0, Z behind X by -2.7 ms
+  20:44:26 [PASS] 9/20 -> 0: error x +0 z +0, Z behind X by +8.3 ms
+  20:44:31 [PASS] 10/20 -> 1000: error x +0 z +0, Z behind X by +3.2 ms
+  20:44:36 [PASS] 10/20 -> 0: error x +0 z +0, Z behind X by +3.0 ms
+  20:44:41 [PASS] 11/20 -> 1000: error x +0 z +0, Z behind X by -0.7 ms
+  20:44:46 [PASS] 11/20 -> 0: error x +0 z +0, Z behind X by +4.4 ms
+  20:44:51 [PASS] 12/20 -> 1000: error x +0 z +0, Z behind X by +1.1 ms
+  20:44:56 [PASS] 12/20 -> 0: error x +0 z +0, Z behind X by +16.4 ms
+  20:45:01 [PASS] 13/20 -> 1000: error x +0 z +0, Z behind X by +5.9 ms
+  20:45:06 [PASS] 13/20 -> 0: error x +0 z +0, Z behind X by -7.8 ms
+  20:45:11 [PASS] 14/20 -> 1000: error x +0 z +0, Z behind X by -4.8 ms
+  20:45:16 [PASS] 14/20 -> 0: error x +0 z +0, Z behind X by +5.0 ms
+  20:45:21 [PASS] 15/20 -> 1000: error x +0 z +0, Z behind X by +2.1 ms
+  20:45:26 [PASS] 15/20 -> 0: error x +0 z +0, Z behind X by -7.1 ms
+  20:45:31 [PASS] 16/20 -> 1000: error x +0 z +0, Z behind X by -2.9 ms
+  20:45:36 [PASS] 16/20 -> 0: error x +0 z +0, Z behind X by +3.4 ms
+  20:45:42 [PASS] 17/20 -> 1000: error x +0 z +0, Z behind X by +0.0 ms
+  20:45:47 [PASS] 17/20 -> 0: error x +0 z +0, Z behind X by +5.9 ms
+  20:45:52 [PASS] 18/20 -> 1000: error x +0 z +0, Z behind X by -4.9 ms
+  20:45:57 [PASS] 18/20 -> 0: error x +0 z +0, Z behind X by +4.6 ms
+  20:46:02 [PASS] 19/20 -> 1000: error x +0 z +0, Z behind X by +7.4 ms
+  20:46:06 aic_driver.connection WARNING 192.168.1.141: read failed (20 of 37 bytes within 0.50 s), reconnecting
+  20:46:07 [PASS] 19/20 -> 0: error x +0 z +0, Z behind X by +18.3 ms
+  20:46:12 [PASS] 20/20 -> 1000: error x +0 z +0, Z behind X by -3.1 ms
+  20:46:17 [PASS] 20/20 -> 0: error x +0 z +0, Z behind X by +5.9 ms
+  20:46:17 start gap over 40 moves: median 4.4 ms, max 18.3 ms
+  20:46:17 watchdog trips 0 (want 0)
+
+sync: PASS
+ALL PASS

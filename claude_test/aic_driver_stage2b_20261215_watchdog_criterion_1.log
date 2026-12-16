@@ -1,0 +1,12 @@
+  20:53:11 aic_driver.connection INFO 192.168.1.141: connect attempt 1 failed after 3.02 s: timed out
+  20:53:15 aic_driver.connection INFO 192.168.1.141: connect attempt 2 failed after 3.00 s: timed out
+  20:53:16 aic_driver.connection INFO 192.168.1.141: connected on attempt 3
+  20:53:17 aic_driver.two_axis WARNING watchdog: no command for 0.28 s, stopping both axes
+2026-12-15 20:53:08 aic_driver stage 2b check ['watchdog']
+
+== watchdog 20:53:08: start 0 -> +1000, then send nothing
+  20:53:19 [PASS] watchdog fired 0.27 s after the last command; motion ended and within 2 pulses of rest: x, z 0.21 s, 0.20 s (limit 0.5 s); stopped at x 64, z 65 (target 1000)
+  20:53:20 returned: x 0, z 0
+
+watchdog: PASS
+ALL PASS

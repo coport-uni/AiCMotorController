@@ -108,10 +108,28 @@ gives 10 Hz, up to 66 ms gives 5 Hz.
 | Unit tests | Unit conversion, negative and 32-bit values, CRC errors, missing answers |
 | Both axes together, 20 round trips | ±1 pulse on both; starts within 50 ms of each other |
 | Target outside the soft limit | Refused before anything is sent |
-| Caller stops sending commands | Decelerating stop within 0.5 s |
+| Caller stops sending commands | Watchdog (0.25 s) sends an immediate stop; within 0.5 s the commanded speed is 0 and each encoder is within 2 pulses of rest |
 | Network cable pulled during a move | Stops at the last target; no motion by itself after reconnecting |
 | A second program starts | Refused while the first one holds the motors |
 | 30 min of motion, including a 10 min pause | No unrecovered communication error |
+
+Stage 2 results (2026-12-15, both motors, user at the bench; logs
+`claude_test/aic_driver_hw_check_*` and `claude_test/aic_driver_stage2b_*`):
+
+| Test | Result |
+|---|---|
+| Both axes together, 20 round trips | Error 0 on all 40 moves; start gap median 4.4 ms, max 18.3 ms |
+| Caller stops sending commands | Watchdog fired after 0.25-0.28 s quiet; motion ended and within 2 pulses of rest 0.20-0.23 s later |
+| Network link cut during a move | Tested with a software relay, not a cable: X finished its last target and did not move after the link came back; a 30 s cut gave the caller `ConnectionLost`, a 10 s cut was bridged by the reconnect |
+| A second program starts | Refused with `BoxBusy`; the first kept moving |
+| 30 min with a 10 min pause | 242 moves, no exception, 0 reconnects |
+
+The criterion for "caller stops sending commands" was changed on the
+bench. A decelerating stop left the axes moving 0.52-0.60 s after the
+watchdog fired, so the user chose the immediate stop (servo stays on,
+no alarm) and the "motion ended and near rest" criterion. Revisit the
+stop once the hoist carries a load. A real cable pull, where the box
+may still hold the old connection, is not tested yet.
 
 ### Stage 3: `aic_oht` plugin
 

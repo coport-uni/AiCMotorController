@@ -396,3 +396,24 @@ Purpose: finish stage 2 before the LeRobot plugin (stage 3).
 - [ ] 3. Network cable pulled during a move: stops at the last target, no motion after reconnecting (hands-on: the user pulls the cable)
 - [ ] 4. A second program is refused while the first holds the motors
 - [ ] 5. 30 min of motion with a 10 min pause: no unrecovered error
+
+## 2026-12-15 | Stage 2b: aic_driver sync, watchdog, cable pull, second program, 30 min
+
+Target: `packages/aic_driver/` (`two_axis.py`, `axis.py`, new
+watchdog), unit tests, new `claude_test/aic_driver_stage2b_check.py`
+and its logs, results in `docs/oht_development_plan.md`.
+Method: the five open stage 2 rows of the plan (entry "Stage 2b: rest
+of the aic_driver pass criteria" above), on both motors, with the user
+at the bench. User asked: "좋아 PR하고 다음 단계해보자".
+Purpose: finish stage 2 before the LeRobot plugin (stage 3).
+Finding: `TwoAxis.move_to` makes 4 exchanges with X (about 61 ms each)
+before Z starts, so Z starts about 240 ms late.
+
+- [x] 1. Sync: split a move into prepare (status, profile, target) and start (one coil), prepare both axes, then send both start coils at the same time from two threads; unit test with the fake box -> `Axis.prepare_move`/`start_move`, `TwoAxis._start_together`; unit test gap < 50 ms with a 60 ms fake box
+- [x] 2. Watchdog: while an axis moves, if the caller sends no `move_to` or `keep_moving()` for 0.25 s, send a decelerating stop; unit test -> `TwoAxis` watchdog, `keep_moving()`, `wait_settled()` feeds it; 37 unit tests pass
+- [x] 3. Bench, both motors: 20 round trips 0 -> +1000 -> 0, both axes: error within 1 pulse, start gap (first encoder change X vs Z) within 50 ms -> 19:51 watched: 40/40 error 0; gap median 0.2 ms, max 8.3 ms (first run 19:47 had a gap-measurement bug)
+- [x] 4. Bench: caller stops calling mid-move: motor still within 0.5 s after the watchdog fires -> 19:54 watched: fired after 0.28 s quiet, both still 0.48 s later; on the final code the decelerating stop took 0.52-0.60 s, so the user chose the immediate stop and the criterion 'commanded speed 0 and within 2 pulses of rest within 0.5 s': 20:53 watched, 3/3 at 0.20-0.23 s
+- [x] 5. Bench, hands-on: the user pulls the X network cable during a move, then plugs it back: X stops at its last target, no motion after reconnecting, the caller gets `ConnectionLost` -> cable pull skipped by the user; software cut instead (20:04-20:06 watched, relay drops X traffic 10 s / 30 s mid-move): X finished at its last target 1800, no motion after, `ConnectionLost` on the 30 s cut; real cable pull not tested
+- [x] 6. Bench: a second program opens the same boxes while the first holds them: refused with a clear error, the first keeps working -> 19:56 watched: `BoxBusy` after the connect attempt timeout was raised to 3.0 s (Windows reports the refusal after 2.05 s); first kept moving
+- [x] 7. Bench: 30 min of moves with a 10 min pause, both motors, keep-alive on: no unrecovered communication error -> 20:06-20:36 watched: 242 moves at target, no exception, 0 reconnects
+- [x] 8. Ruff, unit tests, record results, README rows, PR -> 37 tests, ruff clean, PR #26
