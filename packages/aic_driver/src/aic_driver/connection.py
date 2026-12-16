@@ -7,11 +7,19 @@ caller where that is safe:
 
 - Connecting retries for up to ``connect_budget_s`` seconds, and the
   connection counts as open only after a monitor read is answered.
-- A read that fails is sent once more after reconnecting.
+- A read whose answer does not come is sent once more on the same
+  connection, then once more after reconnecting. A box sometimes drops
+  one answer, for example right after a speed change during a move
+  (issue #31); resending costs one timeout, reconnecting more.
 - A write is never sent twice. The box may have executed it before the
   answer was lost, and a repeated motion command could move the motor
   again. A failed write closes the connection and raises
   ``ConnectionLost``; the next call reconnects.
+- A quick exchange (``quick=True``), used for stops after a failure,
+  never reconnects and waits at most ``quick_lock_wait_s`` for another
+  thread's exchange: a box whose cable was pulled kept refusing new
+  connections for over 20 s (issue #31), and a stop that waited for it
+  left the program hanging. Such a box still runs to its last target.
 - While open, a background thread reads the box every
   ``keepalive_s`` seconds when nothing else has, so the link does not
   go idle long enough to drop out.
@@ -40,10 +48,13 @@ default_connect_budget_s = 20.0
 # shorter attempt would time out first and hide the refusal.
 default_connect_attempt_s = 3.0
 default_retry_pause_s = 0.5
-# Measured: one monitor read takes median 61 ms, max 136 ms.
-default_response_timeout_s = 0.5
+# Measured with Nodelay on: one monitor read takes median 15 ms, max
+# 113 ms in 2387 reads (2026-12-16). A lost answer costs this long.
+default_response_timeout_s = 0.2
 # Drop-outs appeared after 6 min idle and never after 5 min.
 default_keepalive_s = 30.0
+# One exchange with its resend takes at most two response timeouts.
+quick_lock_wait_s = 2 * default_response_timeout_s + 0.1
 
 probe_address = 0x03E7  # First monitor word; answered by every AiC-D.
 
@@ -56,7 +67,8 @@ class BoxBusy(ConnectionLost):
     """The box kept refusing the connection.
 
     A box takes one TCP client at a time and refuses the rest (stage 1,
-    2026-12-15), so this almost always means another program holds it.
+    2026-12-15): either another program holds it, or its network cable
+    was pulled and the box still holds the old connection (issue #31).
     """
 
 
@@ -106,6 +118,7 @@ class Connection:
         self._stop_keepalive = threading.Event()
         self._keepalive_thread: threading.Thread | None = None
         self.reconnect_count = 0
+        self.resend_count = 0
 
     # -- life cycle ---------------------------------------------------
 
@@ -150,17 +163,27 @@ class Connection:
 
     # -- exchanges ----------------------------------------------------
 
-    def read(self, function: int, address: int, count: int) -> bytes:
+    def read(
+        self, function: int, address: int, count: int, quick: bool = False
+    ) -> bytes:
         """Read and return the payload, retrying once after a drop.
+
+        Args:
+            function: Modbus read function code.
+            address: First register.
+            count: Number of registers.
+            quick: Never reconnect; see the module notes.
 
         Raises:
             ConnectionLost: If the box cannot be reached.
             modbus.ModbusError: If the box answers with an error.
         """
         request = modbus.build_read(self.node, function, address, count)
+        if quick:
+            return self._exchange_quick(request)
         with self._lock:
             try:
-                return self._exchange(request)
+                return self._exchange_resending(request)
             except (OSError, _NoAnswer) as first:
                 logger.warning(
                     "%s: read failed (%s), reconnecting", self.host, first
@@ -199,24 +222,55 @@ class Connection:
                     f"{self.host}: write lost ({error}); not repeated"
                 ) from error
 
-    def write_repeatable(self, request: bytes) -> None:
+    def write_repeatable(self, request: bytes, quick: bool = False) -> None:
         """Send a write that is safe to repeat, such as a stop.
 
         Unlike ``write``, a lost answer leads to a reconnect and one
         more try.
 
+        Args:
+            request: The Modbus write frame.
+            quick: Never reconnect; see the module notes.
+
         Raises:
             ConnectionLost: If the box cannot be reached.
             modbus.ModbusError: If the box answers with an error.
         """
+        if quick:
+            self._exchange_quick(request)
+            return
         with self._lock:
-            try:
-                self.write(request)
-            except ConnectionLost as first:
-                logger.warning("%s: %s, sending again", self.host, first)
-                self.write(request)
+            if self._sock is not None:
+                try:
+                    self._exchange_resending(request)
+                    return
+                except (OSError, _NoAnswer) as first:
+                    logger.warning(
+                        "%s: %s, reconnecting and sending again",
+                        self.host,
+                        first,
+                    )
+                    self._drop()
+            self.write(request)
 
     # -- internals ----------------------------------------------------
+
+    def _exchange_quick(self, request: bytes) -> bytes:
+        # Only for requests that may run twice (reads, stops).
+        if not self._lock.acquire(timeout=quick_lock_wait_s):
+            raise ConnectionLost(f"{self.host}: busy reconnecting")
+        try:
+            if self._sock is None:
+                raise ConnectionLost(f"{self.host}: not connected")
+            try:
+                return self._exchange_resending(request)
+            except (OSError, _NoAnswer) as error:
+                self._drop()
+                raise ConnectionLost(
+                    f"{self.host}: no answer ({error})"
+                ) from error
+        finally:
+            self._lock.release()
 
     def _connect_with_retry(self) -> None:
         self._drop()
@@ -253,7 +307,8 @@ class Connection:
                     raise BoxBusy(
                         f"{self.host}: connection refused for "
                         f"{self.connect_budget_s:.0f} s; another program "
-                        "probably holds this box"
+                        "holds this box, or its cable was pulled and the "
+                        "box still holds the old connection"
                     )
                 raise ConnectionLost(
                     f"{self.host}: no connection within "
@@ -285,6 +340,19 @@ class Connection:
         answer = self._receive(request)
         self._last_exchange = self._clock()
         return modbus.check_answer(request, answer)
+
+    def _exchange_resending(self, request: bytes) -> bytes:
+        # Only for requests that may run twice. A late answer to the
+        # first try is the same as the answer to the second, so the
+        # stream stays in step.
+        try:
+            return self._exchange(request)
+        except _NoAnswer as first:
+            if self._sock is None:
+                raise
+            logger.info("%s: no answer (%s), sending again", self.host, first)
+            self.resend_count += 1
+            return self._exchange(request)
 
     def _discard_stale_bytes(self) -> None:
         # A late answer to an earlier, timed-out request would otherwise
