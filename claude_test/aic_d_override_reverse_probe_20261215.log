@@ -1,0 +1,69 @@
+2026-12-15 21:29:01 override reverse probe ['x', 'z']
+
+== x (192.168.1.140) 21:29:01
+  before override: cmd 237 enc 222 cmd_spd 249
+  sent target 100 with coil 0x001C at 1.14 s
+   1.20s cmd   272 enc   257 cmd_spd   241 enc_spd   291 inpos False fault 0x0000
+   1.26s cmd   284 enc   270 cmd_spd   200 enc_spd   208 inpos False fault 0x0000
+   1.33s cmd   295 enc   282 cmd_spd   155 enc_spd   158 inpos False fault 0x0000
+   1.38s cmd   303 enc   293 cmd_spd   110 enc_spd   158 inpos False fault 0x0000
+   1.44s cmd   299 enc   298 cmd_spd   129 enc_spd    16 inpos False fault 0x0000
+   1.50s cmd   290 enc   295 cmd_spd   174 enc_spd    99 inpos False fault 0x0000
+   1.56s cmd   278 enc   287 cmd_spd   219 enc_spd   175 inpos False fault 0x0000
+   1.62s cmd   262 enc   275 cmd_spd   249 enc_spd   241 inpos False fault 0x0000
+   1.69s cmd   248 enc   261 cmd_spd   249 enc_spd   191 inpos False fault 0x0000
+   1.75s cmd   233 enc   247 cmd_spd   249 enc_spd   241 inpos False fault 0x0000
+   1.81s cmd   218 enc   232 cmd_spd   249 enc_spd   274 inpos False fault 0x0000
+   1.88s cmd   203 enc   217 cmd_spd   249 enc_spd   291 inpos False fault 0x0000
+   1.92s cmd   188 enc   202 cmd_spd   249 enc_spd   299 inpos False fault 0x0000
+   1.98s cmd   173 enc   187 cmd_spd   249 enc_spd   299 inpos False fault 0x0000
+   2.05s cmd   158 enc   172 cmd_spd   249 enc_spd   308 inpos False fault 0x0000
+   2.11s cmd   142 enc   156 cmd_spd   249 enc_spd   199 inpos False fault 0x0000
+   2.17s cmd   128 enc   142 cmd_spd   232 enc_spd   308 inpos False fault 0x0000
+   2.23s cmd   115 enc   127 cmd_spd   183 enc_spd   258 inpos False fault 0x0000
+   2.30s cmd   105 enc   115 cmd_spd   138 enc_spd   208 inpos False fault 0x0000
+   2.36s cmd   100 enc   106 cmd_spd     0 enc_spd   116 inpos False fault 0x0000
+   2.42s cmd   100 enc   102 cmd_spd     0 enc_spd    41 inpos False fault 0x0000
+   2.48s cmd   100 enc   100 cmd_spd     0 enc_spd    16 inpos False fault 0x0000
+   2.53s cmd   100 enc   100 cmd_spd     0 enc_spd     8 inpos False fault 0x0000
+   2.59s cmd   100 enc   100 cmd_spd     0 enc_spd     8 inpos False fault 0x0000
+   2.66s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.72s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.78s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos True fault 0x0000
+   2.84s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos True fault 0x0000
+   2.89s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos True fault 0x0000
+  [INFO] x: peak cmd 303, rest at cmd 100 enc 100; reversed to the new target
+  returned: enc 0
+
+== z (192.168.1.141) 21:29:05
+  before override: cmd 238 enc 222 cmd_spd 249
+  sent target 100 with coil 0x001C at 1.16 s
+   1.24s cmd   276 enc   260 cmd_spd   241 enc_spd   191 inpos False fault 0x0000
+   1.30s cmd   292 enc   278 cmd_spd   185 enc_spd   199 inpos False fault 0x0000
+   1.36s cmd   303 enc   292 cmd_spd   133 enc_spd   183 inpos False fault 0x0000
+   1.44s cmd   307 enc   301 cmd_spd   104 enc_spd   116 inpos False fault 0x0000
+   1.50s cmd   298 enc   301 cmd_spd   157 enc_spd    58 inpos False fault 0x0000
+   1.56s cmd   286 enc   294 cmd_spd   205 enc_spd   108 inpos False fault 0x0000
+   1.62s cmd   273 enc   285 cmd_spd   246 enc_spd   191 inpos False fault 0x0000
+   1.67s cmd   257 enc   271 cmd_spd   249 enc_spd   250 inpos False fault 0x0000
+   1.74s cmd   244 enc   258 cmd_spd   249 enc_spd   291 inpos False fault 0x0000
+   1.80s cmd   229 enc   243 cmd_spd   249 enc_spd   274 inpos False fault 0x0000
+   1.86s cmd   212 enc   227 cmd_spd   249 enc_spd   250 inpos False fault 0x0000
+   1.92s cmd   198 enc   212 cmd_spd   249 enc_spd   258 inpos False fault 0x0000
+   1.99s cmd   183 enc   197 cmd_spd   249 enc_spd   274 inpos False fault 0x0000
+   2.03s cmd   168 enc   182 cmd_spd   249 enc_spd   274 inpos False fault 0x0000
+   2.09s cmd   153 enc   167 cmd_spd   249 enc_spd   283 inpos False fault 0x0000
+   2.16s cmd   138 enc   152 cmd_spd   249 enc_spd   283 inpos False fault 0x0000
+   2.22s cmd   122 enc   136 cmd_spd   213 enc_spd   199 inpos False fault 0x0000
+   2.28s cmd   112 enc   124 cmd_spd   171 enc_spd   158 inpos False fault 0x0000
+   2.34s cmd   103 enc   112 cmd_spd   126 enc_spd   199 inpos False fault 0x0000
+   2.41s cmd   100 enc   105 cmd_spd     0 enc_spd    66 inpos False fault 0x0000
+   2.45s cmd   100 enc   101 cmd_spd     0 enc_spd    33 inpos False fault 0x0000
+   2.52s cmd   100 enc   100 cmd_spd     0 enc_spd     8 inpos False fault 0x0000
+   2.58s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.64s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.70s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.77s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+   2.83s cmd   100 enc   100 cmd_spd     0 enc_spd     0 inpos False fault 0x0000
+  [INFO] z: peak cmd 307, rest at cmd 100 enc 100; reversed to the new target
+  returned: enc 0

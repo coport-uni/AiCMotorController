@@ -37,10 +37,13 @@ class FakeAiC:
         answer_delay_s: Pause before every answer, like the 61 ms of
             the real box.
         write_times: ``time.monotonic()`` of every write, in order.
+        busy_refusals: Refuse this many more start coils (exception 4),
+            like a driver that is finishing a move.
     """
 
     def __init__(self) -> None:
         self.hold_motion = False
+        self.busy_refusals = 0
         self.moving = False
         self.answer_delay_s = 0.0
         self.write_times: list[float] = []
@@ -127,6 +130,23 @@ class FakeAiC:
             data += [0] * (count - len(data))
             payload = b"".join(v.to_bytes(2, "big") for v in data)
             body = bytes([node, function, len(payload)]) + payload
+            return body + modbus.crc16(body)
+        refuse = (
+            function == modbus.write_coil
+            and address == modbus.coil_position_override
+            and not self.moving
+        )
+        if (
+            function == modbus.write_coil
+            and address in (modbus.coil_abs_move, modbus.coil_position_override)
+            and self.busy_refusals > 0
+        ):
+            # Like a driver finishing a move: start coils are refused.
+            self.busy_refusals -= 1
+            refuse = True
+        if refuse:
+            # The real AiC-D refuses an override at rest (exception 4).
+            body = bytes([node, function | modbus.exception_flag, 4])
             return body + modbus.crc16(body)
         self.writes.append(request)
         self.write_times.append(time.monotonic())

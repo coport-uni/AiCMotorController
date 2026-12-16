@@ -1,0 +1,52 @@
+2026-12-15 22:10:24 aic_oht stage 4 check ['api', 'replay', 'limit', 'interrupt'], data root C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/stage4_data
+
+== api 22:10:24: make_robot_from_config + send_action
+  22:10:24 encoders before: x 0, z 0
+  22:10:28 [PASS] x -> x +10 z +0 mm: encoder x 500 z 0, idle axis peak 0 pulses
+  22:10:31 [PASS] x -> x +0 z +0 mm: encoder x 0 z 0, idle axis peak 0 pulses
+  22:10:34 [PASS] z -> x +0 z +10 mm: encoder x 0 z 500, idle axis peak 0 pulses
+  22:10:37 [PASS] z -> x +0 z +0 mm: encoder x 0 z 0, idle axis peak 0 pulses
+  22:10:41 [PASS] both -> x +10 z +10 mm: encoder x 500 z 500
+  22:10:44 [PASS] both -> x +0 z +0 mm: encoder x 0 z 0
+  22:10:45 encoders after: x 0, z 0
+
+== replay 22:10:45: lerobot-replay, round trip X then Z +10 mm
+  22:10:45 encoders before: x 0, z 0
+  22:10:45 running: lerobot-replay --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=bench --dataset.repo_id=local/aic_oht_round_trip --dataset.root=C:\Users\USER_55_DeepLearning\AppData\Local\Temp\claude\s\819610876612\scratchpad\stage4_data\aic_oht_round_trip --dataset.episode=0 --dataset.fps=10 --play_sounds=false
+  22:11:46 exit code 0 after 61.0 s
+  22:11:46 |     observe     mean  63.65 ms · worst 117.02 ms ·  18.3% of work · 150 calls
+  22:11:46 |     send        mean 284.67 ms · worst 665.56 ms ·  81.7% of work · 150 calls
+  22:11:46 |   pacing headroom: 11.8 ms slept per tick on average (max 45.9 ms) — near zero means the loop is saturated
+  22:11:46 | INFO 2026-12-15 22:11:46 \aic_oht.py:155 bench AicOHT disconnected
+  22:11:47 encoders after the command: x 0, z 0
+  22:11:47 [PASS] command: exit code 0, final encoder x 0 z 0
+  22:12:49 logged replay exit code 0 after 62.7 s
+  22:12:50 encoders after the logged run: x 0, z 0
+  22:12:50 [PASS] logged run: 150 observations, peak x 500 z 500 pulses, final x 0 z 0
+
+== limit 22:12:50: target 50 mm, soft limit 2000 pulses
+  22:12:51 encoders before: x 0, z 0
+  22:13:25 encoders API path: x 2000, z 0
+  22:13:38 encoders returned: x 0, z 0
+  22:13:38 running: lerobot-replay --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=bench --dataset.repo_id=local/aic_oht_limit --dataset.root=C:\Users\USER_55_DeepLearning\AppData\Local\Temp\claude\s\819610876612\scratchpad\stage4_data\aic_oht_limit --dataset.episode=0 --dataset.fps=10 --play_sounds=false
+  22:14:46 exit code 0 after 68.0 s
+  22:14:46 |     observe     mean  63.27 ms · worst  74.93 ms ·  15.5% of work · 145 calls
+  22:14:46 |     send        mean 345.54 ms · worst 608.60 ms ·  84.5% of work · 145 calls
+  22:14:46 |   pacing headroom: 11.0 ms slept per tick on average (max 48.5 ms) — near zero means the loop is saturated
+  22:14:46 | INFO 2026-12-15 22:14:46 \aic_oht.py:155 bench AicOHT disconnected
+  22:14:47 encoders replay path: x 2000, z 0
+  22:15:01 encoders returned: x 0, z 0
+  22:15:01 [PASS] API rests at x 2000, replay at x 2000 (soft limit 2000); replay exit 0
+
+== interrupt 22:15:01: KeyboardInterrupt 2 s into the round trip
+  22:15:01 encoders before: x 0, z 0
+  22:15:06 logged replay exit code 3221225786 after 4.9 s
+  22:15:06 |   File "<frozen importlib._bootstrap_external>", line 1605, in find_spec
+  22:15:06 |   File "<frozen importlib._bootstrap_external>", line 147, in _path_stat
+  22:15:06 | KeyboardInterrupt
+  22:15:07 encoders after the interrupt: x 0, z 0
+  22:15:07 [FAIL] no confirmed stop (interrupt ['interrupt', 13643.421], stop None)
+  22:15:08 encoders returned: x 0, z 0
+
+api: PASS, replay: PASS, limit: PASS, interrupt: FAIL
+SOME FAILED

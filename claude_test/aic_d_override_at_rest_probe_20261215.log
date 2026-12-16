@@ -1,0 +1,7 @@
+2026-12-15 22:05:45 override-at-rest probe on X (192.168.1.140)
+  at rest: cmd 20 enc 20 cmd_spd 0 moving False
+  target register = 20 (current position): ok
+  override 0x001C at rest: refused, exception code 4
+  after: cmd 20 enc 20 fault 0x0000
+  abs move 0x0011 at rest: accepted
+  after: cmd 20 enc 20 fault 0x0000

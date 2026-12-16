@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import logging
 import math
+import sys
+import time
 from functools import cached_property
 
 from aic_driver import Connection, TwoAxis
@@ -26,6 +28,9 @@ from .config_aic_oht import AicOHTConfig
 logger = logging.getLogger(__name__)
 
 axis_names = ("x", "z")
+# After an interrupt, how long to wait for commanded speed 0 on both axes.
+stop_confirm_s = 1.0
+stop_poll_s = 0.02
 
 
 class StartPoseError(ValueError):
@@ -51,6 +56,7 @@ class AicOHT(Robot):
         self._last_command_mm: dict[str, float] = {}
         self._last_sent_pulses: tuple[int, int] | None = None
         self._trips_at_last_move = 0
+        self.last_interrupt_stop_s: float | None = None
 
     # -- features -------------------------------------------------------
 
@@ -120,15 +126,24 @@ class AicOHT(Robot):
     def disconnect(self) -> None:
         """Let the last target finish, then close both boxes.
 
+        Called while an exception propagates, such as Ctrl-C reaching the
+        ``finally`` of ``lerobot-replay``, it instead sends an immediate
+        stop and waits for commanded speed 0 on both axes before closing.
+
         A replay ends with its last action, so closing at once would cut
         the final move short. If the axes do not settle within
         ``disconnect_settle_s`` they are stopped. If the watchdog has
         already stopped them, the target will not be reached: no wait.
         """
         assert self.oht is not None
+        if sys.exc_info()[0] is not None:
+            self._stop_on_interrupt(sys.exc_info()[0].__name__)
         stopped = self.oht.watchdog_trips > self._trips_at_last_move
+        interrupted = self.last_interrupt_stop_s is not None
         try:
-            if self._last_sent_pulses is not None and not stopped:
+            if self._last_sent_pulses is not None and not (
+                stopped or interrupted
+            ):
                 x, z = self._last_sent_pulses
                 try:
                     self.oht.wait_settled(x, z, self.config.disconnect_settle_s)
@@ -204,6 +219,31 @@ class AicOHT(Robot):
         return {f"{axis}.pos": value for axis, value in sent.items()}
 
     # -- helpers --------------------------------------------------------
+
+    def _stop_on_interrupt(self, reason: str) -> None:
+        assert self.oht is not None
+        started = time.monotonic()
+        try:
+            self.oht.stop(immediate=True)
+            while time.monotonic() - started < stop_confirm_s:
+                if all(s.commanded_speed == 0 for s in self.oht.status()):
+                    self.last_interrupt_stop_s = time.monotonic() - started
+                    logger.warning(
+                        "%s: %s, stopped: commanded speed 0 after %.2f s",
+                        self,
+                        reason,
+                        self.last_interrupt_stop_s,
+                    )
+                    return
+                time.sleep(stop_poll_s)
+            logger.warning(
+                "%s: %s, commanded speed not 0 within %.1f s",
+                self,
+                reason,
+                stop_confirm_s,
+            )
+        except Exception as error:
+            logger.warning("%s: stop after %s failed: %s", self, reason, error)
 
     def _pulses(self, mm: float) -> int:
         return round(mm * self.config.pulses_per_mm)

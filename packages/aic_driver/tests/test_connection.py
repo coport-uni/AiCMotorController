@@ -129,3 +129,33 @@ def test_move_sends_profile_target_and_abs_coil(box):
     ]
     assert axis.wait_settled(-500, timeout_s=1.0).encoder == -500
     connection.close()
+
+
+def test_override_after_the_move_ended_restarts_with_abs_move(box):
+    # Between prepare_move and start_move the move can end; the driver
+    # then refuses the override (exception 4), so the abs coil is sent.
+    connection = connect(box)
+    axis = Axis(connection, -2000, 2000)
+    box.hold_motion = True
+    axis.move_to(500)
+    coil = axis.prepare_move(800)
+    assert coil == modbus.coil_position_override
+    box.moving = False
+    axis.start_move(coil)
+    assert box.moving
+    assert box.writes[-1] == modbus.build_write_coil(1, modbus.coil_abs_move)
+    connection.close()
+
+
+def test_start_is_retried_while_the_driver_finishes_a_move(box):
+    connection = connect(box)
+    axis = Axis(connection, -2000, 2000)
+    box.hold_motion = True
+    axis.move_to(500)
+    coil = axis.prepare_move(800)
+    box.moving = False
+    box.busy_refusals = 3
+    axis.start_move(coil)
+    assert box.moving and box.busy_refusals == 0
+    assert box.writes[-1] == modbus.build_write_coil(1, modbus.coil_abs_move)
+    connection.close()

@@ -110,18 +110,31 @@ class TwoAxis:
         self.close()
 
     def status(self) -> tuple[Status, Status]:
-        """Read both axes."""
-        return self.x.status(), self.z.status()
+        """Read both axes at the same time, one thread per box.
+
+        Raises:
+            ConnectionLost: If a box cannot be reached.
+        """
+        results: dict[str, Status] = {}
+
+        def read(axis: Axis) -> None:
+            results[axis.name] = axis.status()
+
+        errors = self._on_both(read)
+        if errors:
+            raise errors[0]
+        return results[self.x.name], results[self.z.name]
 
     def move_to(
         self, x_target: int, z_target: int, profile: Profile = Profile()
     ) -> None:
         """Start both moves at the same moment.
 
-        Both targets are checked first, then both axes are loaded, and
-        only then are the two start coils sent together, one thread per
-        box. Loading them one after the other would start Z about four
-        exchanges (about 240 ms) after X.
+        Both targets are checked first, then both axes are loaded at the
+        same time, and only then are the two start coils sent together,
+        one thread per box. Starting them one after the other would start
+        Z about four exchanges (about 240 ms) after X; loading them one
+        after the other made every call about 0.2 s longer (stage 4).
 
         If anything fails after loading has begun, both axes are sent a
         decelerating stop before the error is raised.
@@ -135,10 +148,19 @@ class TwoAxis:
         self.x.check_target(x_target)
         self.z.check_target(z_target)
         try:
-            x_coil = self.x.prepare_move(x_target, profile)
-            z_coil = self.z.prepare_move(z_target, profile)
+            targets = {self.x.name: x_target, self.z.name: z_target}
+            coils: dict[str, int] = {}
+
+            def prepare(axis: Axis) -> None:
+                coils[axis.name] = axis.prepare_move(
+                    targets[axis.name], profile
+                )
+
+            errors = self._on_both(prepare)
+            if errors:
+                raise errors[0]
             self._arm()
-            self._start_together(x_coil, z_coil)
+            self._start_together(coils[self.x.name], coils[self.z.name])
         except Exception:
             self._stop_after_failure()
             raise
@@ -229,6 +251,13 @@ class TwoAxis:
         except Exception as error:
             logger.warning("stop after a failed move also failed: %s", error)
 
+    def _both_at_rest(self) -> bool:
+        try:
+            return not any(s.moving for s in self.status())
+        except Exception as error:  # Unknown: stop to be safe.
+            logger.warning("watchdog: status read failed: %s", error)
+            return False
+
     def _watchdog_loop(self) -> None:
         while not self._stop_watchdog.wait(watchdog_poll_s):
             with self._watchdog_lock:
@@ -237,6 +266,11 @@ class TwoAxis:
                 if fire:
                     self._armed = False
             if not fire:
+                continue
+            if self._both_at_rest():
+                # The move ended before the caller went quiet; a stop
+                # would do nothing but log a warning (stage 3 bench run).
+                logger.debug("watchdog: quiet, but both axes at rest")
                 continue
             self.watchdog_trips += 1
             self.last_watchdog_at = time.monotonic()

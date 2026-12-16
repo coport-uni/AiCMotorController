@@ -171,6 +171,23 @@ involved.
 `lerobot-replay` is used because it is the LeRobot command that drives a
 robot without a teleoperator.
 
+Stage 4 results (2026-12-15 22:10-22:16, both motors, 250 pps = 30 rpm,
+user at the bench; `claude_test/aic_oht_stage4_*.log`):
+
+| Test | Result |
+|---|---|
+| 4a. Python API | X, Z, then both +500 pulses and back to 0, error 0; the idle axis stayed at 0 |
+| 4b. Command line | `lerobot-replay` exit 0, final 0; peak 500 on X and Z (logged run); the loop runs at about 3 Hz, `send_action` mean 285 ms |
+| 4c. Limit | 50 mm target: 2000 pulses through the API and through `lerobot-replay` |
+| 4d. Interrupt | Commanded speed 0 0.14 s after the interrupt |
+
+Found on the way: while the AiC-D finishes a move it refuses both start
+coils with Modbus exception 4 and does nothing; the driver now retries
+the start for up to 1 s. An override whose target lies behind a running
+move decelerates, reverses and ends at the new target. Speed registers
+have no sign. The replay loop is far below 10 Hz: one `send_action` is a
+status read, a target write and a start coil per axis.
+
 ### Stage 5: `aic_keyboard` over SSH
 
 SSH sends characters, not key releases, so one key press moves one step.

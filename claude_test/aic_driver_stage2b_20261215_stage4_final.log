@@ -1,0 +1,23 @@
+2026-12-15 22:16:31 aic_driver stage 2b check ['sync', 'watchdog']
+
+== sync 22:16:31: 5 round trips 0 -> +1000 -> 0
+  22:16:36 [PASS] 1/5 -> 1000: error x +0 z +0, Z behind X by +1.7 ms
+  22:16:41 [PASS] 1/5 -> 0: error x +0 z +0, Z behind X by +6.3 ms
+  22:16:46 [PASS] 2/5 -> 1000: error x +0 z +0, Z behind X by -2.2 ms
+  22:16:51 [PASS] 2/5 -> 0: error x +0 z +0, Z behind X by +1.8 ms
+  22:16:56 [PASS] 3/5 -> 1000: error x +0 z +0, Z behind X by -1.1 ms
+  22:17:01 [PASS] 3/5 -> 0: error x +0 z +0, Z behind X by -0.7 ms
+  22:17:06 [PASS] 4/5 -> 1000: error x +0 z +0, Z behind X by +0.4 ms
+  22:17:10 [PASS] 4/5 -> 0: error x +0 z +0, Z behind X by -0.7 ms
+  22:17:15 [PASS] 5/5 -> 1000: error x +0 z +0, Z behind X by -6.9 ms
+  22:17:20 [PASS] 5/5 -> 0: error x +0 z +0, Z behind X by +0.0 ms
+  22:17:20 start gap over 10 moves: median 1.4 ms, max 6.9 ms
+  22:17:20 watchdog trips 0 (want 0)
+  22:17:22 aic_driver.two_axis WARNING watchdog: no command for 0.27 s, stopping both axes
+
+== watchdog 22:17:20: start 0 -> +1000, then send nothing
+  22:17:23 [PASS] watchdog fired 0.36 s after the last command; motion ended and within 2 pulses of rest: x, z 0.23 s, 0.23 s (limit 0.5 s); stopped at x 93, z 93 (target 1000)
+  22:17:24 returned: x 0, z 0
+
+sync: PASS, watchdog: PASS
+ALL PASS

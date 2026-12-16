@@ -127,3 +127,22 @@ def test_disconnect_closes_both_boxes(boxes, robot):
     robot.send_action({"x.pos": 1.0, "z.pos": 1.0})
     robot.disconnect()
     assert not robot.is_connected
+
+
+def test_disconnect_during_an_exception_stops_at_once(boxes, robot):
+    x_box, z_box = boxes
+    for box in boxes:
+        box.hold_motion = True
+    robot.send_action({"x.pos": 5.0, "z.pos": 5.0})
+    assert x_box.moving and z_box.moving
+    with pytest.raises(KeyboardInterrupt):
+        try:
+            raise KeyboardInterrupt
+        finally:
+            robot.disconnect()
+    assert not x_box.moving and not z_box.moving
+    assert robot.last_interrupt_stop_s is not None
+    for box in boxes:
+        assert box.writes[-1] == modbus.build_write_coil(
+            1, modbus.coil_immediate_stop
+        )

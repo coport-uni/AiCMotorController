@@ -141,3 +141,27 @@ def test_refused_connection_names_the_busy_box():
     connection = Connection("127.0.0.1", port=port, **options)
     with pytest.raises(BoxBusy, match="another program"):
         connection.open()
+
+
+def test_watchdog_leaves_axes_at_rest_alone(boxes):
+    # The fake reaches each target at once, like a move that has ended
+    # before the caller goes quiet.
+    x_box, z_box = boxes
+    with make_oht(x_box, z_box, watchdog_s=watchdog_s) as oht:
+        oht.move_to(100, 100)
+        time.sleep(4 * watchdog_s)
+        assert oht.watchdog_trips == 0
+    for box in boxes:
+        for coil in (modbus.coil_immediate_stop, modbus.coil_slow_stop):
+            assert stop_coils(box, coil) == []
+
+
+def test_status_reads_both_boxes_at_once(boxes):
+    for box in boxes:
+        box.answer_delay_s = box_answer_s
+    with make_oht(*boxes, watchdog_s=0) as oht:
+        started = time.monotonic()
+        oht.status()
+        took = time.monotonic() - started
+    # One after the other would take two answer delays.
+    assert took < 1.5 * box_answer_s
