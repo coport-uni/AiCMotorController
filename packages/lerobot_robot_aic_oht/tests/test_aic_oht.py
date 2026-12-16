@@ -1,5 +1,7 @@
 """The aic_oht robot against two fake boxes."""
 
+import time
+
 import pytest
 from aic_driver import modbus
 from fake_aic import FakeAiC
@@ -36,10 +38,24 @@ def make_config(x_box, z_box, **options):
     )
 
 
+def connected(config):
+    oht = AicOHT(config)
+    oht.connect()
+    return oht
+
+
 @pytest.fixture
 def robot(boxes):
-    oht = AicOHT(make_config(*boxes))
-    oht.connect()
+    oht = connected(make_config(*boxes))
+    yield oht
+    if oht.is_connected:
+        oht.disconnect()
+
+
+@pytest.fixture
+def move_robot(boxes):
+    # One absolute move or override per action (motion="move").
+    oht = connected(make_config(*boxes, motion="move"))
     yield oht
     if oht.is_connected:
         oht.disconnect()
@@ -74,9 +90,9 @@ def test_connect_and_observe_send_nothing(boxes, robot):
     assert boxes[0].writes == [] and boxes[1].writes == []
 
 
-def test_action_moves_both_axes(boxes, robot):
+def test_action_moves_both_axes(boxes, move_robot):
     x_box, z_box = boxes
-    sent = robot.send_action({"x.pos": 10.0, "z.pos": -5.0})
+    sent = move_robot.send_action({"x.pos": 10.0, "z.pos": -5.0})
     assert sent == {"x.pos": 10.0, "z.pos": -5.0}
     assert x_box.target == 10 * default_pulses_per_mm
     assert z_box.target == -5 * default_pulses_per_mm
@@ -89,13 +105,13 @@ def test_step_is_clipped_against_the_last_command(boxes, robot):
     assert sent == {"x.pos": default_max_step_mm, "z.pos": -default_max_step_mm}
 
 
-def test_target_is_clipped_to_the_soft_limit(boxes, robot):
+def test_target_is_clipped_to_the_soft_limit(boxes, move_robot):
     x_box, z_box = boxes
-    robot.send_action({"x.pos": 0.0, "z.pos": 0.0})
+    move_robot.send_action({"x.pos": 0.0, "z.pos": 0.0})
     position = 0.0
     beyond = default_soft_limit_mm + default_max_step_mm
     while position < default_soft_limit_mm:
-        sent = robot.send_action({"x.pos": beyond, "z.pos": 0.0})
+        sent = move_robot.send_action({"x.pos": beyond, "z.pos": 0.0})
         position = sent["x.pos"]
     assert position == default_soft_limit_mm
     assert x_box.target == default_soft_limit_mm * default_pulses_per_mm
@@ -108,11 +124,11 @@ def test_first_action_too_far_is_refused_and_nothing_sent(boxes, robot):
     assert boxes[0].writes == [] and boxes[1].writes == []
 
 
-def test_repeated_target_is_not_sent_again(boxes, robot):
+def test_repeated_target_is_not_sent_again(boxes, move_robot):
     x_box, z_box = boxes
-    robot.send_action({"x.pos": 2.0, "z.pos": 2.0})
+    move_robot.send_action({"x.pos": 2.0, "z.pos": 2.0})
     writes = (len(x_box.writes), len(z_box.writes))
-    robot.send_action({"x.pos": 2.0, "z.pos": 2.0})
+    move_robot.send_action({"x.pos": 2.0, "z.pos": 2.0})
     assert (len(x_box.writes), len(z_box.writes)) == writes
     assert len(start_coils(x_box)) == 1
 
@@ -129,11 +145,58 @@ def test_disconnect_closes_both_boxes(boxes, robot):
     assert not robot.is_connected
 
 
-def test_disconnect_during_an_exception_stops_at_once(boxes, robot):
+def test_disconnect_during_an_exception_stops_at_once(boxes, move_robot):
     x_box, z_box = boxes
     for box in boxes:
         box.hold_motion = True
+    move_robot.send_action({"x.pos": 5.0, "z.pos": 5.0})
+    assert x_box.moving and z_box.moving
+    with pytest.raises(KeyboardInterrupt):
+        try:
+            raise KeyboardInterrupt
+        finally:
+            move_robot.disconnect()
+    assert not x_box.moving and not z_box.moving
+    assert move_robot.last_interrupt_stop_s is not None
+    for box in boxes:
+        assert box.writes[-1] == modbus.build_write_coil(
+            1, modbus.coil_immediate_stop
+        )
+
+
+def test_tracking_action_moves_both_axes(boxes, robot):
+    x_box, z_box = boxes
+    robot.get_observation()
+    robot.send_action({"x.pos": 5.0, "z.pos": -5.0})
+    pulses = round(5.0 * default_pulses_per_mm)
+    assert (x_box.target, z_box.target) == (pulses, -pulses)
+
+
+def test_tracked_replay_ends_exactly_on_the_last_action(boxes, robot):
+    # Like lerobot-replay: observe, then act, at 20 fps.
+    x_box, z_box = boxes
+    for box in boxes:
+        box.timed_motion = True
+    frames = 20
+    for frame in range(frames + 1):
+        robot.get_observation()
+        mm = 5.0 * frame / frames
+        robot.send_action({"x.pos": mm, "z.pos": -mm})
+        time.sleep(0.05)
+    robot.disconnect()
+    last = round(5.0 * default_pulses_per_mm)
+    assert (x_box.position, z_box.position) == (last, -last)
+    assert x_box.ignored_starts == 0 and z_box.ignored_starts == 0
+
+
+def test_interrupt_stops_moving_axes_at_once(boxes, robot):
+    x_box, z_box = boxes
+    for box in boxes:
+        box.timed_motion = True
+    robot.send_action({"x.pos": 0.0, "z.pos": 0.0})
     robot.send_action({"x.pos": 5.0, "z.pos": 5.0})
+    for box in boxes:
+        box.max_pps = 50  # Still moving when the interrupt comes.
     assert x_box.moving and z_box.moving
     with pytest.raises(KeyboardInterrupt):
         try:
@@ -141,8 +204,26 @@ def test_disconnect_during_an_exception_stops_at_once(boxes, robot):
         finally:
             robot.disconnect()
     assert not x_box.moving and not z_box.moving
-    assert robot.last_interrupt_stop_s is not None
     for box in boxes:
         assert box.writes[-1] == modbus.build_write_coil(
             1, modbus.coil_immediate_stop
         )
+
+
+def test_disconnect_after_a_failure_does_not_wait_for_a_dead_box(boxes):
+    # Bench 2026-12-16: after a cable pull the stop and the settle each
+    # waited for the 20 s connect retry; the program hung until Ctrl-C.
+    x_box, z_box = boxes
+    robot = connected(make_config(*boxes))
+    robot.send_action({"x.pos": 1.0, "z.pos": 1.0})
+    x_box.unplugged = True
+    started = time.monotonic()
+    with pytest.raises(ConnectionError):
+        try:
+            raise ConnectionError("box lost")
+        finally:
+            robot.disconnect()
+    assert time.monotonic() - started < 3.0
+    assert z_box.writes[-1] == modbus.build_write_coil(
+        1, modbus.coil_immediate_stop
+    )

@@ -136,17 +136,30 @@ class AicOHT(Robot):
         already stopped them, the target will not be reached: no wait.
         """
         assert self.oht is not None
-        if sys.exc_info()[0] is not None:
+        failing = sys.exc_info()[0] is not None
+        if failing:
             self._stop_on_interrupt(sys.exc_info()[0].__name__)
-        stopped = self.oht.watchdog_trips > self._trips_at_last_move
-        interrupted = self.last_interrupt_stop_s is not None
+        # In "track" mode the next action restarts axes the watchdog has
+        # stopped, so an old trip says nothing about whether they run.
+        stopped = (
+            self.config.motion == "move"
+            and self.oht.watchdog_trips > self._trips_at_last_move
+        )
+        # Even if the stop failed: a box that does not answer would make
+        # the settle wait for its 20 s connect retry (issue #31).
+        interrupted = failing or self.last_interrupt_stop_s is not None
         try:
             if self._last_sent_pulses is not None and not (
                 stopped or interrupted
             ):
                 x, z = self._last_sent_pulses
+                settle = (
+                    self.oht.settle_at
+                    if self.config.motion == "track"
+                    else self.oht.wait_settled
+                )
                 try:
-                    self.oht.wait_settled(x, z, self.config.disconnect_settle_s)
+                    settle(x, z, self.config.disconnect_settle_s)
                 except Exception as error:
                     logger.warning("%s: not settled (%s), stopped", self, error)
         finally:
@@ -174,9 +187,12 @@ class AicOHT(Robot):
         """Clip a target and start both axes towards it.
 
         Order: start check on the first action, soft-limit clip, step
-        clip against the previous command, then one ``TwoAxis.move_to``.
-        A target equal to the last one sent only tells the watchdog the
-        caller is still there.
+        clip against the previous command, then the drivers. With
+        ``motion="track"`` every action goes to ``TwoAxis.track``, which
+        sets the speed of both axes and returns at once. With
+        ``motion="move"`` it is one ``TwoAxis.move_to``, and a target
+        equal to the last one sent only tells the watchdog the caller is
+        still there.
 
         Args:
             action: ``x.pos`` and ``z.pos`` targets in mm.
@@ -208,7 +224,12 @@ class AicOHT(Robot):
             sent[axis] = min(last + step, max(last - step, value))
 
         pulses = (self._pulses(sent["x"]), self._pulses(sent["z"]))
-        if pulses == self._last_sent_pulses:
+        if self.config.motion == "track":
+            if pulses != self._last_sent_pulses:
+                self._trips_at_last_move = self.oht.watchdog_trips
+            self.oht.track(*pulses)
+            self._last_sent_pulses = pulses
+        elif pulses == self._last_sent_pulses:
             self.oht.keep_moving()
         else:
             self.oht.move_to(*pulses)
@@ -224,9 +245,10 @@ class AicOHT(Robot):
         assert self.oht is not None
         started = time.monotonic()
         try:
-            self.oht.stop(immediate=True)
+            self.oht.stop(immediate=True, quick=True)
             while time.monotonic() - started < stop_confirm_s:
-                if all(s.commanded_speed == 0 for s in self.oht.status()):
+                statuses = self.oht.status(quick=True)
+                if all(s.commanded_speed == 0 for s in statuses):
                     self.last_interrupt_stop_s = time.monotonic() - started
                     logger.warning(
                         "%s: %s, stopped: commanded speed 0 after %.2f s",

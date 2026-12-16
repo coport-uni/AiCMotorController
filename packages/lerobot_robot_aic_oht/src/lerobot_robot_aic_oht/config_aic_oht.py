@@ -13,6 +13,8 @@ default_pulses_per_mm = 50.0
 default_soft_limit_mm = 40.0
 # Stage 4 sends a +10 mm target in one action, so one step may be 10 mm.
 default_max_step_mm = 10.0
+# How actions reach the drivers; see ``AicOHTConfig.motion``.
+motion_modes = ("track", "move")
 
 
 @RobotConfig.register_subclass("aic_oht")
@@ -36,6 +38,11 @@ class AicOHTConfig(RobotConfig):
             axes; 0 turns the watchdog off.
         disconnect_settle_s: How long ``disconnect`` waits for the last
             target to be reached before it stops both axes.
+        motion: ``"track"`` runs the axes continuously and sets their
+            speed every action (``TwoAxis.track``), for actions that
+            change every frame. ``"move"`` sends one absolute move or
+            override per action (``TwoAxis.move_to``); the driver then
+            stops and starts between small steps (issue #31).
     """
 
     x_ip: str
@@ -48,6 +55,7 @@ class AicOHTConfig(RobotConfig):
     max_step_mm: float = default_max_step_mm
     watchdog_s: float = default_watchdog_s
     disconnect_settle_s: float = 10.0
+    motion: str = "track"
 
     def __post_init__(self) -> None:
         super().__post_init__()
@@ -61,3 +69,5 @@ class AicOHTConfig(RobotConfig):
                 raise ValueError(f"{name} must be positive")
         if self.watchdog_s < 0.0:
             raise ValueError("watchdog_s must not be negative")
+        if self.motion not in motion_modes:
+            raise ValueError(f"motion must be one of {motion_modes}")
