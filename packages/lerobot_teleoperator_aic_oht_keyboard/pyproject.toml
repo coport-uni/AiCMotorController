@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# The distribution name keeps underscores: LeRobot imports third-party
+# plugins whose distribution name starts with "lerobot_teleoperator_".
+name = "lerobot_teleoperator_aic_oht_keyboard"
+version = "0.1.0"
+description = "Terminal keyboard teleoperator for the two-axis OHT (aic_oht_keyboard)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "lerobot==0.7.0",
+    "aic_driver",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 80
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "../aic_driver/tests"]
