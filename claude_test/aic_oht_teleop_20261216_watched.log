@@ -1,0 +1,56 @@
+# Watched run, 2026-12-16 10:14-10:17, operator at the keyboard in an SSH session (user, 2026-12-16).
+# Command (both runs): .venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
+# Output pasted by the operator, SHORTENED: the config dump and most of the
+# per-tick "Teleop loop time" / LeRobot "Control loop is running slower" lines
+# are cut (run 1 had about 150 such lines); every kept line is verbatim.
+
+== run 1
+INFO 2026-12-16 10:14:03 nnection.py:256 192.168.1.141: connect attempt 1 failed after 3.00 s: timed out
+INFO 2026-12-16 10:14:07 nnection.py:256 192.168.1.141: connect attempt 2 failed after 3.00 s: timed out
+INFO 2026-12-16 10:14:08 nnection.py:249 192.168.1.141: connected on attempt 3
+oht AicOHTKeyboard: homing to 0
+INFO 2026-12-16 10:14:08 keyboard.py:218 oht AicOHTKeyboard homed
+aic_oht_keyboard: a/d X -/+   w/s Z +/-   [ / ] step   Ctrl-C quit
+INFO 2026-12-16 10:14:08 keyboard.py:119 oht AicOHTKeyboard start position {'x': 0.0, 'z': 0.0} mm
+INFO 2026-12-16 10:14:09 \aic_oht.py:123 oht AicOHT connected at {'x': 0.0, 'z': 0.0}
+Teleop loop time: 50.02ms (20 Hz)
+Teleop loop time: 50.02ms (20 Hz).py:401 x: move at 69 pps, 15 wanted: restarting
+Teleop loop time: 58.97ms (17 Hz)mer.py:407 Control loop is running slower (17.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+Teleop loop time: 50.02ms (20 Hz).py:401 x: move at 227 pps, 459 wanted: restarting
+Teleop loop time: 65.22ms (15 Hz)mer.py:407 Control loop is running slower (15.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+Teleop loop time: 50.02ms (20 Hz).py:401 x: move at 500 pps, 197 wanted: restarting
+Teleop loop time: 55.21ms (18 Hz)mer.py:407 Control loop is running slower (18.2 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+Teleop loop time: 95.10ms (11 Hz)mer.py:407 Control loop is running slower (10.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+Teleop loop time: 50.02ms (20 Hz).py:401 z: move at 104 pps, 429 wanted: restarting
+Teleop loop time: 50.02ms (20 Hz).py:401 z: move at 500 pps, 205 wanted: restarting
+Teleop loop time: 50.02ms (20 Hz).py:401 z: move at 144 pps, 267 wanted: restarting
+Teleop loop time: 74.03ms (14 Hz)mer.py:407 Control loop is running slower (13.6 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+[... cut; 26 "restarting" lines in total (21 x, 5 z) ...]
+INFO 2026-12-16 10:16:14 le_timer.py:617 Cadence summary — whole run · target 20 Hz (50.0 ms budget per tick): 2477 ticks, 2476 judged
+  effective cadence: 19.82 Hz over 124.9 s measured
+  ticks over the 50.0 ms work budget: 106/2476 (4.3%) — work mean 21.3 ms, worst 94.9 ms
+  loop-body steps (share of measured work):
+    observe  mean  17.94 ms · worst  56.76 ms ·  84.3% of work · 2477 calls
+    teleop   mean   0.02 ms · worst   0.43 ms ·   0.1% of work · 2477 calls
+    send     mean   3.25 ms · worst  77.07 ms ·  15.3% of work · 2477 calls
+  pacing headroom: 29.0 ms slept per tick on average (max 36.3 ms) — near zero means the loop is saturated
+INFO 2026-12-16 10:16:14 \aic_oht.py:165 oht AicOHT disconnected
+
+== run 2
+oht AicOHTKeyboard: homing to 0
+INFO 2026-12-16 10:16:27 keyboard.py:218 oht AicOHTKeyboard homed
+aic_oht_keyboard: a/d X -/+   w/s Z +/-   [ / ] step   Ctrl-C quit
+INFO 2026-12-16 10:16:27 keyboard.py:119 oht AicOHTKeyboard start position {'x': 0.0, 'z': 0.0} mm
+INFO 2026-12-16 10:16:27 \aic_oht.py:123 oht AicOHT connected at {'x': 0.0, 'z': 0.0}
+Teleop loop time: 50.02ms (20 Hz)
+Teleop loop time: 50.02ms (20 Hz)mer.py:407 Control loop is running slower (19.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+[... cut; 4 such warnings in total, no "restarting" lines ...]
+INFO 2026-12-16 10:17:14 le_timer.py:617 Cadence summary — whole run · target 20 Hz (50.0 ms budget per tick): 938 ticks, 937 judged
+  effective cadence: 19.93 Hz over 47.1 s measured
+  ticks over the 50.0 ms work budget: 4/937 (0.4%) — work mean 18.7 ms, worst 55.8 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 1
+  loop-body steps (share of measured work):
+    observe  mean  17.60 ms · worst  30.07 ms ·  94.2% of work · 939 calls
+    teleop   mean   0.02 ms · worst   0.20 ms ·   0.1% of work · 938 calls
+    send     mean   1.02 ms · worst  39.56 ms ·   5.4% of work · 938 calls
+  pacing headroom: 31.3 ms slept per tick on average (max 35.8 ms) — near zero means the loop is saturated

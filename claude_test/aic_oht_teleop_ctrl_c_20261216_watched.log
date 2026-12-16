@@ -1,0 +1,27 @@
+# Watched run after the ToDo 16 fix, 2026-12-16 10:44, user at the keyboard in an SSH session: lerobot-teleoperate, keys, then Ctrl-C while moving.
+# User: "컨트롤 c로 끝내면 바로 멈추네" (stops right away on Ctrl-C).
+# Note: lerobot-teleoperate 0.7.0 catches KeyboardInterrupt (lerobot_teleoperate.py:296) and then calls
+# robot.disconnect() with no exception active, so the robot takes the normal path: settle on the last
+# action, here 2 s (10:45:03 -> 10:45:05). The immediate-stop path is taken only when disconnect runs
+# during an exception (lerobot-replay's finally, or a lost box as in aic_oht_cable_pull_20261216_watched_run2.log).
+# Output pasted by the user, SHORTENED: config dump and most per-tick lines cut; kept lines verbatim.
+oht AicOHTKeyboard: homing to 0
+INFO 2026-12-16 10:44:38 keyboard.py:218 oht AicOHTKeyboard homed
+aic_oht_keyboard: a/d X -/+   w/s Z +/-   [ / ] step   Ctrl-C quit
+INFO 2026-12-16 10:44:38 keyboard.py:119 oht AicOHTKeyboard start position {'x': 0.0, 'z': 0.0} mm
+INFO 2026-12-16 10:44:38 \aic_oht.py:123 oht AicOHT connected at {'x': 0.0, 'z': 0.0}
+Teleop loop time: 50.02ms (20 Hz)
+Teleop loop time: 50.03ms (20 Hz).py:410 x: move at 138 pps, 284 wanted: restarting
+Teleop loop time: 64.56ms (15 Hz)mer.py:407 Control loop is running slower (15.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+[... cut; 7 "restarting" lines in total (6 x, 1 z), counting the last one below ...]
+INFO 2026-12-16 10:45:03 two_axis.py:410 x: move at 500 pps, 179 wanted: restarting
+INFO 2026-12-16 10:45:03 le_timer.py:617 Cadence summary — whole run · target 20 Hz (50.0 ms budget per tick): 491 ticks, 490 judged
+  effective cadence: 19.77 Hz over 24.8 s measured
+  ticks over the 50.0 ms work budget: 20/490 (4.1%) — work mean 21.0 ms, worst 79.8 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 2
+  loop-body steps (share of measured work):
+    observe  mean  17.99 ms · worst  28.15 ms ·  85.4% of work · 491 calls
+    teleop   mean   0.02 ms · worst   0.07 ms ·   0.1% of work · 491 calls
+    send     mean   3.00 ms · worst  61.46 ms ·  14.3% of work · 491 calls
+  pacing headroom: 29.3 ms slept per tick on average (max 35.1 ms) — near zero means the loop is saturated
+INFO 2026-12-16 10:45:05 \aic_oht.py:168 oht AicOHT disconnected

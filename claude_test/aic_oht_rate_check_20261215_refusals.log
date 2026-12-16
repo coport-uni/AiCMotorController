@@ -1,0 +1,170 @@
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+== mode reuse, asked 20 Hz, 180 frames (23:06:06)
+  achieved loop rate 5.67 Hz; frame gap median 73.9 p95 465.7 max 526.4 ms
+  get_observation median 17.6 p95 25.6 max 33.1 ms
+  send_action     median 55.4 p95 448.3 max 507.9 ms
+  busy per frame  median 73.2 p95 465.7 max 526.4 ms (max rate ~14 Hz)
+  observed peak x 9.98 z 9.98 mm (expected about 10.00)
+  final encoder x 0 z 0 pulses; commanded x 0 z 0; watchdog trips 43
+  FAIL (final within 1 pulse, rate >= 95 % of asked)
+  refused starts: 118
+  axis z at    446 ms coil 0x1c took  416 ms, 13 refusals, first [(10, 4, 28), (40, 4, 17)]
+  axis x at    988 ms coil 0x1c took  286 ms, 9 refusals, first [(9, 4, 28), (40, 4, 17)]
+  axis z at   1311 ms coil 0x1c took  131 ms, 4 refusals, first [(10, 4, 28), (39, 4, 17)]
+  axis x at   1311 ms coil 0x1c took  327 ms, 10 refusals, first [(11, 4, 28), (42, 4, 17)]
+  axis z at   1682 ms coil 0x11 took  160 ms, 5 refusals, first [(9, 4, 17), (40, 4, 17)]
+  axis x at   1872 ms coil 0x1c took  374 ms, 12 refusals, first [(11, 4, 28), (42, 4, 17)]
+  axis z at   2297 ms coil 0x11 took   99 ms, 3 refusals, first [(9, 4, 17), (39, 4, 17)]
+  axis x at   2297 ms coil 0x1c took  416 ms, 13 refusals, first [(12, 4, 28), (40, 4, 17)]
+  axis z at   2751 ms coil 0x11 took  100 ms, 3 refusals, first [(11, 4, 17), (40, 4, 17)]
+  axis x at   2883 ms coil 0x1c took  262 ms, 8 refusals, first [(14, 4, 28), (44, 4, 17)]
+  axis z at   3199 ms coil 0x1c took  192 ms, 6 refusals, first [(12, 4, 28), (44, 4, 17)]
+  axis x at   3199 ms coil 0x1c took  379 ms, 12 refusals, first [(10, 4, 28), (39, 4, 17)]
+  axis z at   3603 ms coil 0x1c took  278 ms, 9 refusals, first [(7, 4, 28), (38, 4, 17)]
+  axis x at   3924 ms coil 0x1c took  145 ms, 4 refusals, first [(24, 4, 28), (54, 4, 17)]
+  axis z at   3924 ms coil 0x1c took  377 ms, 12 refusals, first [(16, 4, 28), (47, 4, 17)]
+  axis x at   4349 ms coil 0x11 took   41 ms, 1 refusals, first [(10, 4, 17)]
+  axis z at   4420 ms coil 0x1c took  291 ms, 9 refusals, first [(11, 4, 28), (42, 4, 17)]
+  axis x at   4738 ms coil 0x1c took  196 ms, 6 refusals, first [(10, 4, 28), (40, 4, 17)]
+  axis z at   4969 ms coil 0x1c took  342 ms, 11 refusals, first [(12, 4, 28), (41, 4, 17)]
+  axis x at   5342 ms coil 0x1c took   49 ms, 1 refusals, first [(13, 4, 28)]
+  axis z at   5422 ms coil 0x1c took  440 ms, 14 refusals, first [(8, 4, 28), (39, 4, 17)]
+  axis x at   5911 ms coil 0x11 took   75 ms, 2 refusals, first [(13, 4, 17), (44, 4, 17)]
+  axis z at   5911 ms coil 0x1c took  425 ms, 13 refusals, first [(13, 4, 28), (45, 4, 17)]
+  axis x at   6363 ms coil 0x1c took   40 ms, 1 refusals, first [(10, 4, 28)]
+  axis x at   6477 ms coil 0x1c took  267 ms, 8 refusals, first [(13, 4, 28), (51, 4, 17)]
+  axis z at   6477 ms coil 0x1c took  319 ms, 9 refusals, first [(9, 4, 28), (51, 4, 17)]
+  axis x at   6824 ms coil 0x1c took  315 ms, 9 refusals, first [(11, 4, 28), (40, 4, 17)]
+  axis z at   7178 ms coil 0x1c took  224 ms, 7 refusals, first [(14, 4, 28), (44, 4, 17)]
+  axis x at   7178 ms coil 0x1c took  230 ms, 7 refusals, first [(14, 4, 28), (46, 4, 17)]
+  axis z at   9882 ms coil 0x1c took  299 ms, 9 refusals, first [(15, 4, 28), (46, 4, 17)]
+  axis x at   9882 ms coil 0x1c took  322 ms, 10 refusals, first [(12, 4, 28), (46, 4, 17)]
+  axis z at  10234 ms coil 0x1c took  353 ms, 11 refusals, first [(13, 4, 28), (43, 4, 17)]
+  axis z at  10674 ms coil 0x1c took  348 ms, 11 refusals, first [(13, 4, 28), (42, 4, 17)]
+  axis x at  11058 ms coil 0x11 took  130 ms, 4 refusals, first [(11, 4, 17), (39, 4, 17)]
+  axis z at  11218 ms coil 0x1c took  438 ms, 14 refusals, first [(9, 4, 28), (38, 4, 17)]
+  axis z at  11743 ms coil 0x1c took  308 ms, 10 refusals, first [(8, 4, 28), (38, 4, 17)]
+  axis x at  12094 ms coil 0x11 took  145 ms, 4 refusals, first [(10, 4, 17), (40, 4, 17)]
+  axis z at  12282 ms coil 0x1c took  309 ms, 10 refusals, first [(9, 4, 28), (40, 4, 17)]
+  axis x at  12282 ms coil 0x1c took  447 ms, 14 refusals, first [(12, 4, 28), (41, 4, 17)]
+  axis z at  12758 ms coil 0x1c took  320 ms, 10 refusals, first [(8, 4, 28), (37, 4, 17)]
+  axis x at  13115 ms coil 0x11 took   39 ms, 1 refusals, first [(9, 4, 17)]
+  axis z at  13183 ms coil 0x1c took  344 ms, 11 refusals, first [(8, 4, 28), (39, 4, 17)]
+  axis x at  13575 ms coil 0x11 took   99 ms, 3 refusals, first [(9, 4, 17), (40, 4, 17)]
+  axis z at  13575 ms coil 0x1c took  476 ms, 15 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis z at  14137 ms coil 0x1c took  294 ms, 9 refusals, first [(9, 4, 28), (41, 4, 17)]
+  axis x at  14483 ms coil 0x1c took   40 ms, 1 refusals, first [(13, 4, 28)]
+  axis z at  14482 ms coil 0x1c took  339 ms, 10 refusals, first [(8, 4, 28), (39, 4, 17)]
+  axis x at  14849 ms coil 0x1c took  249 ms, 8 refusals, first [(8, 4, 28), (39, 4, 17)]
+  axis z at  15128 ms coil 0x1c took  235 ms, 7 refusals, first [(23, 4, 28), (53, 4, 17)]
+  axis x at  15391 ms coil 0x1c took  102 ms, 3 refusals, first [(13, 4, 28), (42, 4, 17)]
+  axis z at  15524 ms coil 0x1c took  326 ms, 10 refusals, first [(15, 4, 28), (46, 4, 17)]
+  axis x at  15895 ms coil 0x11 took  159 ms, 5 refusals, first [(9, 4, 17), (38, 4, 17)]
+  axis z at  15895 ms coil 0x1c took  482 ms, 15 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis x at  16505 ms coil 0x1c took  289 ms, 9 refusals, first [(9, 4, 28), (39, 4, 17)]
+  axis z at  16837 ms coil 0x1c took  140 ms, 4 refusals, first [(14, 4, 28), (46, 4, 17)]
+  axis x at  16837 ms coil 0x1c took  381 ms, 12 refusals, first [(11, 4, 28), (41, 4, 17)]
+  axis z at  17248 ms coil 0x1c took  160 ms, 5 refusals, first [(8, 4, 28), (38, 4, 17)]
+  axis x at  17438 ms coil 0x1c took  300 ms, 9 refusals, first [(12, 4, 28), (45, 4, 17)]
+  axis z at  17769 ms coil 0x1c took   48 ms, 1 refusals, first [(12, 4, 28)]
+  axis x at  17845 ms coil 0x1c took  303 ms, 9 refusals, first [(12, 4, 28), (45, 4, 17)]
+  axis z at  18188 ms coil 0x1c took  138 ms, 4 refusals, first [(11, 4, 28), (43, 4, 17)]
+  axis x at  18188 ms coil 0x1c took  263 ms, 8 refusals, first [(10, 4, 28), (41, 4, 17)]
+  axis z at  18495 ms coil 0x1c took  171 ms, 5 refusals, first [(16, 4, 28), (48, 4, 17)]
+  axis x at  18495 ms coil 0x1c took  393 ms, 12 refusals, first [(24, 4, 28), (53, 4, 17)]
+  axis z at  18931 ms coil 0x11 took  106 ms, 3 refusals, first [(10, 4, 17), (45, 4, 17)]
+  axis x at  19067 ms coil 0x1c took  436 ms, 14 refusals, first [(11, 4, 28), (44, 4, 17)]
+  axis x at  19548 ms coil 0x1c took  357 ms, 11 refusals, first [(10, 4, 28), (42, 4, 17)]
+  axis x at  19988 ms coil 0x1c took  300 ms, 9 refusals, first [(10, 4, 28), (42, 4, 17)]
+  axis z at  20315 ms coil 0x1c took  239 ms, 7 refusals, first [(12, 4, 28), (46, 4, 17)]
+  axis x at  20584 ms coil 0x1c took  236 ms, 7 refusals, first [(25, 4, 28), (56, 4, 17)]
+  axis z at  20851 ms coil 0x1c took   72 ms, 2 refusals, first [(10, 4, 28), (40, 4, 17)]
+  axis x at  20954 ms coil 0x1c took  224 ms, 7 refusals, first [(9, 4, 28), (40, 4, 17)]
+  axis z at  21204 ms coil 0x1c took  258 ms, 8 refusals, first [(14, 4, 28), (47, 4, 17)]
+  axis x at  21505 ms coil 0x1c took  170 ms, 5 refusals, first [(19, 4, 28), (50, 4, 17)]
+  axis z at  21505 ms coil 0x1c took  421 ms, 13 refusals, first [(16, 4, 28), (46, 4, 17)]
+  axis x at  21969 ms coil 0x11 took   40 ms, 1 refusals, first [(9, 4, 17)]
+  axis z at  22040 ms coil 0x1c took  376 ms, 12 refusals, first [(11, 4, 28), (42, 4, 17)]
+  axis x at  22465 ms coil 0x11 took   70 ms, 2 refusals, first [(9, 4, 17), (40, 4, 17)]
+  axis z at  22465 ms coil 0x1c took  458 ms, 14 refusals, first [(13, 4, 28), (42, 4, 17)]
+  axis x at  22954 ms coil 0x1c took   42 ms, 1 refusals, first [(10, 4, 28)]
+  axis z at  23067 ms coil 0x1c took  284 ms, 9 refusals, first [(11, 4, 28), (44, 4, 17)]
+  axis x at  23393 ms coil 0x1c took  230 ms, 7 refusals, first [(10, 4, 28), (41, 4, 17)]
+  axis z at  23393 ms coil 0x1c took  294 ms, 9 refusals, first [(9, 4, 28), (39, 4, 17)]
+  axis z at  23725 ms coil 0x1c took  246 ms, 7 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis x at  23725 ms coil 0x1c took  298 ms, 9 refusals, first [(13, 4, 28), (58, 4, 17)]
+  axis x at  24067 ms coil 0x1c took  223 ms, 7 refusals, first [(11, 4, 28), (41, 4, 17)]
+  axis z at  24067 ms coil 0x1c took  349 ms, 11 refusals, first [(9, 4, 28), (39, 4, 17)]
+  axis x at  24447 ms coil 0x1c took  251 ms, 8 refusals, first [(11, 4, 28), (42, 4, 17)]
+  axis z at  24727 ms coil 0x1c took  364 ms, 11 refusals, first [(25, 4, 28), (54, 4, 17)]
+  axis x at  25125 ms coil 0x1c took   39 ms, 1 refusals, first [(9, 4, 28)]
+  axis z at  25198 ms coil 0x1c took  324 ms, 10 refusals, first [(9, 4, 28), (40, 4, 17)]
+  axis x at  25552 ms coil 0x1c took  162 ms, 5 refusals, first [(11, 4, 28), (41, 4, 17)]
+  axis z at  25745 ms coil 0x1c took  282 ms, 9 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis x at  26068 ms coil 0x1c took  110 ms, 3 refusals, first [(20, 4, 28), (50, 4, 17)]
+  axis z at  26068 ms coil 0x1c took  424 ms, 13 refusals, first [(23, 4, 28), (53, 4, 17)]
+  axis x at  26519 ms coil 0x1c took   40 ms, 1 refusals, first [(9, 4, 28)]
+  axis z at  26632 ms coil 0x1c took  375 ms, 12 refusals, first [(10, 4, 28), (39, 4, 17)]
+  axis x at  27049 ms coil 0x11 took   41 ms, 1 refusals, first [(9, 4, 17)]
+  axis x at  27165 ms coil 0x1c took  280 ms, 9 refusals, first [(10, 4, 28), (39, 4, 17)]
+  axis z at  27498 ms coil 0x1c took  159 ms, 5 refusals, first [(8, 4, 28), (38, 4, 17)]
+  axis x at  27499 ms coil 0x1c took  370 ms, 12 refusals, first [(11, 4, 28), (39, 4, 17)]
+  axis z at  27908 ms coil 0x11 took  159 ms, 5 refusals, first [(9, 4, 17), (39, 4, 17)]
+  axis x at  28097 ms coil 0x1c took  232 ms, 7 refusals, first [(12, 4, 28), (41, 4, 17)]
+  axis z at  28358 ms coil 0x1c took  192 ms, 6 refusals, first [(13, 4, 28), (45, 4, 17)]
+  axis x at  28583 ms coil 0x1c took  256 ms, 8 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis z at  28885 ms coil 0x1c took  106 ms, 3 refusals, first [(17, 4, 28), (46, 4, 17)]
+  axis x at  28885 ms coil 0x1c took  363 ms, 11 refusals, first [(19, 4, 28), (50, 4, 17)]
+  axis z at  29292 ms coil 0x11 took   39 ms, 1 refusals, first [(10, 4, 17)]
+  axis x at  29292 ms coil 0x1c took  318 ms, 10 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis z at  29652 ms coil 0x11 took  160 ms, 5 refusals, first [(10, 4, 17), (39, 4, 17)]
+  axis x at  29652 ms coil 0x1c took  326 ms, 10 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis z at  30007 ms coil 0x1c took  224 ms, 7 refusals, first [(10, 4, 28), (40, 4, 17)]
+  axis x at  30274 ms coil 0x11 took  148 ms, 4 refusals, first [(28, 4, 17), (60, 4, 17)]
+  axis z at  30274 ms coil 0x1c took  357 ms, 11 refusals, first [(28, 4, 28), (57, 4, 17)]
+  axis x at  30659 ms coil 0x1c took  100 ms, 3 refusals, first [(9, 4, 28), (40, 4, 17)]
+  axis z at  30785 ms coil 0x1c took  346 ms, 11 refusals, first [(12, 4, 28), (42, 4, 17)]
+  axis x at  31170 ms coil 0x11 took  100 ms, 3 refusals, first [(8, 4, 17), (40, 4, 17)]
+  axis z at  31298 ms coil 0x1c took  349 ms, 11 refusals, first [(13, 4, 28), (43, 4, 17)]

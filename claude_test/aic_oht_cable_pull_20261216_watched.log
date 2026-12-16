@@ -1,0 +1,40 @@
+# Watched run, 2026-12-16 morning (about 10:25), user at the bench: real cable pull with the 20 Hz track path.
+# The user pulled the SLAN_1 (.140, X) LAN cable while both axes moved, later plugged it back and pressed Ctrl-C.
+# Output pasted by the user, verbatim except the two middle tracebacks, cut where marked.
+
+(.venv) > .venv\Scripts\python.exe claude_test\aic_oht_rate_check.py --mode track
+WARNING:aic_driver.connection:192.168.1.140: read failed (0 of 37 bytes within 0.20 s), reconnecting
+WARNING:aic_driver.connection:192.168.1.140: read failed (not connected), reconnecting
+WARNING:aic_driver.two_axis:watchdog: status read failed: 192.168.1.140: connection refused for 20 s; another program probably holds this box
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.connection:192.168.1.140: read failed (not connected), reconnecting
+Traceback (most recent call last):
+  [... cut: _NoAnswer 0 of 37 bytes within 0.20 s, resent once, then reconnect ...]
+  File "...\packages\aic_driver\src\aic_driver\connection.py", line 265, in _connect_with_retry
+    raise BoxBusy(
+aic_driver.connection.BoxBusy: 192.168.1.140: connection refused for 20 s; another program probably holds this box
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "...\claude_test\aic_oht_rate_check.py", line 87, in run
+    robot.disconnect()
+  File "...\packages\lerobot_robot_aic_oht\src\lerobot_robot_aic_oht\aic_oht.py", line 140, in disconnect
+    self._stop_on_interrupt(sys.exc_info()[0].__name__)
+  File "...\packages\lerobot_robot_aic_oht\src\lerobot_robot_aic_oht\aic_oht.py", line 245, in _stop_on_interrupt
+    self.oht.stop(immediate=True)
+  File "...\packages\aic_driver\src\aic_driver\two_axis.py", line 338, in stop
+    errors = self._on_both(lambda axis: axis.stop(immediate))
+  File "...\packages\aic_driver\src\aic_driver\two_axis.py", line 449, in _on_both
+    thread.join()
+  [... threading.py lock.acquire ...]
+KeyboardInterrupt
+WARNING:lerobot_robot_aic_oht.aic_oht:None AicOHT: not settled (can't create new thread at interpreter shutdown), stopped
+^C
+
+(.venv) > .venv\Scripts\python.exe -c "import time; from aic_driver import TwoAxis; o=TwoAxis('192.168.1.140','192.168.1.141',watchdog_s=0); o.open(); a=o.status(); time.sleep(5); b=o.status(); o.close(); print('encoder, commanded, speed:', [(s.encoder, s.commanded, s.commanded_speed) for s in a + b])"
+encoder, commanded, speed: [(-493, -493, 0), (-485, -485, 0), (-493, -493, 0), (-485, -485, 0)]
+
+(.venv) > .venv\Scripts\python.exe -c "from aic_driver import TwoAxis; o=TwoAxis('192.168.1.140','192.168.1.141'); o.open(); print(o.settle_at(0, 0, 10)); o.close()"
+(Status(commanded=0, encoder=0, commanded_speed=0, encoder_speed=0, state_bits=0, limit_bits=0, output_bit
+[... paste ends here ...]

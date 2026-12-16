@@ -1,0 +1,12 @@
+2026-12-16 00:42:05 aic_oht night check ['teleop'], not watched, data root C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/night_data
+
+== teleop 00:42:05: lerobot-teleoperate, aic_oht_keyboard fed scripted keys through a pipe
+  00:42:05 encoders before: x 0, z 0
+  00:42:05 keys: 45 x 'ds' (X +, Z -), 'aw' back, 45 x 'aw', 'ds' back; 25 keys/s, step 0.2 mm
+  00:42:05 running: lerobot-teleoperate --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=night --robot.soft_limit_mm=10.0 --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=night --teleop.step_mm=0.2 --fps=20 --teleop_time_s=16
+  00:42:28 exit code 0 after 22.6 s
+  00:42:28 | [1A
+  00:42:28 encoders after teleop: x 0, z 0
+  00:42:28 [PASS] teleop: exit 0, 320 frames, loop 19.98 Hz (frame gap median 47.0 p95 63.0 max 78.0 ms), error to the action before max 1.10 median 0.22 mm, peak x 9.36 z 9.42 mm (planned 9.0), final x 0 z 0, guard quiet
+
+teleop: PASS

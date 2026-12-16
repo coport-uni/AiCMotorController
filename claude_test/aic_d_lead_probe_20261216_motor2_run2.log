@@ -1,0 +1,27 @@
+== 192.168.1.141 2026-12-16 00:16:21 start {'cmd': 0, 'enc': 0, 'cspd': 0, 'fault': 0, 'inpos': 1}
+  L1 abs move to +300 at 100 pps; 0x0004 = 250 after 0.4 s, = 60 after 0.8 s, slow stop at 1.2 s
+       126 ms abs: ok
+       150 ms L1 100: cmd     1 enc     0 cspd   28 inpos 0
+       269 ms L1 100: cmd    10 enc     5 cspd   99 inpos 0
+       389 ms L1 100: cmd    22 enc    16 cspd   99 inpos 0
+       518 ms L1 100: cmd    34 enc    27 cspd   99 inpos 0
+       575 ms 0x0004 = 250
+  finally: slow stop ok
+      4455 ms back at 0 (abs ok)
+  end: {'cmd': 0, 'enc': 0, 'cspd': 0, 'fault': 0, 'inpos': 1}
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 252, in <module>
+    main()
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 238, in main
+    test(box)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 146, in l1
+    box.watch(0.4, "L1 250")
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 107, in watch
+    s = self.status()
+        ^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 82, in status
+    self.ask(modbus.build_read(node, modbus.read_input, 0x03E7, 16))
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_lead_probe.py", line 49, in ask
+    chunk = self.sock.recv(want - len(answer))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TimeoutError: timed out

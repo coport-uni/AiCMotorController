@@ -1,0 +1,75 @@
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:lerobot_robot_aic_oht.aic_oht:None AicOHT: not settled (z: not settled at 0), stopped
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+WARNING:aic_driver.two_axis:watchdog: no command for 0.27 s, stopping both axes
+== mode read, asked 20.0 Hz, 180 frames (23:04:52)
+  achieved loop rate 4.48 Hz; frame gap median 199.9 p95 492.4 max 564.1 ms
+  get_observation median 15.2 p95 25.1 max 30.5 ms
+  send_action     median 184.2 p95 477.6 max 536.0 ms
+  busy per frame  median 199.8 p95 492.3 max 564.0 ms (max rate ~5 Hz)
+  observed peak x 10.00 z 9.98 mm (expected about 10.00)
+  final encoder x 0 z 6 pulses; commanded x 0 z 6; watchdog trips 56
+  FAIL (final within 1 pulse, rate >= 95 % of asked)
+== mode reuse, asked 20.0 Hz, 180 frames (23:05:02)
+  achieved loop rate 20.00 Hz; frame gap median 39.3 p95 50.5 max 500.5 ms
+  get_observation median 15.5 p95 19.8 max 23.0 ms
+  send_action     median 19.9 p95 34.0 max 480.2 ms
+  busy per frame  median 35.4 p95 48.9 max 500.5 ms (max rate ~28 Hz)
+  observed peak x 10.00 z 10.00 mm (expected about 10.00)
+  final encoder x 0 z 0 pulses; commanded x 0 z 0; watchdog trips 2
+  PASS (final within 1 pulse, rate >= 95 % of asked)

@@ -1,0 +1,57 @@
+== 192.168.1.140 2026-12-16 00:15:09 start {'cmd': 0, 'enc': 0, 'cspd': 0, 'fault': 0, 'inpos': 1}
+  L1 abs move to +300 at 100 pps; 0x0004 = 250 after 0.4 s, = 60 after 0.8 s, slow stop at 1.2 s
+       116 ms abs: ok
+       141 ms L1 100: cmd     1 enc     0 cspd   28 inpos 0
+       265 ms L1 100: cmd    11 enc     5 cspd   99 inpos 0
+       366 ms L1 100: cmd    21 enc    14 cspd   99 inpos 0
+       492 ms L1 100: cmd    33 enc    27 cspd   99 inpos 0
+       553 ms 0x0004 = 250
+       571 ms L1 250: cmd    41 enc    34 cspd  111 inpos 0
+       691 ms L1 250: cmd    62 enc    50 cspd  232 inpos 0
+       820 ms L1 250: cmd    94 enc    79 cspd  249 inpos 0
+       946 ms L1 250: cmd   125 enc   110 cspd  249 inpos 0
+       977 ms 0x0004 = 60
+       990 ms L1 60: cmd   136 enc   121 cspd  241 inpos 0
+      1121 ms L1 60: cmd   159 enc   149 cspd  111 inpos 0
+      1241 ms L1 60: cmd   167 enc   162 cspd   59 inpos 0
+      1366 ms L1 60: cmd   175 enc   171 cspd   59 inpos 0
+      1381 ms slow stop: ok
+      3086 ms back at 0 (abs ok)
+  L2 abs move to +300 at 100 pps; 0x0004 = 200 after 0.3 s; override to +350 after 0.6 s: does 200 stay?
+      3111 ms abs: ok
+      3135 ms L2 100: cmd     1 enc     0 cspd   28 inpos 0
+      3256 ms L2 100: cmd    10 enc     5 cspd   99 inpos 0
+      3383 ms L2 100: cmd    22 enc    16 cspd   99 inpos 0
+      3446 ms 0x0004 = 200
+      3461 ms L2 200: cmd    30 enc    24 cspd  107 inpos 0
+      3581 ms L2 200: cmd    50 enc    39 cspd  199 inpos 0
+      3701 ms L2 200: cmd    74 enc    62 cspd  199 inpos 0
+      3785 ms override to +350: ok
+      3811 ms L2 after override: cmd    96 enc    84 cspd  199 inpos 0
+      3932 ms L2 after override: cmd   120 enc   107 cspd  199 inpos 0
+      4051 ms L2 after override: cmd   144 enc   131 cspd  199 inpos 0
+      4189 ms L2 after override: cmd   168 enc   156 cspd  199 inpos 0
+      4204 ms slow stop: ok
+      6187 ms back at 0 (abs ok)
+  L3 20 Hz stream at 150 pps, lead 0.3 s, 1.5 s; then L4: stop sending, see where it ends
+      6210 ms abs to +55: ok
+    L3: 30 frames, frame median 34.9 max 42.4 ms; override refused 0; commanded speed after the ramp min 149 median 149.0 max 149
+      7741 ms L4 no more frames: cmd   218 enc   208 cspd  149 inpos 0
+      7861 ms L4 no more frames: cmd   235 enc   226 cspd  149 inpos 0
+      7982 ms L4 no more frames: cmd   253 enc   244 cspd  149 inpos 0
+      8101 ms L4 no more frames: cmd   265 enc   259 cspd   45 inpos 0
+      8221 ms L4 no more frames: cmd   265 enc   264 cspd    0 inpos 0
+      8341 ms L4 no more frames: cmd   265 enc   264 cspd    0 inpos 0
+      8461 ms L4 no more frames: cmd   265 enc   264 cspd    0 inpos 0
+      8581 ms L4 no more frames: cmd   265 enc   265 cspd    0 inpos 1
+      8701 ms L4 no more frames: cmd   265 enc   265 cspd    0 inpos 1
+    L4: last target 265, ended at cmd 265 enc 265 (+0 from the last target), 1034 ms after the last frame
+     10456 ms back at 0 (abs ok)
+  L5 the same at 300 pps, lead 0.2 s, 0.8 s
+     10484 ms abs to +70: ok
+    L5: 16 frames, frame median 37.1 max 43.2 ms; override refused 0; commanded speed after the ramp min 278 median 288 max 288
+    L5: last target 254, ended at cmd 254 (+0)
+     13556 ms back at 0 (abs ok)
+  finally: slow stop ok
+     13631 ms back at 0 (abs ok)
+  end: {'cmd': 0, 'enc': 0, 'cspd': 0, 'fault': 0, 'inpos': 1}

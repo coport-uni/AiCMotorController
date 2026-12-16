@@ -1,0 +1,25 @@
+# Watched run with ToDo 17 (b) (one-write start), 2026-12-16 11:24-11:26, user at the keyboard (SSH), ended with Ctrl-C.
+# Command: Quick Start step 5 (lerobot-teleoperate ... --fps=20 --teleop.home_at_start=true).
+# Output pasted by the user, SHORTENED: config dump and the per-tick lines cut, except the restarts and the summary.
+# Counted in the full paste: 21 "restarting" lines (6 x, 15 z), about 50 "running slower" warnings.
+INFO 2026-12-16 11:24:19 nnection.py:298 192.168.1.141: connect attempt 1 failed after 3.01 s: timed out
+INFO 2026-12-16 11:24:23 nnection.py:298 192.168.1.141: connect attempt 2 failed after 3.00 s: timed out
+INFO 2026-12-16 11:24:24 nnection.py:291 192.168.1.141: connected on attempt 3
+oht AicOHTKeyboard: homing to 0
+INFO 2026-12-16 11:24:24 keyboard.py:218 oht AicOHTKeyboard homed
+aic_oht_keyboard: a/d X -/+   w/s Z +/-   [ / ] step   Ctrl-C quit
+INFO 2026-12-16 11:24:24 keyboard.py:119 oht AicOHTKeyboard start position {'x': 0.0, 'z': 0.0} mm
+INFO 2026-12-16 11:24:25 \aic_oht.py:123 oht AicOHT connected at {'x': 0.0, 'z': 0.0}
+Teleop loop time: 50.03ms (20 Hz).py:410 z: move at 500 pps, 209 wanted: restarting
+Teleop loop time: 110.57ms (9 Hz)mer.py:407 Control loop is running slower (9.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+[... cut ...]
+INFO 2026-12-16 11:25:59 le_timer.py:617 Cadence summary — whole run · target 20 Hz (50.0 ms budget per tick): 1862 ticks, 1861 judged
+  effective cadence: 19.83 Hz over 93.8 s measured
+  ticks over the 50.0 ms work budget: 43/1861 (2.3%) — work mean 21.2 ms, worst 110.4 ms
+  ticks whose cadence slipped outside the loop body (sleep overshoot / CPU starvation while pacing): 1
+  loop-body steps (share of measured work):
+    observe  mean  18.44 ms · worst  62.65 ms ·  87.0% of work · 1862 calls
+    teleop   mean   0.02 ms · worst   0.23 ms ·   0.1% of work · 1862 calls
+    send     mean   2.68 ms · worst  66.82 ms ·  12.6% of work · 1862 calls
+  pacing headroom: 29.1 ms slept per tick on average (max 36.1 ms) — near zero means the loop is saturated
+INFO 2026-12-16 11:25:59 \aic_oht.py:168 oht AicOHT disconnected

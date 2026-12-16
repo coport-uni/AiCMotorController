@@ -1,0 +1,17 @@
+2026-12-16 00:40:24 aic_oht night check ['replay'], not watched, data root C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/night_data
+
+== replay 00:40:24: lerobot-replay, 20 fps episode
+  00:40:29 episode already at C:\Users\USER_55_DeepLearning\AppData\Local\Temp\claude\s\819610876612\scratchpad\night_data\aic_oht_night_20fps, reused
+  00:40:29 encoders before: x 0, z 0
+  00:40:29 running: lerobot-replay --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=night --robot.soft_limit_mm=10.0 --dataset.repo_id=local/aic_oht_night_20fps --dataset.root=C:\Users\USER_55_DeepLearning\AppData\Local\Temp\claude\s\819610876612\scratchpad\night_data\aic_oht_night_20fps --dataset.episode=0 --play_sounds=false
+  00:40:47 exit code 0 after 18.0 s
+  00:40:47 |   loop-body steps (share of measured work):
+  00:40:47 |     read_frame  mean   0.19 ms · worst   0.51 ms ·   0.7% of work · 210 calls
+  00:40:47 |     observe     mean  17.81 ms · worst  25.77 ms ·  72.0% of work · 210 calls
+  00:40:47 |     send        mean   6.70 ms · worst  42.89 ms ·  27.1% of work · 210 calls
+  00:40:47 |   pacing headroom: 25.5 ms slept per tick on average (max 35.1 ms) — near zero means the loop is saturated
+  00:40:47 | INFO 2026-12-16 00:40:47 \aic_oht.py:165 night AicOHT disconnected
+  00:40:48 encoders after replay: x 0, z 0
+  00:40:48 [PASS] replay: exit 0, 210 frames, loop 19.90 Hz (frame gap median 47.0 p95 63.0 max 63.0 ms), error to the action before max 1.30 median 0.64 mm, peak x 9.94 z 9.94 mm (planned 9.0), final x 0 z 0, guard quiet
+
+replay: PASS

@@ -1,0 +1,3 @@
+2026-12-16 00:29:11 speed-change loss probe, 5 cycles per variant, both boxes in parallel
+192.168.1.140 end: None RuntimeError("192.168.1.140: guard at {'cmd': 412, 'enc': 405, 'cspd': 52, 'inpos': 0}")
+192.168.1.141 end: None RuntimeError("192.168.1.141: guard at {'cmd': 414, 'enc': 403, 'cspd': 122, 'inpos': 0}")

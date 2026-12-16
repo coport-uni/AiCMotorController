@@ -51,6 +51,17 @@ once the real travel per turn is measured.
 | Watchdog | 0.25 s | No action for that long while moving: `aic_driver` stops both axes |
 
 There are no limit sensors yet: the soft limit is the only end stop.
+With a 10 mm limit and a 15 mm target, every axis and direction stopped
+at exactly 500 pulses, through Python and `lerobot-replay` (2026-12-16).
+
+## Motion modes
+
+`motion="track"` (default) sends every action to `TwoAxis.track`, so
+`send_action` returns at once and the loop runs at 20 Hz (19.0-20.0 Hz
+on the bench). `motion="move"` starts one absolute move per action, the
+stage 4 behaviour, at about 3 Hz. On `disconnect` the robot settles on
+the last action; while an exception propagates (a lost box, or Ctrl-C
+in `lerobot-replay`) it sends an immediate stop instead.
 
 ## Tests
 

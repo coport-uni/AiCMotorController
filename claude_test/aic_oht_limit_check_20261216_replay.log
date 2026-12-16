@@ -1,0 +1,40 @@
+2026-12-16 10:59:27 aic_oht limit check, soft limit 10.0 mm, target 15.0 mm, paths ['replay'], cases ['x+', 'x-', 'z+', 'z-']
+  10:59:27 start: x encoder 0 commanded 0, z encoder 0 commanded 0
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+
+== replay x+ 10:59:27
+Map:   0%|          | 0/95 [00:00<?, ? examples/s]Map: 100%|██████████| 95/95 [00:00<00:00, 2787.89 examples/s]
+  10:59:43 lerobot-replay exit 0; LeRobot 'running slower' warnings 2
+  10:59:44 rest after replay x+: x encoder 500 commanded 500, z encoder 0 commanded 0
+  10:59:44 [PASS] replay x+: x at 500 (limit 500), other axis 0, guard quiet, loop 19.92 Hz, frames over 50 ms 21, restarts 3
+  10:59:46 back at 0: x 0, z 0
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+
+== replay x- 10:59:46
+Map:   0%|          | 0/95 [00:00<?, ? examples/s]Map: 100%|██████████| 95/95 [00:00<00:00, 2791.13 examples/s]
+  10:59:58 lerobot-replay exit 0; LeRobot 'running slower' warnings 2
+  10:59:58 rest after replay x-: x encoder -500 commanded -500, z encoder 0 commanded 0
+  10:59:58 [PASS] replay x-: x at -500 (limit -500), other axis 0, guard quiet, loop 19.86 Hz, frames over 50 ms 21, restarts 2
+  11:00:00 back at 0: x 0, z 0
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+
+== replay z+ 11:00:00
+Map:   0%|          | 0/95 [00:00<?, ? examples/s]Map: 100%|██████████| 95/95 [00:00<00:00, 2792.68 examples/s]
+  11:00:12 lerobot-replay exit 0; LeRobot 'running slower' warnings 3
+  11:00:12 rest after replay z+: x encoder 0 commanded 0, z encoder 500 commanded 500
+  11:00:12 [PASS] replay z+: z at 500 (limit 500), other axis 0, guard quiet, loop 19.92 Hz, frames over 50 ms 20, restarts 3
+  11:00:15 back at 0: x 0, z 0
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+
+== replay z- 11:00:15
+Map:   0%|          | 0/95 [00:00<?, ? examples/s]Map: 100%|██████████| 95/95 [00:00<00:00, 2790.45 examples/s]
+  11:00:26 lerobot-replay exit 0; LeRobot 'running slower' warnings 2
+  11:00:26 rest after replay z-: x encoder 0 commanded 0, z encoder -500 commanded -500
+  11:00:26 [PASS] replay z-: z at -500 (limit -500), other axis 0, guard quiet, loop 19.85 Hz, frames over 50 ms 22, restarts 3
+  11:00:29 back at 0: x 0, z 0
+
+replay x+: PASS  replay x-: PASS  replay z+: PASS  replay z-: PASS

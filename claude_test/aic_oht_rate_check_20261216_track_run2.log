@@ -1,0 +1,19 @@
+WARNING:aic_driver.connection:192.168.1.140: read failed (0 of 37 bytes within 0.50 s), reconnecting
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.connection:192.168.1.141: read failed (0 of 37 bytes within 0.50 s), reconnecting
+WARNING:aic_driver.two_axis:watchdog: no command for 0.26 s, stopping both axes
+WARNING:aic_driver.connection:192.168.1.140: read failed (0 of 37 bytes within 0.50 s), reconnecting
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.connection:192.168.1.141: read failed (0 of 37 bytes within 0.50 s), reconnecting
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+WARNING:aic_driver.connection:192.168.1.140: read failed (0 of 37 bytes within 0.50 s), reconnecting
+WARNING:aic_driver.two_axis:watchdog: no command for 0.28 s, stopping both axes
+== mode track, asked 20.0 Hz, 180 frames (00:06:03)
+  achieved loop rate 14.18 Hz; frame gap median 49.6 p95 64.4 max 1179.2 ms
+  get_observation median 15.0 p95 26.1 max 1154.6 ms
+  send_action     median 10.0 p95 26.6 max 69.5 ms
+  busy per frame  median 25.0 p95 64.4 max 1179.2 ms (max rate ~40 Hz)
+  tracking error (last target vs observation) max 12.55 mm, median 0.24 mm
+  observed peak x 10.18 z 18.00 mm (expected about 10.00)
+  final encoder x -124 z 199 pulses; commanded x -124 z 170; watchdog trips 5
+  FAIL (final within 1 pulse, rate >= 95 % of asked)

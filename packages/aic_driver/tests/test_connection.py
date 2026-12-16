@@ -1,11 +1,13 @@
 """Connection behaviour when the box drops out."""
 
+import threading
 import time
 
 import pytest
 from fake_aic import FakeAiC
 
 from aic_driver import Axis, AxisError, Connection, ConnectionLost, modbus
+from aic_driver.connection import quick_lock_wait_s
 
 # Short timings keep the tests fast; the logic is the same as with the
 # bench defaults.
@@ -158,4 +160,44 @@ def test_start_is_retried_while_the_driver_finishes_a_move(box):
     axis.start_move(coil)
     assert box.moving and box.busy_refusals == 0
     assert box.writes[-1] == modbus.build_write_coil(1, modbus.coil_abs_move)
+    connection.close()
+
+
+def test_quick_read_of_an_unplugged_box_fails_fast_without_reconnect(box):
+    # A pulled cable: the box kept refusing new connections for 20 s+.
+    connection = connect(box)
+    box.unplugged = True
+    started = time.monotonic()
+    with pytest.raises(ConnectionLost, match="no answer"):
+        connection.read(modbus.read_input, 0x03E7, 1, quick=True)
+    assert time.monotonic() - started < 1.0
+    assert box.connections == 1
+    with pytest.raises(ConnectionLost, match="not connected"):
+        connection.read(modbus.read_input, 0x03E7, 1, quick=True)
+    assert box.connections == 1
+    connection.close()
+
+
+def test_quick_stop_waits_only_briefly_for_another_exchange(box):
+    connection = connect(box)
+    stop = modbus.build_write_coil(1, modbus.coil_immediate_stop)
+    held = threading.Event()
+    release = threading.Event()
+
+    def hold_the_lock():
+        with connection._lock:
+            held.set()
+            release.wait(5.0)
+
+    holder = threading.Thread(target=hold_the_lock)
+    holder.start()
+    held.wait(1.0)
+    started = time.monotonic()
+    with pytest.raises(ConnectionLost, match="busy"):
+        connection.write_repeatable(stop, quick=True)
+    assert time.monotonic() - started < quick_lock_wait_s + 0.3
+    release.set()
+    holder.join()
+    connection.write_repeatable(stop, quick=True)
+    assert box.writes[-1] == stop
     connection.close()

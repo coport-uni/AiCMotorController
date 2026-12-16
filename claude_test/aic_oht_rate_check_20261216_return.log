@@ -1,0 +1,24 @@
+00:06:25 before: x cmd -124 enc -124 spd 0 fault 0 | z cmd -10827 enc -10797 spd 499 fault 0
+Traceback (most recent call last):
+  File "<stdin>", line 8, in <module>
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\two_axis.py", line 196, in move_to
+    self._start_together(coils[self.x.name], coils[self.z.name])
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\two_axis.py", line 387, in _start_together
+    raise errors[0]
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\two_axis.py", line 397, in run
+    action(axis)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\two_axis.py", line 383, in start
+    axis.start_move(coil)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\axis.py", line 285, in start_move
+    self.connection.write(modbus.build_write_coil(node, coil))
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\connection.py", line 195, in write
+    self._exchange(request)
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\connection.py", line 287, in _exchange
+    return modbus.check_answer(request, answer)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages/aic_driver/src\aic_driver\modbus.py", line 162, in check_answer
+    raise ModbusError(f"exception code {answer[2]}", code=answer[2])
+aic_driver.modbus.ModbusError: exception code 4
+00:06:49 x cmd 0 spd 0 | z cmd -11478 enc -11478 spd 0 fault 0
+00:11:53 before: x cmd 0 enc 0 spd 0 | z cmd -11478 enc -11478 spd 0 fault 0
+00:12:40 after: x cmd 0 enc 0 | z cmd 0 enc 0

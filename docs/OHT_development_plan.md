@@ -128,8 +128,18 @@ The criterion for "caller stops sending commands" was changed on the
 bench. A decelerating stop left the axes moving 0.52-0.60 s after the
 watchdog fired, so the user chose the immediate stop (servo stays on,
 no alarm) and the "motion ended and near rest" criterion. Revisit the
-stop once the hoist carries a load. A real cable pull, where the box
-may still hold the old connection, is not tested yet.
+stop once the hoist carries a load.
+
+Real cable pull (2026-12-16, user at the bench, `track` path, logs
+`claude_test/aic_oht_cable_pull_20261216_watched*.log`): the first pull
+left the program hanging until Ctrl-C. The box refused new connections
+for over 20 s (it still held the old one), and the watchdog and the
+failure stop waited for the 20 s connect retry. Since then every stop
+after a failure, and the watchdog's own read, never reconnect and wait
+at most 0.5 s for another exchange. Second pull: the watchdog stopped Z
+0.28 s after the last command, X stopped by itself at its last target
+(under one turn), the program ended by itself with `ConnectionLost`
+after the 20 s budget, and nothing moved after re-plugging.
 
 ### Stage 3: `aic_oht` plugin
 
@@ -188,7 +198,70 @@ move decelerates, reverses and ends at the new target. Speed registers
 have no sign. The replay loop is far below 10 Hz: one `send_action` is a
 status read, a target write and a start coil per axis.
 
+#### Stage 4 follow-up: 20 Hz (issue #31, 2026-12-16)
+
+| Step | Result |
+|---|---|
+| Where the 61 ms per exchange went | Answers over about 21 bytes came in two TCP pieces 50 ms apart; sLAN "Nodelay" on (set by the user): monitor read 15 ms median, p95 20 ms |
+| One read per cycle | `TwoAxis.move_to` and `track` reuse the status read for the observation (less than 0.1 s old) |
+| Small absolute moves one after the other | Stop-and-go: the driver finishes each move and refuses new starts (exception 4) for 40-480 ms |
+| Continuous run 0x000F/0x0010 with 0x0004 | Works, but unbounded: a box that stopped answering let its axis run on, and once an axis ran 23 turns after the program ended. Dropped |
+| 0x0004 changed during a move | Single changes end exactly on the target; changes mixed with overrides carried both axes far past their targets (up to about 5 turns). Not used |
+| Kept: `TwoAxis.track` | An absolute target about 0.3 s ahead of the caller's target, refreshed by an override; speed set when a move starts; a move far off the wanted speed is stopped and started again. If calls stop, an axis stops at its last target (bench probe: exactly) |
+| Lost answers | A box sometimes drops one answer; the driver now waits 0.2 s instead of 0.5 s and sends a repeatable request once more on the same connection before reconnecting |
+
+Night run with the final code, both motors within +-9 mm (under one
+turn), twice each, not watched (`claude_test/aic_oht_rate_check_20261216_final_run*.log`,
+`claude_test/aic_oht_night_check_20261216_final_run*.log`):
+
+| Path | Rate | Largest error to the command | Peak | Final |
+|---|---|---|---|---|
+| Python loop, `get_observation` + `send_action` | 20.00 / 20.00 Hz | 1.6 / 2.0 mm | 9.6 / 9.6 mm | 0 / 0 on both axes |
+| `lerobot-replay`, 20 fps episode | 19.44 / 19.27 Hz | 4.0 / 3.9 mm | 10.0 / 10.0 mm | 0 / 0 |
+| `lerobot-teleoperate` + `aic_oht_keyboard`, keys through a pipe | 19.44 / 19.69 Hz | 3.2 / 4.3 mm | 9.0 / 10.0 mm | 0 / 0 |
+
+Watched runs the next morning (user at the bench; logs
+`claude_test/*_20261216_watched*.log`):
+
+| Path | Rate | Largest error to the command | Peak | Final |
+|---|---|---|---|---|
+| Python loop, 10:07 | 20.00 Hz | 1.32 mm | 9.4 mm | 0 / 0 |
+| `lerobot-replay`, 10:10 | 19.03 Hz | 3.22 mm | 10.0 mm | 0 / 0 |
+| `lerobot-teleoperate` + `aic_oht_keyboard`, SSH, 10:14 / 10:16 | 19.82 / 19.93 Hz | not measured | not measured | started at 0 (`--teleop.home_at_start`) |
+| Python loop after the cable-pull fix, 10:43 | 20.00 Hz | 1.91 mm | 9.5 mm | 0 / 0 |
+| Python loop with the two-message start, 11:16 | 20.00 Hz | 1.35 mm | 9.4 mm | 0 / 0 |
+| Keyboard with the two-message start, 11:24 | 19.83 Hz | not measured | not measured | — |
+
+- A start now writes profile and target in one message (holding
+  0x0002-0x0009) plus the coil: cycles over 50 ms dropped from 4.1-4.3 %
+  to 2.3 % with the keyboard, frame gap p95 55.5 -> 50.4 ms in the loop.
+- Keyboard control still restarts moves when a key is pressed or
+  released (21 times in 94 s); those cycles take 55-110 ms and LeRobot
+  warns "running slower". Waiting 0.3 s before a restart was tried and
+  dropped: the move then ran to its lead target, X reached -10.76 mm
+  and the 10.5 mm guard tripped (unwatched, bare shafts).
+- Ctrl-C in `lerobot-teleoperate` is caught by LeRobot, which then
+  closes the robot normally: each axis finishes its last target (2 s in
+  the 10:44 run). The immediate stop is used when the program ends with
+  an error.
+- 4c with `track`, limit 10 mm, target 15 mm, X+, X-, Z+, Z- through
+  the API and `lerobot-replay` (unwatched, bare shafts): all 8 at
+  exactly +/-500 pulses, the other axis at 0
+  (`claude_test/aic_oht_limit_check_20261216_*.log`).
+- Characteristics so far, all at 0.45-2 % of the rated 3000 rpm: the
+  axes follow about 0.2 s behind the command, pass a reversal by 0.3-1
+  mm, and rest exactly (0 pulses) on the final target. The 500 pps
+  (60 rpm) limit is a bench safety choice, not a motor limit.
+- Open: one immediate stop took 0.94 s to bring X to rest during the
+  dropped 0.3 s experiment; not seen again.
+
 ### Stage 5: `aic_keyboard` over SSH
+
+Status 2026-12-16: built as `aic_oht_keyboard`
+(`packages/lerobot_teleoperator_aic_oht_keyboard/`), keys `a`/`d`,
+`w`/`s`, `[`/`]` as below, steps 0.05-2 mm (default 0.2 mm); no
+`space` key yet. `--teleop.home_at_start=true` first moves both axes
+to 0. Run by the user in an SSH session on 2026-12-16 (above).
 
 SSH sends characters, not key releases, so one key press moves one step.
 Surplus key repeats are dropped so the target never runs far ahead.

@@ -36,6 +36,20 @@ decelerating stop took 0.52-0.60 s, too slow). Pass
 If another program already holds a box, opening it raises `BoxBusy`:
 each box accepts one connection at a time.
 
+## Following a target 20 times a second
+
+`TwoAxis.track(x, z)` is for a caller that sends a new target every
+cycle, such as a LeRobot loop at 20 Hz. It returns at once. Each axis
+gets an absolute target about 0.3 s ahead of the caller's target, moved
+on with a position override; the speed is set only when a move starts
+(profile and target in one message), because changing it during a move
+carried the axes far past their targets. A move far off the wanted
+speed is stopped and started again. If calls stop, each axis stops at
+its last target. `settle_at(x, z, timeout_s)` keeps tracking until both
+axes rest exactly on fixed targets. On the bench (2026-12-16, 0.45-2 %
+of the rated speed) the axes followed about 0.2 s behind and rested
+exactly on the final target.
+
 A move can end between reading the axis and sending its start command.
 The AiC-D then refuses the start (Modbus exception 4) without doing
 anything, so the driver sends the absolute-move start again for up to
@@ -50,15 +64,18 @@ been idle (issue #18). The `Connection` class handles this:
 | Situation | What the driver does |
 |---|---|
 | Opening, or reopening after a drop | Retries for up to 20 s; open only once a read is answered |
-| A read gets no answer | Reconnects and sends the read once more |
+| A read gets no answer | Sends it once more on the same connection, then reconnects and sends it again |
 | A write gets no answer | Closes, raises `ConnectionLost`, never sends it again: a repeated motion command could move the motor twice |
 | A stop gets no answer | Reconnects and sends the stop again (safe to repeat) |
+| A stop after a failure, or the watchdog | Never reconnects, waits at most 0.5 s: after a real cable pull the box refused new connections for over 20 s |
 | Nothing sent for 30 s | Reads once (keep-alive) so the box does not go idle |
 
 If a motion command is lost, the motor finishes the last target it
 accepted and stops there. The same happens when the link is cut during
 a move: a stop cannot reach the motor until the link is back, so keep
-every move short.
+every move short. With `track` the last target is at most about 0.3 s
+of motion ahead; a real cable pull on 2026-12-16 stopped the unplugged
+axis there, and the watchdog stopped the other one.
 
 ## Tests
 

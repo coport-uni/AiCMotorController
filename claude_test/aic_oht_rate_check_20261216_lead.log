@@ -1,0 +1,9 @@
+== mode track, asked 20.0 Hz, 370 frames (00:32:20)
+  achieved loop rate 20.00 Hz; frame gap median 50.0 p95 53.0 max 263.4 ms
+  get_observation median 18.2 p95 20.2 max 229.7 ms
+  send_action     median 0.6 p95 30.6 max 245.9 ms
+  busy per frame  median 19.2 p95 53.0 max 263.4 ms (max rate ~52 Hz)
+  tracking error (last target vs observation) max 48.70 mm, median 5.32 mm
+  observed peak x 39.68 z 48.70 mm (expected about 10.00)
+  final encoder x 0 z 0 pulses; commanded x 0 z 0; watchdog trips 0
+  PASS (final within 1 pulse, rate >= 95 % of asked)

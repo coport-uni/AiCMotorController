@@ -1,0 +1,20 @@
+# Watched run, 2026-12-16 10:10, operator present and filming (docs/media/oht_replay_20261216.mp4; the script's header line still says "not watched"; that text is fixed in the script).
+# Command: .venv\Scripts\python.exe claude_test\aic_oht_night_check.py --phases replay
+# Output pasted by the operator; the console showed the "·" separators as "??" (cp949), restored here.
+2026-12-16 10:10:36 aic_oht night check ['replay'], not watched, data root C:\Users\USER_55_DeepLearning\aic_oht_night_data
+
+== replay 10:10:36: lerobot-replay, 20 fps episode
+  10:10:41 episode already at C:\Users\USER_55_DeepLearning\aic_oht_night_data\aic_oht_night_20fps, reused
+  10:10:42 encoders before: x 0, z 0
+  10:10:42 running: lerobot-replay --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=night --robot.soft_limit_mm=10.0 --dataset.repo_id=local/aic_oht_night_20fps --dataset.root=C:\Users\USER_55_DeepLearning\aic_oht_night_data\aic_oht_night_20fps --dataset.episode=0 --play_sounds=false
+  10:11:01 exit code 0 after 19.3 s
+  10:11:01 |   loop-body steps (share of measured work):
+  10:11:01 |     read_frame  mean   0.21 ms · worst   0.48 ms ·   0.6% of work · 210 calls
+  10:11:01 |     observe     mean  18.31 ms · worst  43.24 ms ·  51.4% of work · 210 calls
+  10:11:01 |     send        mean  17.08 ms · worst  71.85 ms ·  47.9% of work · 210 calls
+  10:11:01 |   pacing headroom: 16.8 ms slept per tick on average (max 36.0 ms) — near zero means the loop is saturated
+  10:11:01 | INFO 2026-12-16 10:11:00 \aic_oht.py:165 night AicOHT disconnected
+  10:11:01 encoders after replay: x 0, z 0
+  10:11:01 [PASS] replay: exit 0, 210 frames, loop 19.03 Hz (frame gap median 47.0 p95 63.0 max 94.0 ms), error to the action before max 3.22 median 1.12 mm, peak x 9.98 z 8.98 mm (planned 9.0), final x 0 z 0, guard quiet
+
+replay: PASS

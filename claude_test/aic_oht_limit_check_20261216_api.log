@@ -1,0 +1,36 @@
+2026-12-16 10:58:44 aic_oht limit check, soft limit 10.0 mm, target 15.0 mm, paths ['api'], cases ['x+', 'x-', 'z+', 'z-']
+  10:58:45 start: x encoder 0 commanded 0, z encoder 0 commanded 0
+INFO:aic_driver.two_axis:x: move at 99 pps, 184 wanted: restarting
+INFO:aic_driver.two_axis:x: move at 500 pps, 291 wanted: restarting
+INFO:aic_driver.two_axis:x: move at 472 pps, 261 wanted: restarting
+
+== api x+ 10:58:45
+  10:58:53 rest after api x+: x encoder 500 commanded 500, z encoder 0 commanded 0
+  10:58:53 [PASS] api x+: x at 500 (limit 500), other axis 0, guard quiet, loop 20.00 Hz, frames over 50 ms 13, restarts 3
+  10:58:55 back at 0: x 0, z 0
+INFO:aic_driver.two_axis:x: move at 99 pps, 180 wanted: restarting
+INFO:aic_driver.two_axis:x: move at 500 pps, 288 wanted: restarting
+INFO:aic_driver.two_axis:x: move at 500 pps, 256 wanted: restarting
+
+== api x- 10:58:55
+  10:59:01 rest after api x-: x encoder -500 commanded -500, z encoder 0 commanded 0
+  10:59:01 [PASS] api x-: x at -500 (limit -500), other axis 0, guard quiet, loop 20.00 Hz, frames over 50 ms 4, restarts 3
+  10:59:03 back at 0: x 0, z 0
+INFO:aic_driver.two_axis:z: move at 99 pps, 184 wanted: restarting
+INFO:aic_driver.two_axis:z: move at 500 pps, 296 wanted: restarting
+INFO:aic_driver.two_axis:z: move at 333 pps, 190 wanted: restarting
+
+== api z+ 10:59:03
+  10:59:09 rest after api z+: x encoder 0 commanded 0, z encoder 500 commanded 500
+  10:59:09 [PASS] api z+: z at 500 (limit 500), other axis 0, guard quiet, loop 20.00 Hz, frames over 50 ms 2, restarts 3
+  10:59:12 back at 0: x 0, z 0
+INFO:aic_driver.two_axis:z: move at 99 pps, 184 wanted: restarting
+INFO:aic_driver.two_axis:z: move at 500 pps, 281 wanted: restarting
+INFO:aic_driver.two_axis:z: move at 500 pps, 298 wanted: restarting
+
+== api z- 10:59:12
+  10:59:18 rest after api z-: x encoder 0 commanded 0, z encoder -500 commanded -500
+  10:59:18 [PASS] api z-: z at -500 (limit -500), other axis 0, guard quiet, loop 20.00 Hz, frames over 50 ms 2, restarts 3
+  10:59:21 back at 0: x 0, z 0
+
+api x+: PASS  api x-: PASS  api z+: PASS  api z-: PASS
