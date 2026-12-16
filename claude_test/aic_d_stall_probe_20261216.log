@@ -1,0 +1,3 @@
+2026-12-16 00:08:33 read-only stall probe, 60 s, 20 Hz, both boxes in parallel
+192.168.1.140: 1193 reads, median 15.8 p95 18.9 p99 22.9 max 113.4 ms; >100 ms: 1 [('00:08:34', 113)]; failures: 0 []
+192.168.1.141: 1194 reads, median 15.7 p95 19.1 p99 21.9 max 100.1 ms; >100 ms: 1 [('00:08:34', 100)]; failures: 0 []

@@ -1,0 +1,10 @@
+== 192.168.1.140 00:16:52
+  try 0: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 8)] in 8 ms; next read -> 37 B chunks [(19, 10), (18, 16)] in 16 ms
+  try 1: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 11)] in 11 ms; next read -> 37 B chunks [(21, 10), (16, 15)] in 15 ms
+  try 2: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 9)] in 9 ms; next read -> 37 B chunks [(13, 9), (24, 15)] in 15 ms
+  end: cmd 0 enc 0 spd 0
+== 192.168.1.141 00:17:05
+  try 0: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 10)] in 10 ms; next read -> 37 B chunks [(12, 10), (25, 17)] in 17 ms
+  try 1: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 10)] in 10 ms; next read -> 0 B chunks [] in 5006 ms
+  try 2: write 0x0004 -> 01 10 00 04 00 02 00 09 chunks [(8, 9)] in 9 ms; next read -> 37 B chunks [(21, 10), (16, 15)] in 15 ms
+  end: cmd 0 enc 0 spd 0

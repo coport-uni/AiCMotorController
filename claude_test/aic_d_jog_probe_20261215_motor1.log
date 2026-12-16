@@ -1,0 +1,90 @@
+== 192.168.1.140 2026-12-15 23:11:22 start {'cmd': 0, 'enc': 0, 'cspd': 0, 'espd': 0, 'fault': 0, 'inpos': 1}
+  T1 run CW at 100 pps for 0.8 s, then decelerating stop
+       126 ms run CW: ok
+       169 ms T1: cmd     2 enc     0 cspd   56 espd   16 inpos 0
+       291 ms T1: cmd    11 enc     6 cspd   86 espd   66 inpos 0
+       415 ms T1: cmd    23 enc    16 cspd   99 espd   83 inpos 0
+       535 ms T1: cmd    35 enc    28 cspd   99 espd  108 inpos 0
+       640 ms T1: cmd    45 enc    39 cspd   99 espd  116 inpos 0
+       745 ms T1: cmd    55 enc    49 cspd   99 espd  108 inpos 0
+       870 ms T1: cmd    68 enc    61 cspd   99 espd   99 inpos 0
+       954 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 241 ms, In-position after 591 ms, at cmd 92 enc 92
+  T2 run CCW at 100, change 0x0004 while running: 250 after 0.4 s, 50 after 0.8 s, stop at 1.2 s
+      1574 ms run CCW: ok
+      1614 ms T2 100: cmd    90 enc    91 cspd   55 espd   24 inpos 0
+      1740 ms T2 100: cmd    81 enc    85 cspd   86 espd   58 inpos 0
+      1870 ms T2 100: cmd    69 enc    74 cspd   99 espd   91 inpos 0
+      1989 ms T2 100: cmd    57 enc    62 cspd   99 espd   99 inpos 0
+      2015 ms 0x0004 = 250 written
+      2045 ms T2 250: cmd    52 enc    57 cspd  102 espd   83 inpos 0
+      2169 ms T2 250: cmd    37 enc    44 cspd  134 espd  133 inpos 0
+      2295 ms T2 250: cmd    18 enc    27 cspd  165 espd  125 inpos 0
+      2414 ms T2 250: cmd    -4 enc     7 cspd  195 espd  141 inpos 0
+      2439 ms 0x0004 = 50 written
+      2470 ms T2 50: cmd   -14 enc    -2 cspd  196 espd  149 inpos 0
+      2594 ms T2 50: cmd   -37 enc   -26 cspd  165 espd  208 inpos 0
+      2696 ms T2 50: cmd   -53 enc   -43 cspd  140 espd  149 inpos 0
+      2815 ms T2 50: cmd   -68 enc   -60 cspd  110 espd   99 inpos 0
+      2866 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 224 ms, In-position after 564 ms, at cmd -87 enc -87
+  T3 run CW at 100, send run CW again 3 times while running
+      3460 ms run CW: ok
+      3500 ms T3: cmd   -85 enc   -86 cspd   55 espd   24 inpos 0
+      3624 ms T3: cmd   -76 enc   -80 cspd   86 espd   58 inpos 0
+      3700 ms run CW again: ok
+      3740 ms T3: cmd   -65 enc   -70 cspd   99 espd   99 inpos 0
+      3861 ms T3: cmd   -53 enc   -59 cspd   99 espd   91 inpos 0
+      3938 ms run CW again: ok
+      3980 ms T3: cmd   -42 enc   -47 cspd   99 espd   83 inpos 0
+      4100 ms T3: cmd   -30 enc   -35 cspd   99 espd  108 inpos 0
+      4176 ms run CW again: ok
+      4215 ms T3: cmd   -18 enc   -24 cspd   99 espd   91 inpos 0
+      4335 ms T3: cmd    -6 enc   -12 cspd   99 espd   74 inpos 0
+      4412 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 243 ms, In-position after 523 ms, at cmd 18 enc 17
+  T4 run CW at 100 for 0.5 s, then run CCW while running
+      4965 ms run CW: ok
+      5005 ms T4 cw: cmd    20 enc    18 cspd   55 espd   24 inpos 0
+      5127 ms T4 cw: cmd    28 enc    24 cspd   85 espd   83 inpos 0
+      5249 ms T4 cw: cmd    40 enc    34 cspd   99 espd   99 inpos 0
+      5370 ms T4 cw: cmd    52 enc    46 cspd   99 espd  116 inpos 0
+      5476 ms run CCW while running CW: ok
+      5515 ms T4 after: cmd    66 enc    60 cspd   99 espd   83 inpos 0
+      5621 ms T4 after: cmd    77 enc    70 cspd   99 espd   91 inpos 0
+      5740 ms T4 after: cmd    89 enc    82 cspd   99 espd   74 inpos 0
+      5840 ms T4 after: cmd    99 enc    92 cspd   99 espd   74 inpos 0
+      5942 ms T4 after: cmd   108 enc   102 cspd   99 espd   83 inpos 0
+      6070 ms T4 after: cmd   121 enc   115 cspd   99 espd   83 inpos 0
+      6194 ms T4 after: cmd   134 enc   127 cspd   99 espd   74 inpos 0
+      6306 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 259 ms, In-position after 622 ms, at cmd 161 enc 161
+  T5 restart delay: run CCW at 100 for 0.4 s, decelerating stop, then try run CW every 20 ms until taken
+      6960 ms run CCW: ok
+      7000 ms T5: cmd   159 enc   160 cspd   55 espd   24 inpos 0
+      7126 ms T5: cmd   150 enc   154 cspd   86 espd   58 inpos 0
+      7250 ms T5: cmd   138 enc   144 cspd   99 espd   99 inpos 0
+      7370 ms T5: cmd   126 enc   132 cspd   99 espd   74 inpos 0
+      7385 ms slow stop: ok
+    run CW taken after 40 ms (1 tries, last ok); commanded speed 0 at None ms, In-position at None ms
+      7455 ms T5 cw: cmd   118 enc   124 cspd   86 espd   91 inpos 0
+      7575 ms T5 cw: cmd   110 enc   114 cspd   56 espd   83 inpos 0
+      7695 ms T5 cw: cmd   108 enc   108 cspd    0 espd   16 inpos 0
+      7742 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 28 ms, In-position after 213 ms, at cmd 108 enc 108
+  T6 the same with the immediate stop
+      7991 ms run CW: ok
+      8030 ms T6: cmd   110 enc   108 cspd   55 espd   24 inpos 0
+      8150 ms T6: cmd   118 enc   114 cspd   85 espd   83 inpos 0
+      8269 ms T6: cmd   130 enc   124 cspd   99 espd  108 inpos 0
+      8391 ms T6: cmd   142 enc   135 cspd   99 espd   91 inpos 0
+      8406 ms immediate stop: ok
+    run CCW taken after 19 ms (1 tries, last ok)
+      8455 ms T6 ccw: cmd   143 enc   141 cspd   55 espd   41 inpos 0
+      8576 ms T6 ccw: cmd   135 enc   138 cspd   85 espd   83 inpos 0
+      8701 ms T6 ccw: cmd   123 enc   128 cspd   99 espd  116 inpos 0
+      8746 ms stop 0x0017: ok
+    stopped: commanded speed 0 after 239 ms, In-position after 519 ms, at cmd 102 enc 102
+  finally: immediate stop ok
+  return to 0: ok
+  end: {'cmd': 0, 'enc': 0, 'cspd': 0, 'espd': 0, 'fault': 0, 'inpos': 1}

@@ -1,0 +1,12 @@
+2026-12-16 00:42:34 aic_oht night check ['replay', 'teleop'], not watched, data root C:/Users/USER_55_DeepLearning/AppData/Local/Temp/claude/s/819610876612/scratchpad/night_data
+== replay 00:42:34: lerobot-replay, 20 fps episode
+  00:42:40 encoders before: x 0, z 0
+  00:42:58 exit code 0 after 17.8 s
+  00:42:58 encoders after replay: x 0, z 0
+  00:42:58 [PASS] replay: exit 0, 210 frames, loop 19.82 Hz (frame gap median 47.0 p95 63.0 max 78.0 ms), error to the action before max 2.41 median 0.47 mm, peak x 9.70 z 9.72 mm (planned 9.0), final x 0 z 0, guard quiet
+== teleop 00:42:58: lerobot-teleoperate, aic_oht_keyboard fed scripted keys through a pipe
+  00:42:59 encoders before: x 0, z 0
+  00:43:21 exit code 0 after 22.6 s
+  00:43:22 encoders after teleop: x 0, z 0
+  00:43:22 [FAIL] teleop: exit 0, 320 frames, loop 19.98 Hz (frame gap median 47.0 p95 63.0 max 63.0 ms), error to the action before max 9.16 median 2.12 mm, peak x 3.62 z 3.62 mm (planned 9.0), final x 0 z 0, guard quiet
+replay: PASS teleop: FAIL

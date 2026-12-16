@@ -1,0 +1,13 @@
+2026-12-16 00:30:10 speed change overshoot, X
+  no change (start 100): target 200, ended cmd 200 enc 200, peak enc 200, 0 speed writes
+  one change 100->200 after 0.3 s: target 200, ended cmd 200 enc 200, peak enc 200, 1 speed writes
+  one change 200->100 after 0.3 s: target 200, ended cmd 200 enc 200, peak enc 200, 1 speed writes
+Traceback (most recent call last):
+  File "<stdin>", line 46, in <module>
+  File "<stdin>", line 37, in case
+  File "<stdin>", line 13, in st
+  File "<stdin>", line 9, in ask
+TimeoutError: timed out
+  00:30:46 after the timeout: x cmd 200 enc 200 spd 0 | z cmd 416 spd 0
+  00:30:46 after the timeout: x cmd 200 enc 200 spd 0 | z cmd 416 spd 0
+  00:30:47 after the timeout: x cmd 200 enc 200 spd 0 | z cmd 416 spd 0

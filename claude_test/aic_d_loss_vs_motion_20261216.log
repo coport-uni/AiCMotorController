@@ -1,0 +1,7 @@
+2026-12-16 00:18:00 loss vs motion
+192.168.1.141 idle  : 596 requests, 0 answers lost (0.00 %) []
+192.168.1.141 moving: 746 requests, 0 answers lost (0.00 %) []
+192.168.1.141 end cmd/enc: (0, 0)
+192.168.1.140 idle  : 597 requests, 0 answers lost (0.00 %) []
+192.168.1.140 moving: 746 requests, 0 answers lost (0.00 %) []
+192.168.1.140 end cmd/enc: (0, 0)

@@ -1,0 +1,12 @@
+# Watched run after the ToDo 16 fix (quick stops), 2026-12-16 10:43, user at the bench, no cable pull.
+# Command: .venv\Scripts\python.exe claude_test\aic_oht_rate_check.py --mode track
+# Output pasted by the user.
+== mode track, asked 20.0 Hz, 370 frames (10:43:32)
+  achieved loop rate 20.00 Hz; frame gap median 50.1 p95 55.5 max 64.6 ms
+  get_observation median 15.1 p95 20.3 max 23.7 ms
+  send_action     median 11.1 p95 39.9 max 50.0 ms
+  busy per frame  median 28.5 p95 55.5 max 64.6 ms (max rate ~35 Hz)
+  tracking error (last target vs observation) max 1.91 mm, median 0.34 mm
+  observed peak x 8.96 z 9.52 mm (expected about 9.00)
+  final encoder x 0 z 0 pulses; commanded x 0 z 0; watchdog trips 0
+  PASS (final within 1 pulse, rate >= 95 % of asked)

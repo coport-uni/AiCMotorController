@@ -1,0 +1,10 @@
+WARNING:lerobot_robot_aic_oht.aic_oht:None AicOHT: RuntimeError, stopped: commanded speed 0 after 0.94 s
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_rate_check.py", line 138, in <module>
+    main()
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_rate_check.py", line 133, in main
+    results = [run(args.hz, mode) for mode in modes]
+               ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_rate_check.py", line 73, in run
+    raise RuntimeError(f"guard: {obs} beyond {guard_mm} mm")
+RuntimeError: guard: {'x.pos': -10.76, 'z.pos': -8.0} beyond 10.5 mm

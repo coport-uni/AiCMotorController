@@ -1,0 +1,12 @@
+# Watched run, 2026-12-16 10:07, operator present and filming (docs/media/oht_20hz_track_20261216.mp4).
+# Command: .venv\Scripts\python.exe claude_test\aic_oht_rate_check.py --mode track
+# Output pasted by the operator.
+== mode track, asked 20.0 Hz, 370 frames (10:07:42)
+  achieved loop rate 20.00 Hz; frame gap median 50.1 p95 59.3 max 74.5 ms
+  get_observation median 16.5 p95 20.6 max 24.2 ms
+  send_action     median 0.6 p95 40.7 max 50.9 ms
+  busy per frame  median 22.1 p95 59.3 max 74.5 ms (max rate ~45 Hz)
+  tracking error (last target vs observation) max 1.32 mm, median 0.39 mm
+  observed peak x 9.42 z 9.28 mm (expected about 9.00)
+  final encoder x 0 z 0 pulses; commanded x 0 z 0; watchdog trips 0
+  PASS (final within 1 pulse, rate >= 95 % of asked)
