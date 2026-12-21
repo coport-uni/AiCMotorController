@@ -1,0 +1,16 @@
+2026-12-21 15:09:55
+0x1388 = 0xFF80  limit stop mode (bit0) = 0
+0x1389 = 0xFFFF  limit active level (bit6) = 1
+0x138A = 0x0003  motor direction (bit2) = 0
+time     encoder  0x03F2 0x03F3 0x03F5  +Lim(F5.0) -Lim(F5.1)  HW+(F3.3) HW-(F3.4)
+  0.02         0  0x0000 0x0000 0x0000           0          0          0         0
+  0.53         0  0x0000 0x0000 0x0000           0          0          0         0
+  1.05         0  0x0000 0x0000 0x0000           0          0          0         0
+  1.56         0  0x0000 0x0000 0x0000           0          0          0         0
+  2.08         0  0x0000 0x0000 0x0000           0          0          0         0
+  2.59         0  0x0000 0x0000 0x0000           0          0          0         0
+
+Note: run at the user's request, right after the user said they had wired the sensor on .141. Read-only (FC03/FC04), no motion. Whether the user was standing at the bench during the read was not confirmed.
+
+Second read, 2026-12-21: just before it the user reported from the bench that the -Limit sensor LED was on ("LED는 켜져있네"), so the operator was present for that read. Result unchanged: all inputs 0 (0x03F3 = 0x03F5 = 0x0000). Read-only, no motion.
+Operator confirmation: asked afterwards, the user answered "네, 있었음" (yes, at the bench) for the first read as well.

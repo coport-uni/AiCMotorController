@@ -1,0 +1,47 @@
+2026-12-21 15:37:46
+Operator at the bench (confirmed 15:34, user asked for this motion). Photos: aic_d_direction_{before,after}_20261221.jpg.
+start encoder 0, commanded 0, HW+ 0, HW- 1, fault 0x0000, servo True
+target 250 at 100 pps
+  0.02 enc       0 cmd       2 spd    56 HW+ 0 HW- 1 fault 0x0000
+  0.08 enc       3 cmd       6 spd    72 HW+ 0 HW- 1 fault 0x0000
+  0.14 enc       7 cmd      12 spd    90 HW+ 0 HW- 1 fault 0x0000
+  0.22 enc      13 cmd      19 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.28 enc      20 cmd      26 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.36 enc      26 cmd      33 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.42 enc      33 cmd      39 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.48 enc      40 cmd      46 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.56 enc      46 cmd      52 spd    99 HW+ 0 HW- 1 fault 0x0000
+  0.62 enc      53 cmd      59 spd    99 HW+ 0 HW- 0 fault 0x0000
+  0.69 enc      60 cmd      66 spd    99 HW+ 0 HW- 0 fault 0x0000
+  0.77 enc      66 cmd      73 spd    99 HW+ 0 HW- 0 fault 0x0000
+  0.83 enc      73 cmd      79 spd    99 HW+ 0 HW- 0 fault 0x0000
+  0.89 enc      79 cmd      86 spd    99 HW+ 0 HW- 0 fault 0x0000
+  0.95 enc      86 cmd      92 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.02 enc      92 cmd      98 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.08 enc      99 cmd     105 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.14 enc     105 cmd     111 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.22 enc     112 cmd     118 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.28 enc     118 cmd     125 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.36 enc     125 cmd     131 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.42 enc     132 cmd     138 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.48 enc     139 cmd     145 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.56 enc     145 cmd     151 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.62 enc     151 cmd     158 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.69 enc     158 cmd     164 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.75 enc     164 cmd     171 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.81 enc     171 cmd     177 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.88 enc     177 cmd     184 spd    99 HW+ 0 HW- 0 fault 0x0000
+  1.94 enc     184 cmd     190 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.02 enc     190 cmd     196 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.08 enc     196 cmd     203 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.14 enc     203 cmd     209 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.20 enc     209 cmd     216 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.27 enc     216 cmd     222 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.33 enc     222 cmd     229 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.41 enc     229 cmd     235 spd    99 HW+ 0 HW- 0 fault 0x0000
+  2.47 enc     235 cmd     241 spd    86 HW+ 0 HW- 0 fault 0x0000
+  2.53 enc     241 cmd     246 spd    70 HW+ 0 HW- 0 fault 0x0000
+  2.59 enc     246 cmd     250 spd    53 HW+ 0 HW- 0 fault 0x0000
+  2.66 enc     248 cmd     250 spd     0 HW+ 0 HW- 0 fault 0x0000
+  2.72 enc     249 cmd     250 spd     0 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 0 -> 249 (moved +249), HW+ 0, HW- 0

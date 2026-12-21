@@ -1,0 +1,15 @@
+2026-12-21 15:19:19
+Watched by camera: claude_test/aic_d_limit_bench_20261221_watched.jpg taken just before this read. Read-only, no motion.
+0x1388 = 0xFF80  limit stop mode (bit0) = 0
+0x1389 = 0xFFFF  limit active level (bit6) = 1
+0x138A = 0x0003  motor direction (bit2) = 0
+time     encoder  0x03F2 0x03F3 0x03F5  +Lim(F5.0) -Lim(F5.1)  HW+(F3.3) HW-(F3.4)
+  0.01         0  0x0000 0x0000 0x0000           0          0          0         0
+  0.53         0  0x0000 0x0000 0x0000           0          0          0         0
+  1.05         0  0x0000 0x0000 0x0000           0          0          0         0
+  1.56         0  0x0000 0x0000 0x0000           0          0          0         0
+  2.08         0  0x0000 0x0000 0x0000           0          0          0         0
+  2.59         0  0x0000 0x0000 0x0000           0          0          0         0
+
+Operator note: asked whether they were at the bench for this read, the user answered "카메라를 활용해서 진행해줘" (use the camera), so this read was watched through the webcam as the user directed, with the photo above as the record. Read-only, no motion, nothing committed.
+Operator confirmation: asked afterwards, the user answered "네, 작업대에 있었음" (yes, at the bench) for this 15:19 read.

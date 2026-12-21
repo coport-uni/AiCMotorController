@@ -509,3 +509,88 @@ that waits for even one 61 ms answer cannot reach 20 Hz.
 - [x] 17. User asked ("a,b 진행해보고"): fewer slow frames in `track` (LeRobot "running slower" warnings). (a) restart a move only when its speed mismatch lasts `track_restart_hold_s` (0.3 s), so key-repeat jitter (about 30 keys/s against 20 Hz frames) does not restart moves; (b) start a move with one FC16 write of profile and target (0x0002-0x0009, contiguous) plus the coil, instead of three writes; after a refused start (exception 4) resend only the coil. Unit tests on fake boxes, ruff; bench: 20 Hz loop and replay unchanged or better; keyboard run by the user with fewer warnings. -> (a) FAILED on the bench 10:56 and reverted: without the restart the move ran on to its lead goal, X -10.76 mm, guard tripped (`claude_test/aic_oht_rate_check_20261216_todo17.log`); (b) kept: 20 Hz loop PASS 10:58, frame gap p95 50.4 ms vs 55.5 (`..._todo17b.log`); driver tests 59 pass, ruff clean; watched 20 Hz loop with (b) 11:16 PASS, frame gap p95 50.4 ms, max 61.3 ms (`claude_test/aic_oht_rate_check_20261216_watched_todo17b.log`); keyboard rerun with (b) 11:24 watched: 19.83 Hz, ticks over 50 ms 2.3 % (was 4.1-4.3 %), 21 restarts remain (`claude_test/aic_oht_teleop_20261216_watched_todo17b.log`). Finding: the night runs hid these warnings: `aic_oht_night_check.py` kept only the last 6 lines of child output and the rate check logs only WARNING, but their frame gaps (p95 63 ms, max 79 ms) show the same slow frames
 - [x] 18. User asked ("4c 진행해보자"; item 7): 4c soft limit with the `track` path, within one turn: `--robot.soft_limit_mm=10`, target 15 mm, X+, X-, Z+, Z- through the Python API and through `lerobot-replay`; pass = each axis rests at +/-500 pulses within 1 pulse and the other axis stays at 0; immediate stop guard at 10.5 mm; new script in `claude_test/` with a README row -> PASS 10:58-11:00, all 8 cases at exactly +/-500, other axis 0 (`claude_test/aic_oht_limit_check_20261216_{api,replay}.log`)
 - [x] 19. User asked ("그럼 지금가지한걸 커밋 pr 머지하고 문서도 반영해줘"): docs (plan, driver and plugin READMEs) updated with the watched results; commit the 20 Hz work on `feat/aic-oht-20hz`, push, open the PR for issue #31, merge #26, #28, #30 and the new PR in order
+
+## 2026-12-21 | Wiring guide: two NPN limit sensors to AiC-D CN3
+
+User asked ("내가 npn +- 리밋센서 2개를 IO 배선에 연결하려하는데 어떻게 배선해야하지?", then "시각적으로도 표현해주면 좋겠네"). Question only: no repository code, docs or settings changed; no motion. Issue #33.
+
+- [x] 1. Read the CN3 pinout, input circuit and limit settings in the AiC-D datasheet, user manual, `docs/aic_d/aic_d_modbus_map.md` and the .140 settings backup -> +Limit pin 19 (CW), -Limit pin 20 (CCW), VEX 24/36, GEX 25/37; input = VEX -> 10 kOhm -> photocoupler LED -> pin, so NPN fits; limit active level 0x1389 bit 6 = 1 on .140
+- [x] 2. Draw the wiring diagram page (schematic, input circuit, wire table, settings, pre-motion check) -> https://claude.ai/artifact/XPhKJWfiJpinmjFyXEkMZA (private to the user)
+- [ ] 3. After the user wires the sensors: read-only check, no motion: cover each sensor and read 0x03F5 bit 0 (+Limit) / bit 1 (-Limit) and 0x03F3 bit 3/4
+
+## 2026-12-21 | Wiring guide: full AiC-D driver wiring (CN1-CN4)
+
+User asked ("그럼 전체 IO 모터 드라이버 배선은 어떻게 이뤄져야하지?"). Question only: no repository code, docs or settings changed; no motion. Issue #33.
+
+- [x] 1. Read CN1 power, CN2 motor+encoder, CN3 I/O and CN4 RS-485 pinouts in the AiC-D datasheet and user manual §7.1, and the README Wiring section -> CN1 1 = +24V, 2 = GND (AWG18); CN2 cable C1D14M; CN4 3 = DATA+ (sLAN 2), 6 = DATA- (sLAN 1); CN3 as the limit guide; leave CN3 16 Servo On/Off empty (no brake, Z would drop)
+- [x] 2. Add the full wiring diagram, connector table, pins to leave empty and wiring order to the same page -> https://claude.ai/artifact/XPhKJWfiJpinmjFyXEkMZA, now titled "AiC-D 드라이버 배선"
+
+## 2026-12-21 | Questions: servo-on holding and whether CN3 supplies 24 V
+
+User asked ("그럼 서보온이면 고정이 되는거야?", "IO에서 24V 전원이나 GND가 나오는건 아닌가?"). Questions only: no repository code, docs or settings changed; no motion. Issue #33.
+
+- [x] 1. Servo-on holding: manual §8.1.1.10 and §11.2.3 -> servo on supplies phase current and holds with encoder feedback; at rest the current drops to the stop current, 0x1429 = 50 % on both boxes (factory default); power loss or servo off releases it, and the Ai-M-56LA has no brake
+- [x] 2. CN3 power: datasheet I/O section -> VEX (24/36) and GEX (25/37) are inputs for an external supply ("separate external power ... is necessary"); CN3 supplies no 24 V; Brake+/- (pins 1/2) are N.C. on the standard type
+
+## 2026-12-21 | Check the sensor wire colours against the seller page
+
+User asked ("https://www.motorbank.kr/goods/goods_view.php?goodsNo=1000014457 실제 웹사이트랑 다시한번 검증해줘"). No repository code, docs or settings changed; no motion. Issue #33.
+
+- [x] 1. Read the seller page -> SN04-N inductive proximity sensor, NPN NO, 3 wires, DC 10-30 V; brown = +, blue = 0 V, black = NPN NO output: matches the diagram. Page gives leakage <= 1.7 mA (large for 3-wire NPN against the 2.3 mA input current; check the off state on the bench) and contradicts itself on sensing distance (5 vs 4 mm) and current (300 vs 200 mA); no maker datasheet
+- [x] 2. Wiring page updated: sensor table, SN04-N labels, metal target for the check -> https://claude.ai/artifact/XPhKJWfiJpinmjFyXEkMZA
+
+## 2026-12-21 | Check the -Limit input on motor 2 (.141)
+
+User asked ("지금 141번만 배치를 했어. Limit -에 신호가 가고 있을텐데 올바르게 작동하는지 확인해줘"; ball screw: motorbank goods 1000027853). Read-only, no motion. Issue #33.
+
+- [x] 1. Read-only check script `claude_test/aic_d_limit_input_check.py` (FC03/FC04 only), ruff clean, README rows
+- [x] 2. Read .141 -> all inputs 0 (0x03F3 = 0x03F5 = 0x0000), no fault, servo on, 0x1389 bit 6 = 1: the driver does not see the -Limit signal (`claude_test/aic_d_limit_input_check_20261221_motor2.log`)
+- [x] 3. Ball screw page: LSM4-NK235630-1620, 16 mm screw; lead not stated (1605 = 5 mm, 1610 = 10 mm; -1620 unexplained); carriage material not stated; seller recommends SN04-N on the metal carriage with a gap within 3 mm
+- [ ] 4. User checks the sensor LED, the gap to the carriage, and 24 V at CN3 VEX-GEX; then rerun the read while metal is moved in front of the sensor
+
+## 2026-12-21 | Connect this PC to the RemoteClaudeCamera server (192.168.1.50)
+
+User asked ("https://github.com/coport-uni/RemoteClaudeCamera 내가 192.168.1.50에서 카메라서버를 준비했어. 배선 테스트를 하는동안 이 커넥터 연결 작업을 해줘"). Client side only, following that repository's README part 2. Also: user reports the -Limit sensor LED is on.
+
+- [x] 1. Reread .141 with the sensor LED on -> still all inputs 0: the sensor detects, the driver input does not see it, so the fault is in the wiring (VEX/GEX supply, common 0 V, or the black wire not on CN3 20)
+- [x] 2. Network check from this PC (192.168.1.16) -> /health times out, TCP 8579 fails (ping also fails, not conclusive on Windows)
+- [ ] 3. User: laptop server running, CAM_HOST=192.168.1.50, firewall rule `firewall.ps1 -RemoteAddress 192.168.1.16`
+- [ ] 4. Clone the client next to this repository; user writes the token into its `.claude/settings.local.json` by hand; `cam.py health` then `snap` of the bench
+- [x] 5. User gave the laptop's working address 192.168.1.185 (not .50) -> `/health` ok: laptop wincam 0.1.0, idle; client cloned to `container/RemoteClaudeCamera`; `.claude/settings.local.json` written with CAM_URL and a token placeholder for the user to fill by hand
+- [x] 6. Token saved to the client's `.claude/settings.local.json` (gitignored); `cam.py health` -> ok; bench photo + watched read of .141 at 15:19 -> all inputs still 0 (`claude_test/aic_d_limit_input_check_20261221_motor2_watched.log`, `claude_test/aic_d_limit_bench_20261221_watched.jpg`)
+- [x] 7. Verification record: the 15:19 watched read (camera photo, user confirmed "네, 작업대에 있었음") is the operator-present run of `aic_d_limit_input_check.py`; the earlier read stays recorded as unwatched. User asked whether CN3 24/25 need wiring -> yes: the input LED is powered only from VEX, so with no VEX/GEX the input stays 0 (likely the cause); 36/37 are the second VEX/GEX pins
+- [x] 8. User confirmed presence for the first read too ("네, 있었음"; noted in its log) and that CN3 VEX/GEX are not connected ("맞아 연결되어있지않아") -> cause of the 0 reads: no supply for the input LEDs
+- [ ] 9. User wires +24 V to CN3 24 (or 36) and 0 V to CN3 25 (or 37), same supply as the sensors; then a camera-watched read of .141: -Limit = 1 with the LED on, 0 with it off
+- [x] 10. After VEX/GEX wiring, operator-present camera-watched read 15:34 -> -Limit = 1 (0x03F5 = 0x0002) and hardware limit - flag on (0x03F3 = 0x0010), +Limit 0, no fault (`claude_test/aic_d_limit_input_check_20261221_motor2_vex.log`)
+- [ ] 11. Off check: metal away from the -Limit sensor (LED off) -> -Limit must read 0 (leakage on the seller page); then the +Limit sensor and the same checks on .140
+- [x] 12. Verification record (CommonClaude §5.1): the 15:34 read (operator confirmed before the run, camera photo, output kept in `claude_test/aic_d_limit_input_check_20261221_motor2_vex.log`) is the verification run of `aic_d_limit_input_check.py`. The earlier reads (first read, 15:19) are diagnostic only and are not cited as verification; their logs state when presence was confirmed
+
+## 2026-12-21 | Direction check and limit tests on motor 2 (.141)
+
+User asked ("지금 limit +로 이동해서 제대로 리밋 스위치가 작동하는지 검증해보자. 그 이후에 limit - 테스트를 해보자. 모터를 한 반 바퀴만 저속으로 회전시켜서 이동방향을 검증해줘"). Operator at the bench (confirmed 15:34). Issue #33.
+
+- [ ] 1. Half turn (+250 pulses) at 100 pps with `claude_test/aic_d_limit_direction_check.py`, camera photo before and after: which way the carriage moves for +, and whether -Limit clears
+- [ ] 2. +Limit test: plan from the result of 1 (sensor position, stroke, lead), proposed before running
+- [ ] 3. -Limit test: move - toward the -Limit sensor at low speed; pass = the driver stops at the sensor
+- [x] 1. -> 15:37: moved 0 -> 249 at 100 pps, no fault; + moves the carriage away from the motor end (photos); HW- cleared at about +50 pulses, so the -Limit sensor is on the - side at the motor end; HW+ stayed 0 (`claude_test/aic_d_limit_direction_check_20261221_motor2.log`)
+- [ ] 2a. User ("1620이 맞고 하드웨어적으로는 500mm 모델이야 limit +도 배선되어있지만 천천히 이동해줘"): lead 20 mm (500 pulses = 20 mm, 25 pulses/mm), stroke 500 mm, +Limit wired. +Limit test: absolute target +12000 pulses (480 mm from encoder 0, which sits at the -Limit end, so inside the 500 mm stroke even if the sensor fails) at 200 pps (8 mm/s), camera recording; pass = the driver stops by itself with HW+ = 1 before the target. Note: the plugin assumes 50 pulses/mm (10 mm lead); fix later
+- [x] 2b. +Limit test 15:41 -> PASS: driver stopped by itself at encoder 11495 (about 460 mm), HW+ = 1, no fault, target 12000 not reached (`claude_test/aic_d_limit_plus_check_20261221_motor2.log`, laptop recording `rec_20261221_154124.mp4`)
+- [x] 3. -Limit test 15:43 -> PASS: driver stopped by itself at encoder 31 (target 0 not reached), HW- = 1, no fault (`claude_test/aic_d_limit_minus_check_20261221_motor2.log`, laptop recording `rec_20261221_154305.mp4`); sensor-to-sensor about 11460 pulses = about 458 mm
+- [ ] 4. Follow-ups: same checks on motor 1 (.140) once its sensors are wired; plugin `pulses_per_mm` is 50 (10 mm lead) but the LSM4 1620 lead is 20 mm (25 pulses/mm): fix in a separate task
+
+## 2026-12-21 | Video of motor 2 moving between the limits
+
+User asked ("리밋사이 움직이는 영상을 촬영해줘"). Operator at the bench (this session). Issue #33.
+
+- [ ] 1. Camera recording while motor 2 goes from the -Limit end to +Limit (target +12000) and back (target 0) at 200 pps, the tested speed, with `claude_test/aic_d_limit_direction_check.py`; both stops must come from the sensors
+- [ ] 2. Fetch the video, check it with a contact sheet, report the path
+- [x] 1. -> 15:46-15:49: +Limit stop at 11495, -Limit stop at 31, no fault (`claude_test/aic_d_limit_video_20261221_motor2.log`)
+- [x] 2. -> fetched; contact sheet shows the carriage going end to end and back; 4x copy `docs/media/oht_limits_motor2_20261221_4x.mp4` (6 MB); full 126 MB file left untracked
+
+## 2026-12-21 | Merge the limit-sensor work, then fix pulses_per_mm
+
+User asked ("이 수정은 지금 작업을 main에 머지하고 따로 브랜치를 구성해서 해줘. lerobot-replay 등으로 실제로 작동하는지도 검증해줘").
+
+- [ ] 1. Branch `docs/limit-sensor-bringup`: commit the limit-sensor scripts, logs, photos, 4x video, ToDo and claude_test README; push, PR closing #33, merge
+- [ ] 2. New issue and branch `fix/pulses-per-mm`: default `pulses_per_mm` 50 -> 25 (LSM4 1620, lead 20 mm), tests, ruff, READMEs
+- [ ] 3. Hardware check with `lerobot-replay` (operator present): agree first where encoder 0 should be, because motor 2's zero sits on the -Limit sensor
