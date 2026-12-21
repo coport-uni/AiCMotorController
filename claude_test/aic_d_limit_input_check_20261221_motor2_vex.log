@@ -1,0 +1,12 @@
+2026-12-21 15:34:35
+Operator present: confirmed before the run ("VEX GEX 연결했어 작업대에 있어"). VEX/GEX now wired. Camera photo claude_test/aic_d_limit_bench_20261221_vex.jpg taken just before. Read-only, no motion.
+0x1388 = 0xFF80  limit stop mode (bit0) = 0
+0x1389 = 0xFFFF  limit active level (bit6) = 1
+0x138A = 0x0003  motor direction (bit2) = 0
+time     encoder  0x03F2 0x03F3 0x03F5  +Lim(F5.0) -Lim(F5.1)  HW+(F3.3) HW-(F3.4)
+  0.02         0  0x0000 0x0010 0x0002           0          1          0         1
+  0.53         0  0x0000 0x0010 0x0002           0          1          0         1
+  1.05         0  0x0000 0x0010 0x0002           0          1          0         1
+  1.56         0  0x0000 0x0010 0x0002           0          1          0         1
+  2.08         0  0x0000 0x0010 0x0002           0          1          0         1
+  2.59         0  0x0000 0x0010 0x0002           0          1          0         1

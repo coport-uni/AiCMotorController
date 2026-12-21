@@ -1,0 +1,24 @@
+2026-12-21 15:46:57
+Operator at the bench; user asked for a video between the limits. Leg 1: to +12000. Leg 2: to 0. 200 pps.
+start encoder 31, commanded 31, HW+ 0, HW- 1, fault 0x0000, servo True
+target 12000 at 200 pps
+  0.01 enc      30 cmd      32 spd    56 HW+ 0 HW- 1 fault 0x0000
+  0.28 enc      59 cmd      70 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 10.33 enc    2059 cmd    2071 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 20.34 enc    4050 cmd    4062 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 30.39 enc    6049 cmd    6061 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 40.42 enc    8046 cmd    8058 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 50.42 enc   10036 cmd   10048 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 57.76 enc   11492 cmd   11496 spd     0 HW+ 1 HW- 0 fault 0x0000
+settled: encoder 31 -> 11495 (moved +11464), HW+ 1, HW- 0
+start encoder 11496, commanded 11496, HW+ 1, HW- 0, fault 0x0000, servo True
+target 0 at 200 pps
+  0.02 enc   11496 cmd   11495 spd    56 HW+ 1 HW- 0 fault 0x0000
+  0.20 enc   11479 cmd   11470 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 10.22 enc    9489 cmd    9478 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 20.22 enc    7498 cmd    7487 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 30.27 enc    5498 cmd    5487 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 40.31 enc    3501 cmd    3490 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 50.34 enc    1504 cmd    1492 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 57.70 enc      38 cmd      31 spd     0 HW+ 0 HW- 1 fault 0x0000
+settled: encoder 11496 -> 31 (moved -11465), HW+ 0, HW- 1

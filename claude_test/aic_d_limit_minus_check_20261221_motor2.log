@@ -1,0 +1,36 @@
+2026-12-21 15:43:05
+Operator at the bench (user asked for the -Limit test after +Limit, slowly). Target 0 = the start position, where -Limit was active. Camera recording during the run.
+start encoder 11496, commanded 11496, HW+ 1, HW- 0, fault 0x0000, servo True
+target 0 at 200 pps
+  0.01 enc   11496 cmd   11495 spd    56 HW+ 1 HW- 0 fault 0x0000
+  0.22 enc   11479 cmd   11470 spd   199 HW+ 0 HW- 0 fault 0x0000
+  2.26 enc   11075 cmd   11063 spd   199 HW+ 0 HW- 0 fault 0x0000
+  4.26 enc   10675 cmd   10664 spd   199 HW+ 0 HW- 0 fault 0x0000
+  6.28 enc   10274 cmd   10263 spd   199 HW+ 0 HW- 0 fault 0x0000
+  8.31 enc    9869 cmd    9858 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 10.34 enc    9463 cmd    9452 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 12.39 enc    9059 cmd    9048 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 14.42 enc    8655 cmd    8643 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 16.44 enc    8252 cmd    8241 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 18.47 enc    7848 cmd    7837 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 20.50 enc    7443 cmd    7432 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 22.53 enc    7040 cmd    7029 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 24.56 enc    6634 cmd    6623 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 26.59 enc    6230 cmd    6219 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 28.64 enc    5825 cmd    5813 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 30.67 enc    5420 cmd    5408 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 32.70 enc    5015 cmd    5003 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 34.75 enc    4608 cmd    4597 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 36.76 enc    4206 cmd    4195 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 38.80 enc    3801 cmd    3790 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 40.80 enc    3405 cmd    3394 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 42.84 enc    2998 cmd    2987 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 44.86 enc    2595 cmd    2584 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 46.89 enc    2192 cmd    2181 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 48.92 enc    1789 cmd    1777 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 50.94 enc    1385 cmd    1374 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 52.94 enc     990 cmd     978 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 54.95 enc     586 cmd     575 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 56.95 enc     188 cmd     177 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 57.75 enc      35 cmd      31 spd     0 HW+ 0 HW- 1 fault 0x0000
+settled: encoder 11496 -> 31 (moved -11465), HW+ 0, HW- 1
