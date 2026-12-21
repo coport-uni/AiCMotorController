@@ -1,0 +1,14 @@
+2026-12-21 16:18:57
+Operator at the bench (user asked to do motor 2 only). Run 2 after fixing the console encoding of the check script. Branch fix/pulses-per-mm, uncommitted working tree. Camera recording during the run.
+  16:19:00 pulses_per_mm = 25.0 (plugin default)
+  16:19:04 episode already at C:\Users\USER_55_DeepLearning\aic_oht_z_only_data\aic_oht_z_only_20fps, reused
+  16:19:04 Z before: encoder 0, fault 0x0000, servo True
+  16:19:04 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2)
+  16:19:23 exit code 0 after 19.6 s
+  16:19:23 |   loop-body steps (share of measured work):
+  16:19:23 |     read_frame  mean   0.23 ms ?? worst   0.57 ms ??   0.8% of work ?? 210 calls
+  16:19:23 |     observe     mean  17.87 ms ?? worst  32.97 ms ??  64.5% of work ?? 210 calls
+  16:19:23 |     send        mean   9.55 ms ?? worst  52.12 ms ??  34.5% of work ?? 210 calls
+  16:19:23 |   pacing headroom: 22.5 ms slept per tick on average (max 32.7 ms) \u2014 near zero means the loop is saturated
+  16:19:23 | INFO 2026-12-21 16:19:22 \aic_oht.py:168 z_only AicOHT disconnected
+  16:19:23 [PASS] 210 frames, loop 19.94 Hz (gap median 47.0 p95 63.0 max 78.0 ms), Z error to the action before max 6.39 mm, Z peak +9.48 / -10.00 mm = 237 / -250 pulses (planned +-9.0 mm = +-225 pulses), Z final encoder 0, fault 0x0000, guard quiet

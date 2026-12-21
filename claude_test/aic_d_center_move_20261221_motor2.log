@@ -1,0 +1,12 @@
+2026-12-21 16:13:26
+Operator at the bench (chose power-cycle zeroing just before). Move motor 2 to the middle between the limits, +5730, at 200 pps.
+start encoder 31, commanded 31, HW+ 0, HW- 1, fault 0x0000, servo True
+target 5730 at 200 pps
+  0.02 enc      31 cmd      32 spd    60 HW+ 0 HW- 1 fault 0x0000
+  0.22 enc      49 cmd      59 spd   199 HW+ 0 HW- 0 fault 0x0000
+  5.23 enc    1047 cmd    1059 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 10.23 enc    2039 cmd    2051 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 15.27 enc    3041 cmd    3053 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 20.31 enc    4045 cmd    4057 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 25.36 enc    5049 cmd    5061 spd   199 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 31 -> 5729 (moved +5698), HW+ 0, HW- 0

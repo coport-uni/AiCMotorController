@@ -52,10 +52,10 @@ def test_lerobot_builds_the_teleoperator_from_its_type(boxes):
 def test_first_action_is_the_measured_position(boxes):
     x_box, z_box = boxes
     x_box.position = round(3.0 * default_pulses_per_mm)
-    z_box.position = round(-1.5 * default_pulses_per_mm)
+    z_box.position = round(-1.6 * default_pulses_per_mm)
     teleop = AicOHTKeyboard(make_config(*boxes))
     teleop.connect()
-    assert teleop.get_action() == {"x.pos": 3.0, "z.pos": -1.5}
+    assert teleop.get_action() == {"x.pos": 3.0, "z.pos": -1.6}
     teleop.disconnect()
 
 
