@@ -6,11 +6,11 @@ from aic_driver.connection import default_port
 from lerobot.teleoperators.config import TeleoperatorConfig
 
 # Step sizes selectable with "[" and "]". Held down, a key repeats about
-# 30 times a second, so 0.2 mm gives about 6 mm/s (300 pps at 50 pulses
+# 30 times a second, so 0.2 mm gives about 6 mm/s (150 pps at 25 pulses
 # per mm), within the 500 pps the driver allows.
 step_choices_mm = (0.05, 0.1, 0.2, 0.5, 1.0, 2.0)
-# Must match ``AicOHTConfig.pulses_per_mm``: one turn counts as 10 mm.
-default_pulses_per_mm = 50.0
+# Must match ``AicOHTConfig.pulses_per_mm``: one turn is 20 mm.
+default_pulses_per_mm = 25.0
 
 
 @TeleoperatorConfig.register_subclass("aic_oht_keyboard")

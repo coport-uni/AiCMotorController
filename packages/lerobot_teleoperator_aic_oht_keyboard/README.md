@@ -27,7 +27,7 @@ With `--teleop.home_at_start=true` the teleoperator first moves both
 axes to 0 and the targets start at 0 mm. "0" is the encoder zero, the
 position at power-on or at the last reset; there is no home sensor.
 Homing is refused, with no motion, if an axis is more than
-`--teleop.home_max_mm` (default 10 mm, one turn) from 0. Off by default,
+`--teleop.home_max_mm` (default 10 mm, half a turn) from 0. Off by default,
 so starting the program moves nothing. Checked on fake boxes only so
 far.
 

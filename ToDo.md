@@ -594,3 +594,11 @@ User asked ("이 수정은 지금 작업을 main에 머지하고 따로 브랜�
 - [ ] 1. Branch `docs/limit-sensor-bringup`: commit the limit-sensor scripts, logs, photos, 4x video, ToDo and claude_test README; push, PR closing #33, merge
 - [ ] 2. New issue and branch `fix/pulses-per-mm`: default `pulses_per_mm` 50 -> 25 (LSM4 1620, lead 20 mm), tests, ruff, READMEs
 - [ ] 3. Hardware check with `lerobot-replay` (operator present): agree first where encoder 0 should be, because motor 2's zero sits on the -Limit sensor
+- [x] 1. -> PR #34 merged (9938f16)
+- [x] 2. -> issue #35, branch `fix/pulses-per-mm`: default 25 in both configs; two tests whose fixture was half a pulse at 25 (z -2.5 / -1.5 mm) now use -2.4 / -1.6 mm; READMEs and plan say 20 mm per turn and mark the 2026-12-16 mm values as half the real travel; 84 tests pass, ruff clean
+- [ ] 3a. Blocker found: motor 2's encoder 0 is inside the -Limit band (on at about +35), so a replay to 0 or below is refused or stopped by the limit; asked the user how to move the zero
+- [x] 3b. User chose zeroing by power cycle ("전원 재투입으로 영점"). 16:13: motor 2 moved 31 -> 5729 at 200 pps, the middle between the limits, no fault (`claude_test/aic_d_center_move_20261221_motor2.log`); waiting for the user to power-cycle the .141 driver
+- [x] 3c. After the power cycle ("재부팅했어"), read-only 16:3x: motor 2 (.141) encoder 0, commanded 0, both limits off, servo on, no alarm -> new zero in mid-stroke. Motor 1 (.140) also at 0 but alarm 0x03F2 = 0x0020 (bit 5, motor connection), servo off, alarm output on -> replay blocked until the CN2 motor cable of motor 1 is checked
+  - Note on 3c: read-only, no motion; run right after the user power-cycled the drivers by hand at the bench ("재부팅했어"), so the operator was at the bench
+- [ ] 3d. User: "지금은 141번만 하자". Replay check on Z only: `claude_test/aic_oht_replay_z_only_check.py` (X = FakeAiC on 127.0.0.1), camera recording; pass = Z peak +-9 mm = +-225 pulses, back at 0
+- [x] 3d. -> 16:19 PASS on Z (`claude_test/aic_oht_replay_z_only_20261221.log`): 19.94 Hz, Z peak +237 / -250 pulses for +-9 mm planned (+-225), back at 0, no fault; first run 16:17 ended in a cp949 print crash of the check script after replay exit 0 (fixed). X was a FakeAiC: motor 1 not exercised

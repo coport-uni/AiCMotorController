@@ -1,0 +1,17 @@
+2026-12-21 16:17:44
+Operator at the bench (user asked to do motor 2 only). Branch fix/pulses-per-mm, uncommitted working tree. Camera recording during the run.
+  16:17:47 pulses_per_mm = 25.0 (plugin default)
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+Map:   0%|          | 0/210 [00:00<?, ? examples/s]Map: 100%|##########| 210/210 [00:00<00:00, 2069.02 examples/s]
+  16:17:57 episode: 210 frames, X 0, Z 0/+9/0/-9/0 mm -> C:\Users\USER_55_DeepLearning\aic_oht_z_only_data\aic_oht_z_only_20fps
+  16:17:58 Z before: encoder 0, fault 0x0000, servo True
+  16:17:58 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2)
+  16:18:18 exit code 0 after 20.6 s
+  16:18:18 |   loop-body steps (share of measured work):
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_replay_z_only_check.py", line 160, in <module>
+    say(f"| {line[:180]}")
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_replay_z_only_check.py", line 66, in say
+    print(f"  {time.strftime('%H:%M:%S')} {text}", flush=True)
+UnicodeEncodeError: 'cp949' codec can't encode character '\ufffd' in position 44: illegal multibyte sequence

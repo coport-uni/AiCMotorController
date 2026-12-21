@@ -37,15 +37,15 @@ robot.disconnect()                   # waits for the last target
 ```
 
 Observation and action are `x.pos` and `z.pos`, absolute positions in
-mm from each driver's zero. Until the mechanism is built, one motor
-turn (500 pulses) counts as 10 mm (`pulses_per_mm = 50`); change it
-once the real travel per turn is measured.
+mm from each driver's zero. The stage is an LSM4-NK235630-1620 with a
+20 mm lead, so one motor turn (500 pulses) is 20 mm
+(`pulses_per_mm = 25`, issue #35).
 
 ## Limits
 
 | Check | Default | What happens |
 |---|---|---|
-| Soft limit | ±40 mm (±2000 pulses) | The target is clipped |
+| Soft limit | ±40 mm (±1000 pulses) | The target is clipped |
 | Step per action | 10 mm | The target is clipped against the previous command |
 | First action | within 10 mm of the measured position | Otherwise `StartPoseError`, nothing is sent |
 | Watchdog | 0.25 s | No action for that long while moving: `aic_driver` stops both axes |

@@ -80,8 +80,8 @@ def test_lerobot_builds_the_robot_from_its_type(boxes):
 def test_observation_is_in_mm(boxes, robot):
     x_box, z_box = boxes
     x_box.position = round(10 * default_pulses_per_mm)
-    z_box.position = round(-2.5 * default_pulses_per_mm)
-    assert robot.get_observation() == {"x.pos": 10.0, "z.pos": -2.5}
+    z_box.position = round(-2.4 * default_pulses_per_mm)
+    assert robot.get_observation() == {"x.pos": 10.0, "z.pos": -2.4}
 
 
 def test_connect_and_observe_send_nothing(boxes, robot):

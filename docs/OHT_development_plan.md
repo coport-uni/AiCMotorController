@@ -144,7 +144,9 @@ after the 20 s budget, and nothing moved after re-plugging.
 ### Stage 3: `aic_oht` plugin
 
 Actions and observations are `x.pos` and `z.pos` in mm. Until the
-mechanism exists, 1 turn counts as 10 mm (1 mm = 50 pulses).
+mechanism exists, 1 turn counts as 10 mm (1 mm = 50 pulses). Since
+2026-12-21 (issue #35) it is the stage's real 20 mm per turn (1 mm = 25
+pulses).
 
 | Test | Pass |
 |---|---|

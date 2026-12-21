@@ -6,10 +6,10 @@ from aic_driver.connection import default_port
 from aic_driver.two_axis import default_watchdog_s
 from lerobot.robots.config import RobotConfig
 
-# Until the mechanism exists one motor turn (500 pulses) counts as
-# 10 mm (development plan, stage 3).
-default_pulses_per_mm = 50.0
-# The driver's soft limit, +-2000 pulses, expressed in mm.
+# The LSM4-NK235630-1620 stage has a 20 mm lead: one motor turn (500
+# pulses) moves the carriage 20 mm (issue #35).
+default_pulses_per_mm = 25.0
+# +-1000 pulses at 25 pulses per mm, inside the driver's +-2000.
 default_soft_limit_mm = 40.0
 # Stage 4 sends a +10 mm target in one action, so one step may be 10 mm.
 default_max_step_mm = 10.0

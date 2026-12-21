@@ -75,14 +75,14 @@ for this.
 uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe -e external\lerobot -e packages\aic_driver -e packages\lerobot_robot_aic_oht -e packages\lerobot_teleoperator_aic_oht_keyboard
 
-# 5. Keyboard control at 20 Hz, soft limit +-10 mm (one motor turn);
+# 5. Keyboard control at 20 Hz, soft limit +-10 mm (half a motor turn);
 #    both axes first move to 0 (the position at power-on)
 .venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
 ```
 
 When the program starts, both motors first turn back to 0 (the
 position they had at power-on; there is no home sensor). It refuses to
-start, without moving, if a motor is more than 10 mm (one turn) away
+start, without moving, if a motor is more than 10 mm (half a turn) away
 from 0. Once `aic_oht_keyboard: a/d X -/+ ...` is printed, click the
 terminal window so it has the keyboard, and use these keys:
 
@@ -93,10 +93,11 @@ terminal window so it has the keyboard, and use these keys:
 | `]` / `[` | Bigger / smaller step per key press: 0.05, 0.1, **0.2** (start), 0.5, 1, 2 mm |
 | `Ctrl-C` | Quit; each motor finishes its last key press and stops there |
 
-- One press moves the target by one step. At 0.2 mm, that is 1/50 of a
+- One press moves the target by one step. At 0.2 mm, that is 1/100 of a
   turn, so a single press is hard to see. Hold a key down and it
-  repeats: about half a turn per second.
-- One motor turn counts as 10 mm for now. A target beyond ±10 mm is not
+  repeats: about 6 mm, a third of a turn, per second.
+- One motor turn is 20 mm (the stage's ball screw has a 20 mm lead,
+  issue #35). A target beyond ±10 mm is not
   passed on, so holding a key longer does not take a motor further.
 - Upper case works the same; other keys are ignored.
 - On Ctrl-C, `lerobot-teleoperate` closes the robot normally, so each
@@ -253,7 +254,8 @@ turning it on makes the controller act.
 | 20 commands per second, keyboard control and replay of a recording | Verified with a person watching on 2026-12-16 morning, after unwatched night runs (each motor within one turn either way). Results below. |
 
 **Runs on 2026-12-16.** The direct loop and the replay follow a path of
-0 → +9 mm → 0 → −9 mm → 0 (one motor turn counts as 10 mm for now). Rows
+0 → +9 mm → 0 → −9 mm → 0 (one motor turn then counted as 10 mm; with the
+real 20 mm lead these mm values are half the real travel, issue #35). Rows
 not marked "watched" are the night runs, with nobody watching.
 
 | Test | Commands per second | Largest gap to the command | Furthest position | Back at 0 |
@@ -312,7 +314,8 @@ then ran past its target by up to 1.8 mm.
 [replay log](claude_test/aic_oht_limit_check_20261216_replay.log)): with
 the limit set to 10 mm, a target of 15 mm on X+, X−, Z+ and Z−, through
 Python and through `lerobot-replay`, stopped each motor at exactly 10 mm
-(500 pulses) while the other stayed at 0.
+(500 pulses; 20 mm of real travel, as one turn then counted as 10 mm,
+issue #35) while the other stayed at 0.
 
 **Network cable pulled while both motors move** (2026-12-16, watched,
 [log](claude_test/aic_oht_cable_pull_20261216_watched_run2.log)): the
