@@ -23,30 +23,37 @@ closes them again, so its first action is where the OHT already is.
 `lerobot-teleoperate` connects the teleoperator before the robot, which
 this relies on: each box takes one client at a time.
 
-With `--teleop.home_at_start=true` the teleoperator first moves both
-axes to 0 and the targets start at 0 mm. "0" is the encoder zero, the
-position at power-on or at the last reset; there is no home sensor.
+With `--teleop.home_at_start=true` the teleoperator first moves every
+axis without a start point (below) to 0 and its target starts at 0 mm.
+"0" is the driver's zero: the position at power-on, or the -Limit
+sensor edge once that axis has been homed by the robot.
 Homing is refused, with no motion, if an axis is more than
 `--teleop.home_max_mm` (default 10 mm, half a turn) from 0. Off by default,
-so starting the program moves nothing. Checked on fake boxes only so
-far.
+so starting the program moves nothing.
 
-When the robot homes Z on connect (`home_z`, its default), give
-`--teleop.z_start_mm=5`: the teleoperator then neither reads nor moves
-Z and starts Z's target at the 5 mm park point the robot's home search
-ends on. It connects before the robot, while Z's zero is still the old
-one, so a Z position read then would be wrong after homing (issue #42).
-`home_at_start` then homes X only. Checked on both motors on
-2026-12-22 (without `home_at_start`): the first action left Z at 5 mm,
-also after homing Z from 100 mm
-([log](../../claude_test/aic_oht_keyboard_home_20261222_run2.log)).
+When the robot homes an axis on connect (`home_x` and `home_z`, both on
+by default), give that axis' start point, `--teleop.x_start_mm=5` and
+`--teleop.z_start_mm=5`: the teleoperator then does not move the axis
+and starts its target at the 5 mm park point the robot's home search
+ends on. It connects before the robot, while the zero is still the old
+one, so a position read then would be wrong after homing (issues #42,
+#44). `home_at_start` leaves such an axis to the robot.
+
+Checked on both motors on 2026-12-22, with `home_at_start` on:
+- Both axes homed by the robot from 100 mm, both start points 5 mm:
+  the first action was X 5.00, Z 5.00 mm, no jump
+  ([log](../../claude_test/aic_oht_keyboard_home_xz_20261222_both_homed.log)).
+- X not homed by the robot (`--robot.home_x=false`, X's zero already
+  the sensor edge from an earlier search), Z start point 5 mm: the
+  teleoperator drove X from 5 mm to 0 and left Z to the robot
+  ([log](../../claude_test/aic_oht_keyboard_home_xz_20261222_x_unhomed.log)).
 
 ```powershell
-# Z homed by the robot at its -Limit sensor (default)
-.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --teleop.z_start_mm=5 --fps=20
+# X and Z homed by the robot at their -Limit sensors (default)
+.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --teleop.x_start_mm=5 --teleop.z_start_mm=5 --fps=20
 
-# No Z homing: both axes back to their power-on position first
-.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --robot.home_z=false --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
+# No homing: both axes back to their power-on position first
+.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --robot.home_x=false --robot.home_z=false --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
 ```
 
 `lerobot-record` reads keys of its own when standard input is a

@@ -159,6 +159,38 @@ def test_home_at_start_with_z_start_homes_x_only(boxes):
     teleop.disconnect()
 
 
+def test_home_at_start_with_x_start_homes_z_only(boxes):
+    x_box, z_box = boxes
+    for box in boxes:
+        box.timed_motion = True
+    x_far = round(300.0 * default_pulses_per_mm)
+    x_box.position = x_far
+    z_box.position = round(-2.0 * default_pulses_per_mm)
+    teleop = AicOHTKeyboard(
+        make_config(*boxes, home_at_start=True, x_start_mm=5.0)
+    )
+    teleop.connect()
+    assert (x_box.position, z_box.position) == (x_far, 0)
+    assert teleop.get_action() == {"x.pos": 5.0, "z.pos": 0.0}
+    teleop.disconnect()
+
+
+def test_both_start_points_leave_both_axes_to_the_robot(boxes):
+    # Issue #44: with home_x and home_z the robot parks both axes, so
+    # home_at_start has nothing to move and the boxes are not touched.
+    x_box, z_box = boxes
+    x_box.position = round(300.0 * default_pulses_per_mm)
+    z_box.position = round(-300.0 * default_pulses_per_mm)
+    teleop = AicOHTKeyboard(
+        make_config(*boxes, home_at_start=True, x_start_mm=5.0, z_start_mm=5.0)
+    )
+    teleop.connect()
+    assert teleop.get_action() == {"x.pos": 5.0, "z.pos": 5.0}
+    for box in boxes:
+        assert box.writes == []
+    teleop.disconnect()
+
+
 def test_without_home_at_start_nothing_moves(boxes):
     x_box, _ = boxes
     x_box.position = round(3.0 * default_pulses_per_mm)

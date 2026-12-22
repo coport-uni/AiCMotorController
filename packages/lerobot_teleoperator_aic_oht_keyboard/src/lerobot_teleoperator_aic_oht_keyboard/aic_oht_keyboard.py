@@ -97,8 +97,10 @@ class AicOHTKeyboard(Teleoperator):
         """Read the OHT position once and start listening for keys.
 
         The start position is measured, so the first action equals where
-        the OHT already is; with ``home_at_start`` both axes are first
-        moved to 0. ``lerobot-teleoperate`` connects the
+        the OHT already is; with ``home_at_start`` the axes without a
+        start point are first moved to 0, and an axis with one
+        (``x_start_mm``, ``z_start_mm``) starts there.
+        ``lerobot-teleoperate`` connects the
         teleoperator before the robot, and each box takes one client at
         a time, so the boxes are opened, read and closed here.
 
@@ -115,8 +117,8 @@ class AicOHTKeyboard(Teleoperator):
             self.target_mm = self._home_mm()
         else:
             self.target_mm = self._measure_mm()
-        if self.config.z_start_mm is not None:
-            self.target_mm["z"] = self.config.z_start_mm
+        for axis, start_mm in self._start_points().items():
+            self.target_mm[axis] = start_mm
         self._start_reader()
         self._connected = True
         print(help_text, file=sys.stderr, flush=True)
@@ -172,11 +174,19 @@ class AicOHTKeyboard(Teleoperator):
 
     # -- internals ----------------------------------------------------
 
+    def _start_points(self) -> dict[str, float]:
+        config = self.config
+        start_mm = {"x": config.x_start_mm, "z": config.z_start_mm}
+        return {axis: mm for axis, mm in start_mm.items() if mm is not None}
+
     def _open_oht(self, soft_limit: int, watchdog_s: float) -> TwoAxis:
         config = self.config
-        # With z_start_mm, Z is never moved here and may stand anywhere
-        # in its stroke, so it gets the widest range a target can have.
-        z_range = None if config.z_start_mm is None else int32_range
+        # An axis with a start point is never moved here and may stand
+        # anywhere in its stroke, so it gets the widest range a target
+        # can have.
+        started = self._start_points()
+        x_range = int32_range if "x" in started else None
+        z_range = int32_range if "z" in started else None
         endpoints = [(config.x_ip, config.x_port), (config.z_ip, config.z_port)]
 
         def connection_factory(host: str, node: int) -> Connection:
@@ -192,6 +202,7 @@ class AicOHTKeyboard(Teleoperator):
             node=config.node,
             watchdog_s=watchdog_s,
             connection_factory=connection_factory,
+            x_range=x_range,
             z_range=z_range,
         )
 
@@ -204,8 +215,12 @@ class AicOHTKeyboard(Teleoperator):
     def _home_mm(self) -> dict[str, float]:
         config = self.config
         limit = round(config.home_max_mm * config.pulses_per_mm)
+        started = self._start_points()
+        homed = tuple(axis for axis in axis_names if axis not in started)
+        if not homed:
+            logger.info("%s: both axes have start points, none homed", self)
+            return dict(started)
         # The watchdog stops both axes if this process hangs mid-move.
-        homed = axis_names if config.z_start_mm is None else ("x",)
         with self._open_oht(limit, default_watchdog_s) as oht:
             x, z = oht.status()
             far = [
@@ -223,17 +238,19 @@ class AicOHTKeyboard(Teleoperator):
                 file=sys.stderr,
                 flush=True,
             )
-            # Z left out of homing is held where it already is.
+            # An axis left out of homing is held where it already is.
+            x_goal = 0 if "x" in homed else x.commanded
             z_goal = 0 if "z" in homed else z.commanded
             try:
-                oht.settle_at(0, z_goal, config.home_timeout_s)
+                oht.settle_at(x_goal, z_goal, config.home_timeout_s)
             except BaseException:
                 oht.stop(immediate=True)
                 raise
         logger.info("%s homed %s", self, homed)
+        measured = (x, z)
         return {
-            "x": 0.0,
-            "z": 0.0 if "z" in homed else z.encoder / config.pulses_per_mm,
+            axis: 0.0 if axis in homed else now.encoder / config.pulses_per_mm
+            for axis, now in zip(axis_names, measured)
         }
 
     def _apply(self, key: str) -> None:
