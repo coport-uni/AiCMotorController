@@ -37,6 +37,12 @@ class AicOHTKeyboardConfig(TeleoperatorConfig):
             is not dragged home unseen.
         home_timeout_s: Both axes must rest at 0 within this time, or
             they are stopped and ``connect`` fails.
+        z_start_mm: If set, ``connect`` neither reads nor moves Z and
+            Z's target starts here; ``home_at_start`` then homes X only.
+            For a robot that homes Z on connect (``home_z``): the keyboard
+            connects first, before Z's zero moves to the -Limit sensor,
+            so give the park point the robot's home search ends on
+            (5 mm by default).
     """
 
     x_ip: str
@@ -49,6 +55,7 @@ class AicOHTKeyboardConfig(TeleoperatorConfig):
     home_at_start: bool = False
     home_max_mm: float = 10.0
     home_timeout_s: float = 10.0
+    z_start_mm: float | None = None
 
     def __post_init__(self) -> None:
         if self.step_mm not in step_choices_mm:

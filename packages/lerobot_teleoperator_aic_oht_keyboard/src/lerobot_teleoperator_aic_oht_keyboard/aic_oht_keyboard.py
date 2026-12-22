@@ -31,6 +31,8 @@ from .config_aic_oht_keyboard import AicOHTKeyboardConfig, step_choices_mm
 logger = logging.getLogger(__name__)
 
 axis_names = ("x", "z")
+# AiC-D position targets are signed 32-bit pulse counts.
+int32_range = (-(2**31), 2**31 - 1)
 # Key -> (axis, direction). Z + is up when the hoist is mounted so that
 # its encoder counts up while lifting.
 axis_keys = {
@@ -113,6 +115,8 @@ class AicOHTKeyboard(Teleoperator):
             self.target_mm = self._home_mm()
         else:
             self.target_mm = self._measure_mm()
+        if self.config.z_start_mm is not None:
+            self.target_mm["z"] = self.config.z_start_mm
         self._start_reader()
         self._connected = True
         print(help_text, file=sys.stderr, flush=True)
@@ -170,6 +174,9 @@ class AicOHTKeyboard(Teleoperator):
 
     def _open_oht(self, soft_limit: int, watchdog_s: float) -> TwoAxis:
         config = self.config
+        # With z_start_mm, Z is never moved here and may stand anywhere
+        # in its stroke, so it gets the widest range a target can have.
+        z_range = None if config.z_start_mm is None else int32_range
         endpoints = [(config.x_ip, config.x_port), (config.z_ip, config.z_port)]
 
         def connection_factory(host: str, node: int) -> Connection:
@@ -185,6 +192,7 @@ class AicOHTKeyboard(Teleoperator):
             node=config.node,
             watchdog_s=watchdog_s,
             connection_factory=connection_factory,
+            z_range=z_range,
         )
 
     def _measure_mm(self) -> dict[str, float]:
@@ -197,26 +205,36 @@ class AicOHTKeyboard(Teleoperator):
         config = self.config
         limit = round(config.home_max_mm * config.pulses_per_mm)
         # The watchdog stops both axes if this process hangs mid-move.
+        homed = axis_names if config.z_start_mm is None else ("x",)
         with self._open_oht(limit, default_watchdog_s) as oht:
             x, z = oht.status()
             far = [
                 f"{axis} at {now.encoder / config.pulses_per_mm:.2f} mm"
                 for axis, now in zip(axis_names, (x, z))
-                if abs(now.encoder) > limit
+                if axis in homed and abs(now.encoder) > limit
             ]
             if far:
                 raise ValueError(
                     f"{self}: not homing, {', '.join(far)} is beyond "
                     f"home_max_mm {config.home_max_mm}"
                 )
-            print(f"{self}: homing to 0", file=sys.stderr, flush=True)
+            print(
+                f"{self}: homing {', '.join(homed)} to 0",
+                file=sys.stderr,
+                flush=True,
+            )
+            # Z left out of homing is held where it already is.
+            z_goal = 0 if "z" in homed else z.commanded
             try:
-                oht.settle_at(0, 0, config.home_timeout_s)
+                oht.settle_at(0, z_goal, config.home_timeout_s)
             except BaseException:
                 oht.stop(immediate=True)
                 raise
-        logger.info("%s homed", self)
-        return {axis: 0.0 for axis in axis_names}
+        logger.info("%s homed %s", self, homed)
+        return {
+            "x": 0.0,
+            "z": 0.0 if "z" in homed else z.encoder / config.pulses_per_mm,
+        }
 
     def _apply(self, key: str) -> None:
         assert self.target_mm is not None
