@@ -75,29 +75,30 @@ for this.
 uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe -e external\lerobot -e packages\aic_driver -e packages\lerobot_robot_aic_oht -e packages\lerobot_teleoperator_aic_oht_keyboard
 
-# 5. Keyboard control at 20 Hz; Z first finds its 0 at the -Limit sensor
-.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --teleop.z_start_mm=5 --fps=20
+# 5. Keyboard control at 20 Hz; X, then Z, first find their 0 at the -Limit sensors
+.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --teleop.x_start_mm=5 --teleop.z_start_mm=5 --fps=20
 ```
 
-![The rear carriage, Z, drives to its limit sensor and back to 5 mm, then both carriages follow held keys](docs/media/oht_keyboard_home_z_20261222.gif)
+![The front carriage, X, then the rear carriage, Z, drive to their limit sensors and back to 5 mm, then both follow held keys](docs/media/oht_keyboard_home_xz_20261222.gif)
 
-*Step 5 on 2026-12-22: Z homes from 100 mm, then keys move X 30 → 39
-→ 21 → 30 mm and Z 5 → 14 → 5 mm (keys sent by a script;
-[video](docs/media/oht_keyboard_home_z_20261222.mp4),
-[log](claude_test/aic_oht_keyboard_home_20261222_run2.log)).*
+*Step 5 on 2026-12-22 at 3× speed: X and Z home from 100 mm, one after
+the other, then keys move both 5 → 14 → 5 mm twice (keys sent by a
+script; [video](docs/media/oht_keyboard_home_xz_20261222.mp4),
+[log](claude_test/aic_oht_keyboard_home_xz_20261222_both_homed.log)).*
 
-When the program starts, Z first drives to its −Limit sensor, takes
-the sensor edge as its 0 and stops at 5 mm (see
-[Limit sensors](#limit-sensors)). X stays where it is.
-`--teleop.z_start_mm=5` tells the keyboard that Z starts at that 5 mm
-point: the keyboard connects before the robot, so it cannot read Z's
-new position itself (issue #42).
+When the program starts, X and then Z drive to their −Limit sensors,
+take the sensor edge as their 0 and stop at 5 mm (see
+[Limit sensors](#limit-sensors)). `--teleop.x_start_mm=5` and
+`--teleop.z_start_mm=5` tell the keyboard that both start at that 5 mm
+point: the keyboard connects before the robot, so it cannot read the
+new positions itself (issues #42, #44).
 
-Without a −Limit sensor on Z, use `--robot.home_z=false` instead of
-`--teleop.z_start_mm=5`; adding `--robot.soft_limit_mm=10
---teleop.home_at_start=true` then moves both axes back to their
-power-on position first, as checked on 2026-12-16 (the video at the
-top).
+For an axis without a −Limit sensor, turn its homing off and drop its
+start point, for example `--robot.home_x=false` without
+`--teleop.x_start_mm=5`. That axis then keeps its power-on 0 and stays
+within ±40 mm of it. With `--teleop.home_at_start=true` the keyboard
+first moves such an axis to its 0 (see the
+[keyboard README](packages/lerobot_teleoperator_aic_oht_keyboard/README.md)).
 
 Once `aic_oht_keyboard: a/d X -/+ ...` is printed, click the terminal
 window so it has the keyboard, and use these keys:
@@ -113,9 +114,8 @@ window so it has the keyboard, and use these keys:
   turn, so a single press is hard to see. Hold a key down and it
   repeats: about 6 mm, a third of a turn, per second.
 - One motor turn is 20 mm (the stage's ball screw has a 20 mm lead,
-  issue #35). X targets stay within ±40 mm of its power-on position and
-  Z targets within 5 to 445 mm, so holding a key longer does not take a
-  motor further.
+  issue #35). X and Z targets stay within 5 to 445 mm, so holding a key
+  longer does not take a motor further.
 - Upper case works the same; other keys are ignored.
 - On Ctrl-C, `lerobot-teleoperate` closes the robot normally, so each
   motor finishes the last step it was given (a few mm at most) and
@@ -124,13 +124,15 @@ window so it has the keyboard, and use these keys:
   box.
 
 Checked on 2026-12-22 with the operator at the bench and keys sent by
-a script, twice: Z homed (once from 100 mm), the first command left Z at
-5 mm, X and Z followed the keys exactly to 39, 21 and 14 mm and back,
-19.97 and 19.98 commands per second
-([run 1](claude_test/aic_oht_keyboard_home_20261222_run1.log),
-[run 2](claude_test/aic_oht_keyboard_home_20261222_run2.log)). With a
-person at the keyboard, homing to the power-on position, all keys and
-Ctrl-C were checked on 2026-12-16 (the video at the top).
+a script: X and Z homed from 100 mm, the first command left both at
+5 mm, and both followed the keys exactly to 14 mm and back at 19.98
+commands per second
+([log](claude_test/aic_oht_keyboard_home_xz_20261222_both_homed.log)).
+With X not homed and `--teleop.home_at_start=true`, the keyboard first
+drove X to 0, 20.00 commands per second
+([log](claude_test/aic_oht_keyboard_home_xz_20261222_x_unhomed.log)).
+With a person at the keyboard, homing to the power-on position, all
+keys and Ctrl-C were checked on 2026-12-16 (the video at the top).
 
 ## Fixed addresses
 
@@ -170,7 +172,8 @@ limit sensors.
 
 Two more CN3 inputs are optional: pin 6 (EMG) can take an emergency
 stop switch, and pin 21 (ORG) a home sensor. ORG is not needed here:
-Z finds its zero at the −Limit sensor edge (issue #37, see
+X and Z find their zero at the −Limit sensor edge (issues #37 and #44,
+see
 [Limit sensors](#limit-sensors)).
 
 ### RS-485: straight, not crossed
@@ -266,7 +269,7 @@ What is wired today (2026-12-22):
 
 | Axis | +Limit (19) | −Limit (20) | Where 0 is |
 |---|---|---|---|
-| X, motor 1 (`.140`) | Not checked yet | Wired; on at the power-on position, off about 15.6 mm in + | The position at power-on |
+| X, motor 1 (`.140`) | Wired, about 460 mm from the −Limit edge | Wired | The −Limit sensor edge, found by the home search when the robot connects (#44) |
 | Z, motor 2 (`.141`) | Wired, about 458 mm from the −Limit edge | Wired | The −Limit sensor edge, found by the home search when the robot connects (#37) |
 
 ## Box settings
@@ -347,6 +350,7 @@ turning it on makes the controller act.
 | LeRobot (an open-source robot control toolkit) moves both motors | Verified with a person watching on 2026-12-15, at about 3 commands per second (stage 4 in the [plan](docs/OHT_development_plan.md)) |
 | 20 commands per second, keyboard control and replay of a recording | Verified with a person watching on 2026-12-16 morning, after unwatched night runs (each motor within one turn either way). Results below. |
 | Z finds the same 0 at every power-on, at its −Limit sensor | Verified on 2026-12-22: the driver's home search ends on the sensor edge within one pulse (0.04 mm), also after a power cycle (issue #37) |
+| X finds its 0 the same way | Verified on 2026-12-22: in three home searches X met its −Limit sensor at the same point within two pulses (0.08 mm); +Limit stops X 460 mm further (issue #44) |
 | Both motors follow LeRobot replays closely, five moves each | Verified on 2026-12-22 on video: 20 replays, 200 moves, each stopped exactly on its point (issue #39). Results below. |
 
 **Runs on 2026-12-22.** `lerobot-replay` played a recording in which
@@ -477,8 +481,7 @@ sent, a short way ahead (under one turn). The other motor is stopped
 time it keeps trying to reconnect. After the cable goes back in,
 nothing moves until a new command.
 
-Next: a home search for X, whose −Limit sensor is now wired, and
-typing at the keyboard by a person with Z homed. The stages, their pass
+Next: typing at the keyboard by a person with both axes homed. The stages, their pass
 criteria and the commands are in the
 [development plan](docs/OHT_development_plan.md).
 
