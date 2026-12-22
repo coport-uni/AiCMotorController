@@ -75,20 +75,29 @@ for this.
 uv venv --python 3.12 .venv
 uv pip install --python .venv\Scripts\python.exe -e external\lerobot -e packages\aic_driver -e packages\lerobot_robot_aic_oht -e packages\lerobot_teleoperator_aic_oht_keyboard
 
-# 5. Keyboard control at 20 Hz, soft limit +-10 mm (half a motor turn);
-#    both axes first move to 0 (the position at power-on)
-.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --robot.home_z=false --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
+# 5. Keyboard control at 20 Hz; Z first finds its 0 at the -Limit sensor
+.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --teleop.z_start_mm=5 --fps=20
 ```
 
-When the program starts, both motors first turn back to 0 (the
-position they had at power-on). It refuses to start, without moving, if
-a motor is more than 10 mm (half a turn) away from 0.
+![The rear carriage, Z, drives to its limit sensor and back to 5 mm, then both carriages follow held keys](docs/media/oht_keyboard_home_z_20261222.gif)
 
-`--robot.home_z=false` keeps this as it was checked on 2026-12-16.
-Without it (the default since issue #37), connecting first drives Z to
-its −Limit sensor and makes that sensor edge 0, then limits Z to 5 to
-445 mm (see [Limit sensors](#limit-sensors)). The keyboard has not yet
-been run with Z homed this way.
+*Step 5 on 2026-12-22: Z homes from 100 mm, then keys move X 30 → 39
+→ 21 → 30 mm and Z 5 → 14 → 5 mm (keys sent by a script;
+[video](docs/media/oht_keyboard_home_z_20261222.mp4),
+[log](claude_test/aic_oht_keyboard_home_20261222_run2.log)).*
+
+When the program starts, Z first drives to its −Limit sensor, takes
+the sensor edge as its 0 and stops at 5 mm (see
+[Limit sensors](#limit-sensors)). X stays where it is.
+`--teleop.z_start_mm=5` tells the keyboard that Z starts at that 5 mm
+point: the keyboard connects before the robot, so it cannot read Z's
+new position itself (issue #42).
+
+Without a −Limit sensor on Z, use `--robot.home_z=false` instead of
+`--teleop.z_start_mm=5`; adding `--robot.soft_limit_mm=10
+--teleop.home_at_start=true` then moves both axes back to their
+power-on position first, as checked on 2026-12-16 (the video at the
+top).
 
 Once `aic_oht_keyboard: a/d X -/+ ...` is printed, click the terminal
 window so it has the keyboard, and use these keys:
@@ -104,8 +113,9 @@ window so it has the keyboard, and use these keys:
   turn, so a single press is hard to see. Hold a key down and it
   repeats: about 6 mm, a third of a turn, per second.
 - One motor turn is 20 mm (the stage's ball screw has a 20 mm lead,
-  issue #35). A target beyond ±10 mm is not
-  passed on, so holding a key longer does not take a motor further.
+  issue #35). X targets stay within ±40 mm of its power-on position and
+  Z targets within 5 to 445 mm, so holding a key longer does not take a
+  motor further.
 - Upper case works the same; other keys are ignored.
 - On Ctrl-C, `lerobot-teleoperate` closes the robot normally, so each
   motor finishes the last step it was given (a few mm at most) and
@@ -113,11 +123,14 @@ window so it has the keyboard, and use these keys:
   sent only when the program ends with an error, for example a lost
   box.
 
-Checked on 2026-12-16 with a person at the keyboard in an SSH session
-(the video at the top): homing, all keys, and Ctrl-C to quit; about 19.8
-to 19.9 commands per second. LeRobot printed many "Control loop is
-running slower than the target FPS" warnings; see
-[Current status](#current-status).
+Checked on 2026-12-22 with the operator at the bench and keys sent by
+a script, twice: Z homed (once from 100 mm), the first command left Z at
+5 mm, X and Z followed the keys exactly to 39, 21 and 14 mm and back,
+19.97 and 19.98 commands per second
+([run 1](claude_test/aic_oht_keyboard_home_20261222_run1.log),
+[run 2](claude_test/aic_oht_keyboard_home_20261222_run2.log)). With a
+person at the keyboard, homing to the power-on position, all keys and
+Ctrl-C were checked on 2026-12-16 (the video at the top).
 
 ## Fixed addresses
 
@@ -444,8 +457,9 @@ two messages instead of three, which cut the slow cycles of the direct
 loop; waiting before a restart was tried and dropped, because the motor
 then ran past its target by up to 1.8 mm. Since 2026-12-22 (issue #39)
 a move is no longer stopped to change its speed: it runs at the top
-speed and only its target moves, so these restarts are gone (keyboard
-control not yet run again with this change).
+speed and only its target moves, so these restarts are gone; the
+keyboard runs of 2026-12-22 (Quick Start step 5) held 19.97 and 19.98
+commands per second.
 
 **Soft limit** (stage 4c, 2026-12-16, not watched,
 [API log](claude_test/aic_oht_limit_check_20261216_api.log),
@@ -463,9 +477,8 @@ sent, a short way ahead (under one turn). The other motor is stopped
 time it keeps trying to reconnect. After the cable goes back in,
 nothing moves until a new command.
 
-Next: the keyboard run again with Z homed at its −Limit sensor and the
-new track mode, and a home search for X, whose −Limit sensor is now
-wired. The stages, their pass
+Next: a home search for X, whose −Limit sensor is now wired, and
+typing at the keyboard by a person with Z homed. The stages, their pass
 criteria and the commands are in the
 [development plan](docs/OHT_development_plan.md).
 
