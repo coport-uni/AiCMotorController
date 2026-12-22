@@ -10,9 +10,11 @@ from aic_driver import (
     BoxBusy,
     Connection,
     ConnectionLost,
+    HomeSettings,
     TwoAxis,
     modbus,
 )
+from aic_driver import axis as axis_module
 from aic_driver import two_axis
 from aic_driver.two_axis import status_reuse_s, watchdog_poll_s
 from test_connection import fast
@@ -284,19 +286,18 @@ def test_track_keeps_every_target_a_short_lead_ahead(timed_boxes):
     with make_oht(x_box, z_box, watchdog_s=0) as oht:
         largest_lead = run_ramp(oht, timed_boxes, 400)
         oht.settle_at(400, -400, timeout_s=3.0)
-    # Feedforward 400 pps over 1 s: lead at most 2 * (0.3 s * 500 + 10).
-    limit = 2 * (two_axis.track_lead_s * 500 + two_axis.track_lead_margin)
-    assert largest_lead <= limit
+    assert largest_lead <= two_axis.track_lead_pulses
 
 
-def test_track_does_not_send_an_override_every_cycle(timed_boxes):
+def test_track_sends_the_target_itself_once_it_stops(timed_boxes):
     x_box, z_box = timed_boxes
-    frames = 20
     with make_oht(x_box, z_box, watchdog_s=0) as oht:
-        run_ramp(oht, timed_boxes, 400, frames=frames)
+        run_ramp(oht, timed_boxes, 400)
+        oht.status()
+        oht.track(400, -400)
+        # The ramp down then ends on the target, not one lead beyond.
+        assert (x_box.target, z_box.target) == (400, -400)
         oht.settle_at(400, -400, timeout_s=3.0)
-    overrides = coil_writes(x_box, modbus.coil_position_override)
-    assert 0 < len(overrides) < frames / 2
 
 
 def test_tracked_axis_stops_by_itself_when_calls_stop(timed_boxes):
@@ -336,20 +337,24 @@ def test_steer_falls_back_to_abs_move_when_override_is_refused(timed_boxes):
         oht.stop()
 
 
-def test_a_move_far_too_slow_is_stopped_and_started_again(timed_boxes):
+def test_track_never_stops_a_move_to_change_its_speed(timed_boxes):
+    # Issue #39: a decelerating stop and restart per speed change made Z
+    # stand still for 0.3-0.5 s and then catch up, on every ramp.
     x_box, z_box = timed_boxes
     with make_oht(x_box, z_box, watchdog_s=0) as oht:
         oht.status()
-        # A small first step starts a slow move, as a first key press.
+        # A small first step, as a first key press, then a fast ramp.
         oht.track(5, -5)
-        slow = x_box.max_pps
         for frame in range(1, 15):
             oht.status()
             oht.track(5 + 20 * frame, -5 - 20 * frame)
             time.sleep(0.05)
-        assert coil_writes(x_box, modbus.coil_slow_stop)
-        assert x_box.max_pps > 3 * slow
         oht.settle_at(285, -285, timeout_s=3.0)
+    for box in timed_boxes:
+        assert coil_writes(box, modbus.coil_slow_stop) == []
+        assert coil_writes(box, modbus.coil_immediate_stop) == []
+        # Every move runs at the axis's top speed.
+        assert box.max_pps == oht.x.max_speed_pps
 
 
 def test_quick_stop_reaches_the_other_axis_and_fails_fast(boxes):
@@ -395,6 +400,15 @@ def test_steer_starts_a_move_with_one_register_write(timed_boxes):
         assert int.from_bytes(writes[0][4:6], "big") == 8
         assert x_box.target == 200 and x_box.max_pps == 200
         assert x_box.moving
+        # Words 0x0006/0x0007: ramp up at steer_accel_pps2, down at
+        # steer_decel_pps2 (issues #38, #39).
+        accel_ms, decel_ms = modbus.words(writes[0][7:-2])[4:6]
+        assert accel_ms == round(
+            (200 - axis_module.steer_start_pps)
+            * 1000
+            / axis_module.steer_accel_pps2
+        )
+        assert decel_ms == round(200 * 1000 / axis_module.steer_decel_pps2)
         oht.stop()
 
 
@@ -410,3 +424,146 @@ def test_refused_start_is_retried_with_the_coil_only(timed_boxes):
         assert len(register_writes(x_box)) == 1
         assert len(coil_writes(x_box, modbus.coil_abs_move)) == 1
         oht.stop()
+
+
+# Limit home search toward -Limit, ending parked at 125 (issue #37).
+home_settings = HomeSettings(
+    method=1,
+    max_pps=250,
+    start_pps=50,
+    accel_ms=100,
+    decel_ms=10,
+    direction=1,
+    offset=125,
+    position_set=125,
+)
+home_timeout_s = 2.0
+
+
+def home_coils(box):
+    return [
+        w
+        for w in box.writes
+        if w == modbus.build_write_coil(1, modbus.coil_home_search)
+    ]
+
+
+def test_home_ends_at_the_position_set_and_leaves_x_alone(boxes):
+    x_box, z_box = boxes
+    z_box.position = 3000
+    z_box.store_home_settings(home_settings)
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        end = oht.home("z", home_settings, home_timeout_s)
+    assert end.commanded == home_settings.position_set
+    assert len(home_coils(z_box)) == 1
+    assert x_box.writes == []
+
+
+def test_home_refused_with_other_stored_settings(boxes):
+    x_box, z_box = boxes
+    # A driver still on the factory direction (CW) must not search.
+    z_box.store_home_settings(
+        HomeSettings(**{**home_settings.__dict__, "direction": 0})
+    )
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        with pytest.raises(AxisError, match="stored home settings"):
+            oht.home("z", home_settings, home_timeout_s)
+    assert z_box.writes == []
+
+
+def test_home_that_never_ends_is_stopped(boxes):
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    z_box.home_stalls = True
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        with pytest.raises(TimeoutError):
+            oht.home("z", home_settings, 0.3)
+    assert stop_coils(z_box)
+
+
+def test_home_that_does_not_start_is_reported(boxes):
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    z_box.home_reads = 0
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        with pytest.raises(AxisError, match="did not start"):
+            oht.home("z", home_settings, home_timeout_s)
+
+
+def test_watchdog_never_stops_a_home_search(boxes):
+    # A stop during a search ends it with a home search error that only
+    # an alarm reset clears (bench, 2026-12-22).
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    # Every read takes longer than the watchdog time, and stays inside
+    # the test answer timeout.
+    short_watchdog_s = 0.05
+    with make_oht(x_box, z_box, watchdog_s=short_watchdog_s) as oht:
+        oht.track(0, 0)  # Arms the watchdog, as a caller before homing.
+        z_box.answer_delay_s = short_watchdog_s + 0.02
+        z_box.home_reads = 6
+        oht.home("z", home_settings, 10.0)
+        assert oht.watchdog_trips == 0
+    assert stop_coils(z_box) == stop_coils(x_box) == []
+    assert not z_box.home_error
+
+
+def test_home_rides_out_refused_status_reads(boxes):
+    # Bench 2026-12-22: one read during a search came back with exception
+    # 4; the stop sent for it ended the search with a home search error.
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    z_box.home_reads = 6
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        z_box.writes.clear()
+        original = z_box._answer
+        refused = []
+
+        def refuse_reads_mid_search(request):
+            # Two reads refused once the search is under way.
+            if z_box._homing_left == 3 and not refused:
+                refused.append(True)
+                z_box.refused_reads = 2
+            return original(request)
+
+        z_box._answer = refuse_reads_mid_search
+        end = oht.home("z", home_settings, home_timeout_s)
+    assert end.commanded == home_settings.position_set
+    assert stop_coils(z_box) == []
+    assert stop_coils(z_box, modbus.coil_slow_stop) == []
+    assert not z_box.home_error
+
+
+def test_home_refused_while_the_home_error_is_set(boxes):
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    z_box.home_error = True
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        with pytest.raises(AxisError, match="alarm reset"):
+            oht.home("z", home_settings, home_timeout_s)
+    assert z_box.writes == []
+
+
+def test_home_that_ends_with_an_error_is_reported(boxes):
+    x_box, z_box = boxes
+    z_box.store_home_settings(home_settings)
+    z_box.home_reads = 30
+    with make_oht(x_box, z_box, watchdog_s=0) as oht:
+        oht.z.connection.write(
+            modbus.build_write_coil(1, modbus.coil_home_search)
+        )
+        oht.z.status()
+        # Someone else stops the search, like the watchdog did.
+        oht.z.stop(immediate=True)
+        assert z_box.home_error
+        with pytest.raises(AxisError, match="alarm reset"):
+            oht.home("z", home_settings, home_timeout_s)
+
+
+def test_axis_range_replaces_the_symmetric_limit(boxes):
+    with make_oht(*boxes, watchdog_s=0, z_range=(125, 11125)) as oht:
+        with pytest.raises(AxisError, match="outside"):
+            oht.move_to(0, 100)
+        with pytest.raises(AxisError, match="outside"):
+            oht.move_to(0, 11126)
+        oht.move_to(-2000, 11125)

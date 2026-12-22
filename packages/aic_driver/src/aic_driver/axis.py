@@ -29,9 +29,36 @@ start_retry_pause_s = 0.02
 # exactly on the target. The start profile ramps at ``steer_accel_pps2``.
 steer_start_pps = 20
 steer_accel_pps2 = 1000
+# The ramp down. A tracking axis (``TwoAxis.track``) rides its ramp down
+# behind a target that moves each cycle, so this ramp sets how long a
+# late cycle may be before the move ends: about speed / decel, 0.25 s at
+# 250 pps here. A move that ends makes the driver settle for about
+# 0.45 s, refusing overrides and starts with exception 4. At 4000 pps^2
+# (issue #38) that margin was 62 ms and late cycles on Windows stopped
+# Z in mid ramp (replay, 2026-12-22, issue #39). How far a stopping
+# target is passed is set by ``two_axis.track_lead_pulses``, not here.
+steer_decel_pps2 = 1000
 # A move started this recently counts as moving even if a status read
 # just before the start says the axis rests.
 steer_start_grace_s = 0.2
+
+# Running mode, word 0x03E7: 6 at rest and 5 during a home search on
+# motor 2 (bench, 2026-12-22). The "home search complete" register
+# 0x13C7 never turned on there, so the end of a search is taken from
+# this word.
+mode_home_search = 5
+home_method_address = 0x000B
+# 0x13BA-0x13C4: max speed, start speed, accel, decel, direction,
+# offset, position set.
+home_settings_address = 0x13BA
+home_settings_count = 11
+# A home search must show mode 5 within this time after its start coil.
+home_start_s = 1.0
+# 0x03F3 bit 0: home search error. A stop or reset during a search ends
+# it with this alarm (manual 8.1.1.1); the driver then refuses commands,
+# the home search coil too, with exception 4 until an alarm reset
+# (motor 2, 2026-12-22, issue #37).
+home_error_bit = 0
 
 monitor_address = 0x03E7
 monitor_count = 16
@@ -74,6 +101,39 @@ class Profile:
 
 
 @dataclass(frozen=True)
+class HomeSettings:
+    """Home search settings stored in the driver.
+
+    ``aic_driver`` reads them and never writes them: they are set once
+    on the bench (``claude_test/aic_d_limit_home_run.py``) and stay in
+    the driver. ``Axis.home`` refuses to start when the stored values
+    differ from the expected ones, so a driver set up for another
+    direction or speed never starts a search.
+
+    Attributes:
+        method: Holding 0x000B: 0 normal (ORG sensor), 1 limit, 2 zero,
+            3 torque.
+        max_pps: Search speed, pulses per second.
+        start_pps: Start speed, also used to find the sensor edge again.
+        accel_ms: Ramp-up time in ms.
+        decel_ms: Ramp-down time in ms; short, so that the stop at the
+            sensor stays close to it.
+        direction: 0 CW, 1 CCW.
+        offset: Move this far past the sensor edge after finding it.
+        position_set: Position the driver sets once the search ends.
+    """
+
+    method: int
+    max_pps: int
+    start_pps: int
+    accel_ms: int
+    decel_ms: int
+    direction: int
+    offset: int
+    position_set: int
+
+
+@dataclass(frozen=True)
 class Status:
     """One read of the monitor block 0x03E7-0x03F6."""
 
@@ -84,6 +144,7 @@ class Status:
     state_bits: int
     limit_bits: int
     output_bits: int
+    running_mode: int = 0
 
     @property
     def fault(self) -> int:
@@ -165,7 +226,148 @@ class Axis:
             state_bits=w[11],
             limit_bits=w[12],
             output_bits=w[15],
+            running_mode=w[0],
         )
+
+    def read_home_settings(self) -> HomeSettings:
+        """Read the stored home search settings (FC03 only)."""
+        read = self.connection.read
+        method = modbus.words(
+            read(modbus.read_holding, home_method_address, 1)
+        )[0]
+        w = modbus.words(
+            read(
+                modbus.read_holding,
+                home_settings_address,
+                home_settings_count,
+            )
+        )
+        return HomeSettings(
+            method=method,
+            max_pps=modbus.int32(w[0], w[1]),
+            start_pps=modbus.int32(w[2], w[3]),
+            accel_ms=w[4],
+            decel_ms=w[5],
+            direction=w[6],
+            offset=modbus.int32(w[7], w[8]),
+            position_set=modbus.int32(w[9], w[10]),
+        )
+
+    def home(
+        self,
+        expected: HomeSettings,
+        timeout_s: float,
+        poll_s: float = 0.05,
+        on_poll: Callable[[], None] | None = None,
+    ) -> Status:
+        """Run the driver's home search and wait for its end.
+
+        The driver moves on its own until the search ends, outside the
+        soft limits of this class. It ends at rest at
+        ``expected.position_set``.
+
+        Args:
+            expected: The settings the driver must hold; checked first.
+            timeout_s: How long the whole search may take.
+            poll_s: Pause between reads.
+            on_poll: Called after every read, for example to feed a
+                watchdog while waiting.
+
+        Returns:
+            The status at the end of the search.
+
+        Raises:
+            AxisError: If the stored settings differ from ``expected``
+                (nothing moves), if the home search error flag is set
+                before the start (nothing moves) or during the search,
+                on a fault or servo off before the start, if the search
+                does not start, on a fault during it (the axis is
+                stopped), or if it ends anywhere but
+                ``expected.position_set``.
+            TimeoutError: If the search does not end in time (the axis
+                gets an immediate stop).
+        """
+        stored = self.read_home_settings()
+        if stored != expected:
+            raise AxisError(
+                f"{self.name}: stored home settings {stored} differ from "
+                f"{expected}; not homing"
+            )
+        before = self.status()
+        if before.limit_bits >> home_error_bit & 1:
+            raise AxisError(
+                f"{self.name}: home search error set (0x03F3 bit 0); "
+                "an alarm reset is needed first, and it turns the servo "
+                "off for about 1.5 s"
+            )
+        self._check_ready(before)
+        self.loaded_target = None
+        self._start_pending = None
+        self.connection.write(
+            modbus.build_write_coil(
+                self.connection.node, modbus.coil_home_search
+            )
+        )
+        started_at = time.monotonic()
+        searching = False
+        try:
+            while True:
+                elapsed = time.monotonic() - started_at
+                try:
+                    now = self.status()
+                except modbus.ModbusError as error:
+                    # The driver can answer a read with exception 4 during
+                    # a search. A stop would end the search with a home
+                    # search error, as on the bench (2026-12-22), so the
+                    # read is only tried again.
+                    if error.code != modbus.exception_device_failure:
+                        raise
+                    if elapsed > timeout_s:
+                        raise TimeoutError(
+                            f"{self.name}: home search status not read in "
+                            f"{timeout_s} s"
+                        ) from error
+                    logger.info(
+                        "%s: status read refused while homing", self.name
+                    )
+                    time.sleep(poll_s)
+                    continue
+                if on_poll is not None:
+                    on_poll()
+                if now.fault:
+                    self.stop(immediate=True)
+                    raise AxisError(
+                        f"{self.name}: fault 0x{now.fault:04X} while homing"
+                    )
+                if now.limit_bits >> home_error_bit & 1:
+                    raise AxisError(
+                        f"{self.name}: home search ended with an error at "
+                        f"{now.commanded}"
+                    )
+                if now.running_mode == mode_home_search:
+                    searching = True
+                elif searching and not now.moving and now.in_position:
+                    break
+                elif not searching and elapsed > home_start_s:
+                    raise AxisError(f"{self.name}: home search did not start")
+                if elapsed > timeout_s:
+                    self.stop(immediate=True)
+                    raise TimeoutError(
+                        f"{self.name}: home search not done in {timeout_s} s"
+                    )
+                time.sleep(poll_s)
+        except (AxisError, TimeoutError):
+            raise
+        except BaseException:
+            self.stop(immediate=True, quick=True)
+            raise
+        if now.commanded != expected.position_set:
+            raise AxisError(
+                f"{self.name}: home search ended at {now.commanded}, "
+                f"expected {expected.position_set}"
+            )
+        logger.info("%s: homed, at %d", self.name, now.encoder)
+        return now
 
     def move_to(self, target: int, profile: Profile = Profile()) -> None:
         """Start an absolute move to ``target`` and return at once.
@@ -346,7 +548,7 @@ class Axis:
             steer_start_pps,
             max(speed, steer_start_pps + 1),
             max(1, accel_ms),
-            max(1, round(speed * 1000 / steer_accel_pps2)),
+            max(1, round(speed * 1000 / steer_decel_pps2)),
         )
         if self._start_pending != (target, profile):
             self.connection.write_repeatable(

@@ -5,10 +5,9 @@ from __future__ import annotations
 import logging
 import threading
 import time
-from collections import deque
 from typing import Callable
 
-from aic_driver.axis import Axis, Profile, Status
+from aic_driver.axis import Axis, HomeSettings, Profile, Status
 from aic_driver.connection import Connection
 
 logger = logging.getLogger(__name__)
@@ -25,28 +24,23 @@ watchdog_poll_s = 0.02
 # reusing that read saves one exchange (about 15 ms) per cycle.
 status_reuse_s = 0.1
 
-# ``track``: a move starts at feedforward (the change of the target per
-# second) plus ``track_gain`` times the remaining error, towards an
-# absolute target ``track_lead_s`` at that speed beyond the caller's
-# target. The lead is refreshed with an override once less than half of
-# it is left. If calls stop, an axis stops at most one lead beyond the
-# last target (bench probe 2026-12-16: exactly on its loaded target).
-# The speed is not changed during a move (see ``axis.steer_start_pps``).
-# A move whose speed is far from the wanted one (a key pressed while the
-# axis crept, a replay speeding up) gets a decelerating stop and starts
-# again at the wanted speed, at most every ``track_restart_gap_s``.
-track_gain = 4.0
-track_lead_s = 0.3
-track_lead_margin = 10
-# When the target stops changing the axis heads for it directly, at
-# least this fast so that a small remaining error ends soon.
-track_finish_min_pps = 50
-# Feedforward is the change of the target over this window: one frame
-# alone jumps when key presses arrive two at a time (2026-12-16).
-track_feedforward_window_s = 0.3
-track_restart_min_pps = 50
-track_restart_ratio = 0.4
-track_restart_gap_s = 0.5
+# ``track`` (issue #39): every move runs at the axis's top speed and only
+# its absolute target changes, by position override; the driver's own
+# ramps then set the speed. While the caller's target moves, the target
+# sent is ``track_lead_pulses`` further in that direction; once it stops
+# changing, the caller's own target, which the driver's ramp down ends
+# on. The speed cannot change during a move (#31; a probe on motor 1
+# that rewrote 0x0004 every cycle ran 129 pulses past its target on
+# 2026-12-22), so choosing a speed per move meant a stop and restart for
+# each change: on a steady ramp Z cycled between catching up at 20 mm/s
+# and standing still, and overshot 1.5 mm when a ramp ended mid catch-up.
+# Override-only probes on both motors (lead 20, 10 and 18 mm/s ramps):
+# lag 0.7-4.6 mm, no restart, no overshoot. The axis rides about
+# speed^2 / (2 * steer_decel_pps2) behind the target it holds, so a
+# target that stops is passed by at most this lead. With 10 pulses the
+# axes passed most stops by 0.24-0.32 mm (bench, 2026-12-22); with none
+# the ramp down starts in time to end on the target.
+track_lead_pulses = 0
 settle_poll_s = 0.05
 
 
@@ -66,7 +60,12 @@ class TwoAxis:
         x_host: IP address of the X axis box.
         z_host: IP address of the Z axis box.
         soft_limit: Allowed targets are ``-soft_limit..soft_limit``
-            pulses around the zero of each driver.
+            pulses around the zero of each driver, unless the axis has
+            its own range.
+        x_range: ``(lowest, highest)`` allowed X target in pulses, in
+            place of ``soft_limit``.
+        z_range: The same for Z, such as ``0..stroke`` once Z is homed
+            at its -Limit sensor.
         node: Modbus node of both drivers.
         watchdog_s: Quiet time before the watchdog stops both axes; 0
             or less turns it off.
@@ -82,17 +81,18 @@ class TwoAxis:
         node: int = 1,
         watchdog_s: float = default_watchdog_s,
         connection_factory: Callable[[str, int], Connection] = Connection,
+        x_range: tuple[int, int] | None = None,
+        z_range: tuple[int, int] | None = None,
     ) -> None:
+        symmetric = (-soft_limit, soft_limit)
         self.x = Axis(
             connection_factory(x_host, node),
-            -soft_limit,
-            soft_limit,
+            *(x_range or symmetric),
             name="x",
         )
         self.z = Axis(
             connection_factory(z_host, node),
-            -soft_limit,
-            soft_limit,
+            *(z_range or symmetric),
             name="z",
         )
         self.watchdog_s = watchdog_s
@@ -102,11 +102,8 @@ class TwoAxis:
         self._armed = False
         self._last_status: tuple[Status, Status] | None = None
         self._last_status_at = 0.0
-        self._track_history: dict[str, deque[tuple[float, int]]] = {}
-        self._restarted_at: dict[str, float] = {}
-        # Axes stopped for a restart; nothing is sent until they rest, as
-        # an override could cancel the stop.
-        self._stopping: set[str] = set()
+        # The caller's last target per axis, to tell its direction.
+        self._track_targets: dict[str, int] = {}
         self._watchdog_lock = threading.Lock()
         self._stop_watchdog = threading.Event()
         self._watchdog_thread: threading.Thread | None = None
@@ -121,9 +118,7 @@ class TwoAxis:
             axis.connection.open()
             axis.loaded_target = None
         self._last_status = None
-        self._track_history = {}
-        self._restarted_at = {}
-        self._stopping = set()
+        self._track_targets = {}
         if self.watchdog_s > 0 and self._watchdog_thread is None:
             self._stop_watchdog.clear()
             self._watchdog_thread = threading.Thread(
@@ -228,16 +223,17 @@ class TwoAxis:
         LeRobot replay or teleoperator. The AiC-D cannot follow small
         absolute moves sent one after the other: it decelerates and
         finishes each, and refuses new starts while it finishes (bench,
-        2026-12-15). So each axis is given an absolute target a short
-        lead ahead, which it never reaches while calls keep coming, and
-        the speed of each move is set when it starts, from the change of
-        the target since the last call (feedforward) plus ``track_gain``
-        times the remaining error. Once the target stops changing the
-        axis heads for it directly and stops on it.
+        2026-12-15). So each axis runs one move at its top speed and
+        only the move's absolute target changes, by position override:
+        ``track_lead_pulses`` ahead of the caller's target while that
+        target moves, the target itself once it stops. The driver ramps
+        down to the target it holds, so an axis passes a target that has
+        stopped by at most ``track_lead_pulses`` (issue #39).
 
-        Every move has an end: if calls stop, an axis stops at most one
-        lead beyond the last target the caller gave, even when its box
-        no longer answers. The watchdog stops both axes sooner.
+        Every move has an end: if calls stop, an axis stops at most
+        ``track_lead_pulses`` beyond the last target the caller gave,
+        even when its box no longer answers. The watchdog stops both
+        axes sooner.
 
         Returns at once: nothing here waits for the driver. Uses the
         status ``status`` read less than ``status_reuse_s`` ago, if any.
@@ -255,12 +251,11 @@ class TwoAxis:
             self._last_status = None
             recent = {self.x.name: x_now, self.z.name: z_now}
         targets = {self.x.name: x_target, self.z.name: z_target}
-        moment = time.monotonic()
         self._arm()
         try:
             errors = self._on_both(
                 lambda axis: self._track_axis(
-                    axis, targets[axis.name], recent[axis.name], moment
+                    axis, targets[axis.name], recent[axis.name]
                 )
             )
             if errors:
@@ -295,6 +290,41 @@ class TwoAxis:
                 raise TimeoutError(f"not settled at {x_target}, {z_target}")
             self.track(x_target, z_target)
             time.sleep(settle_poll_s)
+
+    def home(
+        self, axis_name: str, expected: HomeSettings, timeout_s: float
+    ) -> Status:
+        """Run the home search of one axis; the other one stays put.
+
+        The watchdog is off while the search runs: a stop during a
+        search ends it with a home search error, which only an alarm
+        reset clears (manual 8.1.1.1; on the bench, 2026-12-22, a stop
+        sent after a refused status read did this). The search ends by
+        itself at the sensor and ``timeout_s`` bounds the wait.
+
+        Args:
+            axis_name: ``"x"`` or ``"z"``.
+            expected: The settings the driver must hold
+                (``Axis.home``).
+            timeout_s: How long the search may take.
+
+        Returns:
+            The status of that axis at the end of the search.
+
+        Raises:
+            AxisError: See ``Axis.home``.
+            TimeoutError: If the search does not end in time.
+            ValueError: If ``axis_name`` is neither ``"x"`` nor ``"z"``.
+        """
+        axis = {self.x.name: self.x, self.z.name: self.z}.get(axis_name)
+        if axis is None:
+            raise ValueError(f"no axis {axis_name!r}")
+        with self._watchdog_lock:
+            self._armed = False
+        try:
+            return axis.home(expected, timeout_s)
+        finally:
+            self._last_status = None
 
     def keep_moving(self) -> None:
         """Tell the watchdog the caller is still in charge."""
@@ -355,65 +385,14 @@ class TwoAxis:
             self._armed = True
             self._last_command = time.monotonic()
 
-    def _track_axis(
-        self, axis: Axis, target: int, now: Status, moment: float
-    ) -> None:
-        if axis.name in self._stopping:
-            if now.commanded_speed:
-                return
-            self._stopping.discard(axis.name)
-        history = self._track_history.setdefault(axis.name, deque())
-        history.append((moment, target))
-        while len(history) > 2 and moment - history[1][0] >= (
-            track_feedforward_window_s
-        ):
-            history.popleft()
-        feedforward = 0.0
-        oldest_at, oldest = history[0]
-        if moment - oldest_at > 0 and any(t != target for _, t in history):
-            feedforward = (target - oldest) / (moment - oldest_at)
-        error = target - now.commanded
-        wanted = feedforward + track_gain * error
-        limit = axis.max_speed_pps
-        if feedforward == 0:
-            speed = min(limit, max(track_finish_min_pps, abs(wanted)))
-            axis.steer(target, round(speed), now)
-            return
-        speed = min(limit, abs(wanted))
-        direction = 1 if wanted > 0 else -1
-        if now.commanded_speed and self._restart_due(axis, speed, moment):
-            axis.stop()
-            self._stopping.add(axis.name)
-            return
-        lead = speed * track_lead_s + track_lead_margin
-        loaded = axis.loaded_target
-        if loaded is not None:
-            ahead = (loaded - target) * direction
-            if lead / 2 <= ahead <= 2 * lead:
-                axis.steer(loaded, round(speed), now)
-                return
-        goal = target + direction * round(lead)
-        goal = max(axis.soft_min, min(axis.soft_max, goal))
-        axis.steer(goal, round(speed), now)
-
-    def _restart_due(self, axis: Axis, speed: float, moment: float) -> bool:
-        mismatch = abs(speed - axis.move_speed)
-        if mismatch < max(
-            track_restart_min_pps, track_restart_ratio * axis.move_speed
-        ):
-            return False
-        if moment - self._restarted_at.get(axis.name, 0.0) < (
-            track_restart_gap_s
-        ):
-            return False
-        self._restarted_at[axis.name] = moment
-        logger.info(
-            "%s: move at %d pps, %d wanted: restarting",
-            axis.name,
-            axis.move_speed,
-            speed,
-        )
-        return True
+    def _track_axis(self, axis: Axis, target: int, now: Status) -> None:
+        last = self._track_targets.get(axis.name)
+        self._track_targets[axis.name] = target
+        goal = target
+        if last is not None and target != last:
+            goal += track_lead_pulses if target > last else -track_lead_pulses
+            goal = max(axis.soft_min, min(axis.soft_max, goal))
+        axis.steer(goal, axis.max_speed_pps, now)
 
     def _take_recent_status(self) -> dict[str, Status] | None:
         # Taken once: after a move starts the old status no longer

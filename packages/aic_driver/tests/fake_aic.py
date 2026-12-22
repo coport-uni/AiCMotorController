@@ -48,6 +48,19 @@ class FakeAiC:
             answered OK and ignored.
         max_pps: Holding 0x0004-0x0005 as last written.
         ignored_starts: Absolute moves answered OK but ignored.
+        holding: Stored holding registers answered by FC03 reads, such
+            as the home search settings; unset ones read 0.
+        home_reads: Monitor reads a home search lasts, in running mode
+            5 and moving; then the position becomes the stored
+            "position set" (0x13C3) and the mode goes back to 6.
+        home_stalls: If True, a home search never ends.
+        home_searches: Home search coils received.
+        home_error: 0x03F3 bit 0, the driver's home search error; while
+            set, the home search coil is refused with exception 4.
+        stop_ends_home_with_error: If True, a stop during a home search
+            ends it with ``home_error``, like the real driver.
+        refused_reads: Answer this many more monitor reads with
+            exception 4, as the real driver once did during a search.
     """
 
     def __init__(self) -> None:
@@ -71,6 +84,14 @@ class FakeAiC:
         self.connections = 0
         self.servo_on = True
         self.emergency = False
+        self.holding: dict[int, int] = {}
+        self.home_reads = 3
+        self.home_stalls = False
+        self.home_searches = 0
+        self.home_error = False
+        self.stop_ends_home_with_error = True
+        self.refused_reads = 0
+        self._homing_left = 0
         self._server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
         self._server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self._server.bind(("127.0.0.1", 0))
@@ -138,6 +159,10 @@ class FakeAiC:
         node, function = request[0], request[1]
         self._advance()
         address = int.from_bytes(request[2:4], "big")
+        if function == modbus.read_input and self.refused_reads > 0:
+            self.refused_reads -= 1
+            body = bytes([node, function | modbus.exception_flag, 4])
+            return body + modbus.crc16(body)
         if function == modbus.read_input:
             self._advance()
             self.reads += 1
@@ -145,6 +170,13 @@ class FakeAiC:
             block = self._monitor()
             data = block[address - 0x03E7 :][:count]
             data += [0] * (count - len(data))
+            payload = b"".join(v.to_bytes(2, "big") for v in data)
+            body = bytes([node, function, len(payload)]) + payload
+            return body + modbus.crc16(body)
+        if function == modbus.read_holding:
+            self.reads += 1
+            count = int.from_bytes(request[4:6], "big")
+            data = [self.holding.get(address + i, 0) for i in range(count)]
             payload = b"".join(v.to_bytes(2, "big") for v in data)
             body = bytes([node, function, len(payload)]) + payload
             return body + modbus.crc16(body)
@@ -174,6 +206,26 @@ class FakeAiC:
                     self.max_pps = modbus.int32(w[offset], w[offset + 1])
                 if address + offset == 0x0008:
                     self.target = modbus.int32(w[offset], w[offset + 1])
+        if (
+            function == modbus.write_coil
+            and address == modbus.coil_home_search
+            and self.home_error
+        ):
+            body = bytes([node, function | modbus.exception_flag, 4])
+            return body + modbus.crc16(body)
+        if function == modbus.write_coil and address == (
+            modbus.coil_home_search
+        ):
+            self.home_searches += 1
+            self._homing_left = self.home_reads
+            return request[:6] + modbus.crc16(request[:6])
+        if function == modbus.write_coil and address in (
+            modbus.coil_slow_stop,
+            modbus.coil_immediate_stop,
+        ):
+            if self._homing_left and self.stop_ends_home_with_error:
+                self.home_error = True
+            self._homing_left = 0
         if function == modbus.write_coil and self.timed_motion:
             self._advance()
             if address == modbus.coil_abs_move and self.moving:
@@ -218,15 +270,39 @@ class FakeAiC:
         self.position = round(self._exact_position)
 
     def _monitor(self) -> list[int]:
+        homing = self._homing_left > 0
+        if homing and not self.home_stalls:
+            self._homing_left -= 1
+            if self._homing_left == 0:
+                self.position = modbus.int32(
+                    self.holding.get(0x13C3, 0), self.holding.get(0x13C4, 0)
+                )
+        moving = self.moving or homing
         pos = modbus.split32(self.position)
-        if self.timed_motion:
-            speed = modbus.split32(self.max_pps if self.moving else 0)
+        if self.timed_motion and not homing:
+            speed = modbus.split32(self.max_pps if moving else 0)
         else:
-            speed = modbus.split32(250 if self.moving else 0)
-        in_position = 0 if self.moving else 1
+            speed = modbus.split32(250 if moving else 0)
+        in_position = 0 if moving else 1
         outputs = (in_position << 1) | (int(self.servo_on) << 4)
         state = (1 << 13) if self.emergency else 0
+        # Running mode 0x03E7: 5 during a home search, 6 at rest.
+        mode = 5 if homing else 6
+        limit = 1 if self.home_error else 0
         return [
-            0, *pos, *pos, *speed, *speed,
-            0, 0, state, 0, 0, 0, outputs,
+            mode, *pos, *pos, *speed, *speed,
+            0, 0, state, limit, 0, 0, outputs,
         ]  # fmt: skip
+
+    def store_home_settings(self, settings) -> None:
+        """Hold ``settings`` (an ``aic_driver.HomeSettings``)."""
+        self.holding[0x000B] = settings.method
+        words = (
+            modbus.split32(settings.max_pps)
+            + modbus.split32(settings.start_pps)
+            + [settings.accel_ms, settings.decel_ms, settings.direction]
+            + modbus.split32(settings.offset)
+            + modbus.split32(settings.position_set)
+        )
+        for i, value in enumerate(words):
+            self.holding[0x13BA + i] = value & 0xFFFF
