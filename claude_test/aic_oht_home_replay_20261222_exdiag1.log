@@ -1,0 +1,16 @@
+  09:41:29 pulses_per_mm = 25.0 (plugin default)
+  09:41:33 episode already at C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps_hold15, reused
+  09:41:33 Z before: encoder 2500, fault 0x0000, servo True
+  09:41:33 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  09:42:07 exit code 0 after 33.6 s
+  09:42:07 |   loop-body steps (share of measured work):
+  09:42:07 |     read_frame  mean   0.24 ms · worst   0.51 ms ·   0.7% of work · 250 calls
+  09:42:07 |     observe     mean  18.77 ms · worst  36.76 ms ·  52.4% of work · 250 calls
+  09:42:07 |     send        mean  16.73 ms · worst 112.25 ms ·  46.7% of work · 250 calls
+  09:42:07 |   pacing headroom: 16.0 ms slept per tick on average (max 32.7 ms) — near zero means the loop is saturated
+  09:42:07 | INFO 2026-12-22 09:42:06 \aic_oht.py:185 z_homed AicOHT disconnected
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_home_replay_check.py", line 204, in <module>
+    obs = [(t, o) for kind, t, o in rows if kind == "obs"]
+                      ^^^^^^^^^^
+ValueError: too many values to unpack (expected 3)

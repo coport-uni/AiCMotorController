@@ -1,0 +1,16 @@
+  09:28:19 pulses_per_mm = 25.0 (plugin default)
+  09:28:23 episode already at C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps_hold15, reused
+  09:28:24 Z before: encoder 29, fault 0x0000, servo True
+  09:28:24 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  09:28:32 exit code 1 after 8.2 s
+  09:28:32 |   File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\connection.py", line 342, in _exchange
+  09:28:32 |     return modbus.check_answer(request, answer)
+  09:28:32 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  09:28:32 |   File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\modbus.py", line 159, in check_answer
+  09:28:32 |     raise ModbusError(f"exception code {answer[2]}", code=answer[2])
+  09:28:32 | aic_driver.modbus.ModbusError: exception code 4
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_home_replay_check.py", line 188, in <module>
+    peak = max(z_obs)
+           ^^^^^^^^^^
+ValueError: max() iterable argument is empty

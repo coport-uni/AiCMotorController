@@ -1,0 +1,28 @@
+=== rep 5: two-axis replay, speed scale 2
+rec_20261222_103141.mp4
+  10:31:44 speeds: X 9 mm/s, Z 20 mm/s
+  10:31:44 pulses_per_mm = 25.0 (plugin default)
+  10:31:49 episode already at C:\Users\USER_55_DeepLearning\aic_oht_xz_data\aic_oht_xz5_20fps_x2, reused
+  10:31:49 X before: encoder 750, fault 0x0000, servo True
+  10:31:49 Z before: encoder 125, fault 0x0000, servo True
+  10:31:49 running lerobot-replay (X = real motor 1, Z = real motor 2, home_z on)
+  10:32:18 exit code 0 after 28.9 s
+  10:32:18 |   loop-body steps (share of measured work):
+  10:32:18 |     read_frame  mean   0.25 ms · worst   0.61 ms ·   0.7% of work · 340 calls
+  10:32:18 |     observe     mean  18.31 ms · worst  27.41 ms ·  54.5% of work · 340 calls
+  10:32:18 |     send        mean  14.98 ms · worst  39.68 ms ·  44.6% of work · 340 calls
+  10:32:18 |   pacing headroom: 16.5 ms slept per tick on average (max 34.5 ms) — near zero means the loop is saturated
+  10:32:18 | INFO 2026-12-22 10:32:17 \aic_oht.py:185 xz AicOHT disconnected
+  10:32:18 X1 30->39: end 39.00, past 0.24 mm ok
+  10:32:18 X2 39->21: end 21.00, past 0.28 mm ok
+  10:32:18 X3 21->39: end 39.00, past 0.28 mm ok
+  10:32:18 X4 39->21: end 21.00, past 0.28 mm ok
+  10:32:18 X5 21->30: end 30.00, past 0.24 mm ok
+  10:32:18 Z1 5->45: end 45.00, past 0.00 mm ok
+  10:32:18 Z2 45->25: end 25.00, past 0.00 mm ok
+  10:32:18 Z3 25->45: end 45.00, past 0.00 mm ok
+  10:32:18 Z4 45->25: end 25.00, past 0.00 mm ok
+  10:32:18 Z5 25->5: end 5.00, past 0.00 mm ok
+  10:32:18 [PASS] 340 frames, loop 19.92 Hz (gap median 47.0 max 63.0 ms); X moves ok, Z moves ok; X final encoder 750 (planned 750); Z first 5.00 mm, Z final encoder 125 (park 125); faults X 0x0000 Z 0x0000, guard quiet
+rec_20261222_103141.mp4 38.067 s, 571 frames, 41225873 bytes
+=== rep 5 exit 0

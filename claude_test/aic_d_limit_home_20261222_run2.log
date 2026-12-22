@@ -1,0 +1,14 @@
+set: method 1 (limit), max 250 pps, start 50 pps, accel 100 ms, decel 10 ms, direction 1, offset 0, position set 0
+  0.00 enc    2500 cmd    2500 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0006 0000 0000 0000 0012
+  0.03 enc    2500 cmd    2499 spd    65 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+  2.03 enc    2025 cmd    2011 spd   249 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+  4.09 enc    1509 cmd    1495 spd   249 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+  6.09 enc    1013 cmd     998 spd   249 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+  8.16 enc     496 cmd     482 spd   249 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+ 10.23 enc     -16 cmd     -25 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0002 0010
+ 11.06 enc      -3 cmd       0 spd    49 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+ 11.23 enc       0 cmd       0 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0005 0000 0000 0000 0010
+ 11.33 enc       0 cmd       0 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0006 0000 0000 0000 0010
+ 11.61 enc       0 cmd       0 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0006 0000 0000 0000 0012
+ 12.56 enc       0 cmd       0 spd     0 homing 0 HW+ 0 HW- 0 done 0 fault 0x0000 raw 0006 0000 0000 0000 0012
+home search ended (at rest): travelled -2500 pulses, now encoder 0, commanded 0, +Lim input 0, -Lim input 0

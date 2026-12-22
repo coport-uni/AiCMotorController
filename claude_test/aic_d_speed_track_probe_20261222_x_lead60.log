@@ -1,0 +1,11 @@
+start 500, ramp to 950 at 250.0 pps, move speed 500, lead 60, strategy speed
+ 0.00 target    500 cmd    500 spd    0 enc    500 lag     0
+ 0.44 target    609 cmd    581 spd  367 enc    561 lag    48
+ 0.69 target    672 cmd    665 spd  289 enc    647 lag    25
+ 0.95 target    738 cmd    735 spd  265 enc    718 lag    20
+ 1.19 target    797 cmd    797 spd  241 enc    782 lag    15
+ 1.45 target    863 cmd    861 spd  261 enc    845 lag    18
+ 1.69 target    922 cmd    922 spd  249 enc    906 lag    16
+ 2.11 target    950 cmd    977 spd   55 enc    973 lag   -23
+ 2.50 target    950 cmd   1023 spd  226 enc   1012 lag   -62
+GUARD: left the range, stopped: ramp lag 14..19 pulses (0.56..0.76 mm), ramp speed 241..265 pps, peak encoder 1079 (overshoot +129), final encoder 1079 (target 950), stalls (speed 0 in ramp) 0 reads

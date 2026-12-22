@@ -1,0 +1,31 @@
+=== rep 1: two-axis replay, speed scale 1
+rec_20261222_102007.mp4
+  10:20:11 speeds: X 4.5 mm/s, Z 10 mm/s
+  10:20:11 pulses_per_mm = 25.0 (plugin default)
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+Map:   0%|          | 0/500 [00:00<?, ? examples/s]Map:  59%|█████▉    | 295/500 [00:00<00:00, 2943.74 examples/s]Map: 100%|██████████| 500/500 [00:00<00:00, 2852.31 examples/s]
+  10:20:14 episode: 500 frames, X [39.0, 21.0, 39.0, 21.0, 30.0], Z [45.0, 25.0, 45.0, 25.0, 5.0] -> C:\Users\USER_55_DeepLearning\aic_oht_xz_data\aic_oht_xz5_20fps
+  10:20:15 X before: encoder 750, fault 0x0000, servo True
+  10:20:15 Z before: encoder 8500, fault 0x0000, servo True
+  10:20:15 running lerobot-replay (X = real motor 1, Z = real motor 2, home_z on)
+  10:21:25 exit code 0 after 70.2 s
+  10:21:25 |   loop-body steps (share of measured work):
+  10:21:25 |     read_frame  mean   0.24 ms · worst   0.55 ms ·   0.7% of work · 500 calls
+  10:21:25 |     observe     mean  18.15 ms · worst  28.05 ms ·  50.9% of work · 500 calls
+  10:21:25 |     send        mean  17.20 ms · worst  40.90 ms ·  48.2% of work · 500 calls
+  10:21:25 |   pacing headroom: 14.4 ms slept per tick on average (max 34.0 ms) — near zero means the loop is saturated
+  10:21:25 | INFO 2026-12-22 10:21:24 \aic_oht.py:185 xz AicOHT disconnected
+  10:21:25 X1 30->39: end 39.00, past 0.28 mm ok
+  10:21:25 X2 39->21: end 21.00, past 0.32 mm ok
+  10:21:25 X3 21->39: end 39.00, past 0.28 mm ok
+  10:21:25 X4 39->21: end 21.00, past 0.32 mm ok
+  10:21:25 X5 21->30: end 30.00, past 0.28 mm ok
+  10:21:25 Z1 5->45: end 45.00, past 0.28 mm ok
+  10:21:25 Z2 45->25: end 25.00, past 0.32 mm ok
+  10:21:25 Z3 25->45: end 45.00, past 0.24 mm ok
+  10:21:25 Z4 45->25: end 25.00, past 0.32 mm ok
+  10:21:25 Z5 25->5: end 5.00, past 0.00 mm ok
+  10:21:25 [PASS] 500 frames, loop 19.96 Hz (gap median 47.0 max 63.0 ms); X moves ok, Z moves ok; X final encoder 750 (planned 750); Z first 5.00 mm, Z final encoder 125 (park 125); faults X 0x0000 Z 0x0000, guard quiet
+rec_20261222_102007.mp4 78.467 s, 1177 frames, 87388596 bytes
+=== rep 1 exit 0

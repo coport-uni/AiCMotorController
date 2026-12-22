@@ -1,0 +1,88 @@
+INFO 2026-12-22 09:37:31 t_replay.py:108 {'dataset': {'episode': 0,
+             'fps': 30,
+             'repo_id': 'local/aic_oht_home_20fps_hold15',
+             'root': 'C:\\Users\\USER_55_DeepLearning\\aic_oht_home_data\\aic_oht_home_20fps_hold15'},
+ 'play_sounds': False,
+ 'robot': {'calibration_dir': None,
+           'disconnect_settle_s': 10.0,
+           'home_timeout_s': 60.0,
+           'home_z': True,
+           'id': 'z_homed',
+           'max_step_mm': 10.0,
+           'motion': 'track',
+           'node': 1,
+           'pulses_per_mm': 25.0,
+           'soft_limit_mm': 40.0,
+           'watchdog_s': 0.25,
+           'x_ip': '127.0.0.1',
+           'x_port': 56345,
+           'z_ip': '192.168.1.141',
+           'z_max_mm': 445.0,
+           'z_min_mm': 5.0,
+           'z_port': 4001}}
+WARNING 2026-12-22 09:37:31 rt_utils.py:102 TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+INFO 2026-12-22 09:37:44 ver\axis.py:365 z: homed, at 125
+INFO 2026-12-22 09:37:44 \aic_oht.py:140 z_homed AicOHT connected at {'x': 0.0, 'z': 5.0}
+INFO 2026-12-22 09:37:44 ls\utils.py:151 Replaying episode
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (14.6 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (11.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (14.7 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (10.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (12.2 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (11.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (9.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:46 le_timer.py:407 Control loop is running slower (8.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (12.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (13.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (15.2 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (13.9 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (12.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (12.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (13.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (13.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (10.9 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (11.6 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:47 le_timer.py:407 Control loop is running slower (12.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:48 le_timer.py:407 Control loop is running slower (19.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:48 le_timer.py:407 Control loop is running slower (16.9 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (11.2 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (8.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (9.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (14.6 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (15.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (16.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (14.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (14.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (12.6 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (19.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (14.7 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (18.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (16.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (17.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:49 le_timer.py:407 Control loop is running slower (19.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (17.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (14.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (18.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (15.3 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (15.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (18.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:50 le_timer.py:407 Control loop is running slower (17.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:51 le_timer.py:407 Control loop is running slower (19.7 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:51 le_timer.py:407 Control loop is running slower (19.1 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:52 le_timer.py:407 Control loop is running slower (19.8 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:53 le_timer.py:407 Control loop is running slower (20.0 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:55 le_timer.py:407 Control loop is running slower (19.9 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:55 le_timer.py:407 Control loop is running slower (18.4 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:55 le_timer.py:407 Control loop is running slower (18.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:56 le_timer.py:407 Control loop is running slower (19.5 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+WARNING 2026-12-22 09:37:56 le_timer.py:407 Control loop is running slower (18.9 Hz) than the target FPS (20 Hz). Robot control might be unstable. Common causes are: 1) Camera FPS not keeping up 2) Policy inference (action or text) taking too long 3) CPU starvation
+INFO 2026-12-22 09:37:58 le_timer.py:617 Cadence summary — whole run · target 20 Hz (50.0 ms budget per tick): 250 ticks, 249 judged
+  effective cadence: 18.42 Hz over 13.5 s measured
+  ticks over the 50.0 ms work budget: 52/249 (20.9%) — work mean 39.2 ms, worst 119.5 ms
+  loop-body steps (share of measured work):
+    read_frame  mean   0.24 ms · worst   0.56 ms ·   0.6% of work · 250 calls
+    observe     mean  19.28 ms · worst  52.42 ms ·  49.2% of work · 250 calls
+    send        mean  19.60 ms · worst  94.30 ms ·  50.0% of work · 250 calls
+  pacing headroom: 15.0 ms slept per tick on average (max 32.5 ms) — near zero means the loop is saturated
+INFO 2026-12-22 09:37:58 \aic_oht.py:185 z_homed AicOHT disconnected

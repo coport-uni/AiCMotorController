@@ -1,0 +1,15 @@
+  07:50:53 pulses_per_mm = 25.0 (plugin default)
+WARNING:lerobot.utils.import_utils:TorchCodec could not load the FFmpeg libraries.
+'torchcodec' is installed but cannot decode videos (see the error above). Falling back to 'pyav' as a default decoder.
+Map:   0%|          | 0/190 [00:00<?, ? examples/s]Map: 100%|██████████| 190/190 [00:00<00:00, 2489.56 examples/s]
+  07:51:01 episode: 190 frames, X 0, Z 5.0/45.0/5.0 mm -> C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps
+  07:51:09 Z before: encoder 125, fault 0x0000, servo True
+  07:51:09 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  07:51:30 exit code 0 after 21.0 s
+  07:51:30 |   loop-body steps (share of measured work):
+  07:51:30 |     read_frame  mean   0.29 ms · worst  33.92 ms ·   1.1% of work · 190 calls
+  07:51:30 |     observe     mean  16.96 ms · worst  24.46 ms ·  63.8% of work · 190 calls
+  07:51:30 |     send        mean   9.30 ms · worst  48.28 ms ·  35.0% of work · 190 calls
+  07:51:30 |   pacing headroom: 23.9 ms slept per tick on average (max 33.4 ms) — near zero means the loop is saturated
+  07:51:30 | INFO 2026-12-22 07:51:29 \aic_oht.py:185 z_homed AicOHT disconnected
+  07:51:30 [PASS] 190 frames, loop 19.86 Hz (gap median 47.0 p95 63.0 max 63.0 ms), Z error to the action before max 8.86 mm, Z first observation 5.00 mm (homed park 125 pulses), Z peak 44.20 mm = 1105 pulses (planned 45.0 mm = 1125 pulses), Z final encoder 125 (park 125), fault 0x0000, guard quiet
