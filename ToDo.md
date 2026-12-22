@@ -696,3 +696,14 @@ User asked ("그래프에서 중간은 빼고 Overshoot과 settling time 쪽 자
 - [x] 4. User noticed ("지금보니 오히려 오버슛이 늘었네") the usual overshoot rose (median 0 -> 0.28 mm) while the largest fell (1.88 -> 0.40 mm); README text says so. Cause: the 10-pulse lead
 - [x] 5. Commit in Conventional Commits, PR with the real test output, merge (not the 126 MB raw video, the vendor installer in utils/ or claude_test/_to_delete/) -- PR #41 (closes #35, #37-#40), five commits plus this record; the raw videos oht_limits_motor2_20261221.mp4, oht_replay_xz_20261222.mp4, oht_replay_xz5_x2_20261222.mp4 and oht_replay_z_only_20261221.mp4 stay untracked
 - [x] 6. User said "진행해줘" to the recommended lead 0: `track_lead_pulses` 0 (97 tests passed, ruff clean); 10 normal and 10 double-speed two-axis replays on video 11:00-11:15 all PASS, 200 moves with 0.00 mm overshoot, 19.05-19.98 Hz (`claude_test/aic_oht_replay_xz5_20261222_lead0x{1,2}_rep*.log`); graphs redrawn with After = lead 0; README GIF and video replaced by the lead 0 run; both READMEs updated
+
+## 2026-12-22 | Keyboard teleoperation with Z homed (issue #42)
+
+User said ("진행해줘. 계속 있었어"): the operator was at the bench for all PR #41 runs (recorded on PR #41), and go on with the keyboard run with Z homing on. Branch `fix/keyboard-z-start`.
+
+- [x] 1. Operator presence recorded on PR #41
+- [x] 2. Found: the keyboard teleoperator reads (or homes) Z before the robot homes it, so its first Z target is in the old frame -- issue #42
+- [x] 3. `AicOHTKeyboardConfig.z_start_mm`: Z neither read nor moved at connect, target starts there; `home_at_start` homes X only -- Z held at its commanded position with the widest 32-bit range while X homes
+- [x] 4. Unit tests, ruff -- two new keyboard tests (Z left to the robot; home_at_start homes X only, Z far beyond home_max_mm untouched); 12 keyboard tests passed
+- [x] 5. Hardware: `lerobot-teleoperate`, `home_z` on, `--teleop.z_start_mm=5`, scripted keys, both axes, camera, operator at the bench -- `claude_test/aic_oht_keyboard_home_check.py`, runs 1 (Z at park) and 2 (Z from 100 mm) PASS, 19.97 / 19.98 Hz, first Z action 5.00 mm; `home_at_start` with `z_start_mm` not run on hardware (X's power-on 0 is on its -Limit sensor), unit test only
+- [x] 6. README Quick Start, plugin READMEs; commit, PR, merge -- Quick Start step 5 now the Z-homed command with GIF and video; keyboard README; PR #43 (closes #42)
