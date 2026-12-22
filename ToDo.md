@@ -605,3 +605,94 @@ User asked ("이 수정은 지금 작업을 main에 머지하고 따로 브랜�
 - [x] 4. Commit 6525478 on `fix/pulses-per-mm`, pushed; PR opened, not merged: Testing marks motor 1 (X) NOT VERIFIED (alarm 0x0020, FakeAiC used)
 - [x] 5. Gate miss: commit 6525478 was pushed and PR #36 opened while X (motor 1) had not run on hardware, against CommonClaude §5.1 (an unverified branch may not be pushed or proposed). PR #36 set back to draft; branch kept as is (no force push or deletion without approval); ready again only after X runs or the user accepts Z-only verification
 - [x] 6. User decision ("2번으로 해줘"): accept the Z-only hardware verification for #35; recorded on PR #36, draft lifted, merged. Motor 1 (X) with 25 pulses/mm stays to be run once its alarm 0x0020 is cleared
+
+## 2026-12-21 | Questions after the #35 merge
+
+User asked ("그럼 -limit 검출지점이 0인 것이지?", "이거 움직이는 영상은 찍었나?"). No code change, no motion. Issue #35.
+
+- [x] 1. Zero of motor 2: no longer at -Limit. Zeroed by power cycle at old +5729, so -Limit now turns on at about -5694 pulses (-228 mm) and +Limit at about +5766 (+231 mm), from the 2026-12-21 limit runs
+- [x] 2. Replay video: laptop recording `rec_20261221_161857.mp4` fetched to `docs/media/oht_replay_z_only_20261221.mp4` (27 MB, untracked); a change-mode contact sheet shows the carriage edge moving in at 16-19 s and out by 21 s; the +-9 mm travel is small in the full frame
+
+## 2026-12-22 | Home motor 2 (Z) at -Limit
+
+User asked ("원점이 부팅할때마다 달라지는건 좀 아닌 것 같아. 리밋 -를 영점으로 할 수 있을까?"). The driver has a Limit home search (manual 9.2.5.2, method 1 in holding 0x000B, start coil 0x0015, done flag 0x13C7). Motor 2 (.141) only; motor 1 (.140) has no limit sensors and keeps alarm 0x0020.
+
+- [x] 1. Open a GitHub issue and branch `feature/limit-home-search` -- issue #37
+- [x] 2. Read-only probe of the home search registers 0x13BA-0x13C7 and 0x000B on motor 2, logged in claude_test -- factory values: method 0, max 10000 pps, start 500 pps, direction 0; `claude_test/aic_d_home_params_read_20261222_motor2.log`
+- [x] 3. claude_test script: set method 1 (limit), direction toward -Limit, 250 pps (10 mm/s), short decel, start coil 0x0015; poll 0x03F3/0x03F5, position and 0x13C7; stop on timeout. Run on motor 2 with the camera; check that 0 lands on the -Limit edge and repeats over 3 runs -- direction 1 goes to -Limit; zero repeats within 1 pulse over runs 1-3 (from mid-stroke, +2500, +5000); 0x13C7 never turns on, the end shows as 0x03E7 5 -> 6 plus in-position; logs `claude_test/aic_d_limit_home_20261222_run*.log`
+- [x] 4. Check what Offset (0x13C1) and Position Set (0x13C3) do: whether 0 stays at the sensor edge or moves to the offset point -- Offset moves the zero by that amount; Offset 125 + Position Set 125 parks 5 mm off the sensor reading 125, so 0 stays at the sensor edge; left set in the driver
+- [ ] 5. aic_driver: add a home search call; plugin: home on connect, refuse motion until 0x13C7 says done, and replace the symmetric +-40 mm soft limit with a 0..stroke range (with margins) -- code written, not yet run on hardware: `Axis.read_home_settings`/`Axis.home` (checks the stored settings, coil 0x0015, end = mode 0x03E7 leaves 5 at rest), `TwoAxis.home` and `x_range`/`z_range`, plugin `home_z` (default on), `z_min_mm` 5 / `z_max_mm` 445, `z_home_settings`; user chose read-and-check over writing the settings
+- [ ] 6. Unit tests on FakeAiC, ruff, then a hardware run on motor 2 (lerobot-replay inside the new range) before commit -- FakeAiC learned FC03 and the home search; pytest aic_driver 65 passed, aic_oht 19 passed, keyboard 10 passed; ruff check/format clean. Hardware run pending: motor 2 power cycle, then `claude_test/aic_oht_home_replay_check.py`. Hardware 07:51-07:54 (`claude_test/aic_oht_home_replay_20261222_run{1,2,3}.log`): connect homed Z every time (from 125, 3000, 5000 to 125; first Z 5.00 mm; end 125; no fault; ~19.9 Hz); the Z peak criterion (45 +- 1 mm) failed in runs 2 (43.64) and 3 (46.88): track-mode lag and overshoot, not homing. Power cycle of motor 2 still to do. After #38 (steer deceleration 4000 pps^2): runs 4 and 5 PASS on every criterion
+- [x] 7. Docs: modbus map, plugin README, claude_test README -- map: coil 0x0015 HW, 0x000B, home block bench notes (factory values, edge repeat, Offset/Position Set, 0x13C7 never on, mode 5/6), 0x03E7 modes; plugin README: `home_z`, Z range 5-445 mm; power-cycle persistence noted as unchecked
+
+## 2026-12-22 | Track-mode overshoot at the end of a ramp
+
+User asked ("2번 오버슛 고쳐볼래?"): fix the track-mode overshoot seen in #37 replay run 3 (Z peak 46.88 mm for 45). Same branch `feature/limit-home-search`, because the #37 hardware check depends on it.
+
+- [x] 1. GitHub issue -- #38
+- [x] 2. Cause from the run 3 trajectory: Z at about 300 pps when the target stopped; stopping distance at 1000 pps^2 (`steer_accel_pps2`) is 45 pulses = 1.8 mm, the measured 1.84 mm
+- [x] 3. `aic_driver.axis`: separate `steer_decel_pps2` (4000 pps^2) for the decel time of steer profiles; start ramp unchanged
+- [x] 4. Unit tests and ruff -- new check of the steer ramp words in `test_steer_starts_a_move_with_one_register_write`; aic_driver 65 passed, aic_oht 19 passed; ruff clean
+- [x] 5. Hardware: `claude_test/aic_oht_home_replay_check.py` on motor 2 from a far start, camera; Z peak within 45 +- 1 mm -- runs 4 and 5 (08:15, 08:16; from 5000 and 3000) PASS, peak 45.00 mm both times; `claude_test/aic_oht_home_replay_20261222_run{4,5}_decel.log`
+- [ ] 6. User asked ("10번으로 늘려서 해줘"): repeat the homed replay check 10 times, Z started at 500, 1500, ..., 9500 pulses, camera on each run; logs `claude_test/aic_oht_home_replay_20261222_rep01.log`..`rep10.log` -- ran 08:30-08:42: homing good in 10/10; 9/10 PASS; rep 10 FAIL, peak 46.48 mm: the remaining overshoot comes from the track restart cycle (stall then catch-up at 20 mm/s), not the decel
+
+## 2026-12-22 | Checks after the power cycle (motor 1 back)
+
+User said ("재부팅했고 140번도 이제 잘 될거야"): both drivers power-cycled, motor 1 alarm cleared. Issues #35, #37.
+
+- [x] 1. Motor 2 home settings survived the power cycle (read-only, `claude_test/aic_d_home_params_read_20261222_after_powercycle.log`)
+- [x] 2. Motor 1 state: no fault, servo on, -Limit wired and on at the power-on position (`claude_test/aic_d_home_params_read_20261222_motor1.log`)
+- [x] 3. Motor 1 direction: + moves away from the motor end; -Lim off at about +390 pulses (`claude_test/aic_d_limit_direction_check_20261222_motor1.log`, `_clear_check_`)
+- [x] 4. Both axes in lerobot-replay (`claude_test/aic_oht_replay_xz_check.py`): PASS, X 25 pulses/mm on hardware for the first time, Z homed after the power cycle (`claude_test/aic_oht_replay_xz_20261222_run1.log`)
+
+## 2026-12-22 | Track restart cycle on steady ramps
+
+User chose option 1 ("1번 해보자"): fix the track-mode cycle (catch up at 20 mm/s, decelerating stop and restart, 0.3-0.5 s stall, 5-7 mm behind) before committing #37 and #38. Same branch.
+
+- [x] 1. GitHub issue -- #39
+- [x] 2. Diagnostic replay on motor 2 with the full child log: time every restart against the trajectory -- `claude_test/aic_oht_replay_xz_20261222_diag2.jsonl`: Z 6 and X 11 restarts in 12.5 s (start too slow, restart at 500 pps, too fast, restart); diag1 set aside in `claude_test/_to_delete/` (child SyntaxError, stale rows)
+- [x] 3. Change the restart or start logic in `TwoAxis._track_axis` / `Axis.steer` from what the timeline shows -- user asked ("제어방법을 탐색할때는 X, Z 모터에 가각 다른 전략을 써서 탐색해줘") for a different strategy per axis: Z override-only (A) vs X speed register (B, ran 129 pulses past its goal, rejected), then A variants on each; chose A: `TwoAxis._track_axis` runs every move at top speed, goal = target + `track_lead_pulses` (20) while the target moves, the target once it stops; restart logic, feedforward and gain removed
+- [x] 4. Unit tests and ruff -- tests replaced: lead bound, target itself once stopped, never a stop to change speed; aic_driver 65, aic_oht 19, keyboard 10 passed; ruff clean
+- [ ] 5. Hardware: 10 homed replays and the two-axis replay; Z peak 45 +- 1 mm in every run -- two-axis replay with the new track PASS (09:16, 0 restarts, Z peak 45.60); first 10-run loop: reps 1-7 PASS, rep 8 died: a status read refused with exception 4 during the home search, `Axis.home` stopped Z for it and the driver set its home search error (alarm reset sent, servo back). Fixed: refused reads during a search are retried, watchdog off during a search, error flag checked before a search; driver 68 tests passed. Second 10-run loop running. Second loop: reps 1-2 PASS, rep 3 FAIL on loop rate (18.42 Hz; overrides every frame leave little of the 50 ms budget); homing and overshoot fine in all three
+- [x] 6. User asked ("1,2 번 해줘"): diagnose the slow frames of track2 rep 3 with a per-exchange timing log (function, address, ms, error) in `claude_test/aic_oht_home_replay_check.py` -- 3 runs 09:41-09:44 (`claude_test/aic_oht_home_replay_20261222_exdiag{1,2,3}.jsonl`; camera storage full, not recorded; the script's summary crashed on the new row format): a moving frame makes 3 exchanges (status read FC04 999, goal FC16 8, override coil 28) of about 15 ms each, so frames with 4-5 exchanges overrun 50 ms; in exdiag1 the driver refused the override coil and then the start coil with exception 4 seven times at 8.1-8.5 s, each refusal falling back to an absolute move (worst send 112 ms); timestamps are time.time, 15.6 ms granular on Windows
+- [ ] 7. Fix from what it shows (fewer writes per frame, such as an override only when the goal falls to half the lead), then 10 homed replays and the two-axis replay on video -- the timing log showed the cause is not the write count: Z stopped in mid ramp (35.2 mm held 0.45 s, overrides and starts refused) because a tracking axis rides only speed/decel = 62 ms of ramp at 4000 pps^2; fix: `steer_decel_pps2` 1000 (about 0.25 s margin), `track_lead_pulses` 10 (overshoot ceiling 0.4 mm); 97 tests passed, ruff clean; `aic_oht_home_replay_check.py` summary fixed for the 7-field rows; third 10-run loop `claude_test/aic_oht_home_replay_20261222_track3_rep*.log` (camera refused: its server's 2000 MB folder cap): reps 1-5 PASS (19.70-19.97 Hz, peak <= 45.28 mm), rep 6 FAIL on loop rate only (18.79 Hz) with no refusal or stall: single round trips of 47-109 ms; read-only probe `claude_test/aic_d_rtt_probe.py` on both boxes at once shows such bursts on both at the same moments (`claude_test/aic_d_rtt_probe_20261222_motor{1,2}.log`), so the PC or network, not the track code
+
+## 2026-12-22 | Motor controller wiring diagram in the README
+
+User asked ("이거 모터 컨트롤러 배선도 README 문서에 시각적으로 적어줘. 저번에 아티펙트 만든걸 참고할 수 있을 것 같네"): show the AiC-D wiring as pictures in the root README, from the wiring artifact made earlier (claude.ai artifact "AiC-D 드라이버 배선").
+
+- [x] 1. GitHub issue -- #40
+- [x] 2. English SVGs under `docs/media/` from the artifact: one axis (PC, sLAN_all, 24 V supply, motor, CN1-CN4) and the two NPN limit sensors on CN3; fixed colours on a white panel so they read in GitHub light and dark mode -- `docs/media/wiring_one_axis.svg`, `docs/media/wiring_limit_sensors.svg`
+- [x] 3. Bring the artifact up to date: ORG is not needed because the zero is now the -Limit edge (home search, #37), not encoder 0; which limit inputs are wired on each motor today -- README says ORG is unused because Z zeroes at the -Limit edge, and has a table of what is wired (X: -Limit wired, +Limit not checked; Z: both); the artifact's ORG sentence edited to match
+- [x] 4. Root README `## Wiring`: the two pictures, a connector table, the limit sensor wires with CN3 cable colours, and pin 16 Servo On/Off left empty -- new subsections `One axis at a glance` and `Limit sensors`; the RS-485 text kept under `RS-485: straight, not crossed`
+- [x] 5. Check every pin, colour and setting against the artifact sources (AiC-D datasheet and manual, `docs/aic_d/aic_d_modbus_map.md`, bench logs); render the SVGs to PNG and look at them -- pins and cable marks match the datasheet CN3 table (19 Black-5, 20 Red-5, 24 Red-2, 25 Black-3, 16 Servo On/Off); AWG18 and the input voltage alarm at 24 V +-10 % match the manual (alarm number left out, the table extract is ambiguous); 0x03F5 bits from the modbus map; X -Limit from `claude_test/aic_d_limit_direction_check_20261222_motor1.log`; rendered in headless Chrome alone and as img on a dark page, two overlapping labels moved
+- [x] 6. Stop-hook follow-ups: claude_test README row for the exdiag1-3 logs; Quick Start step 5 no longer says there is no home sensor: the verified 2026-12-16 keyboard command gets `--robot.home_z=false` (checked to parse with draccus), and a paragraph says what the default (Z homed at -Limit, range 5-445 mm) does and that the keyboard has not been run with it
+
+## 2026-12-22 | Two-axis replays, five moves per axis (issue #39)
+
+User asked ("그렇게해줘 각축이 각각 5번씩 움직이면 좋겠네"): stop the Z-only loop and check the #39 track fix with both real axes, each axis making five moves, ten times on video; then ("좋아 그럼 이제 2배의 속도로 테스트할 수 있겠구먼") the same at twice the speed.
+
+- [x] 1. Z-only video loop stopped between reps -- `claude_test/aic_oht_home_replay_20261222_track4_rep01.log` .. `rep08.log`: reps 3-8 PASS, reps 1-2 FAIL on loop rate only (18.07, 17.44 Hz); stopped after rep 8, rep 9 only positioned Z at 8500
+- [x] 2. `claude_test/aic_oht_replay_xz5_check.py`: X 30 -> 39 -> 21 -> 39 -> 21 -> 30 mm at 4.5 mm/s, Z 5 -> 45 -> 25 -> 45 -> 25 -> 5 mm at 10 mm/s, 1.5 s holds; every move must end within 0.5 mm and pass its point by at most 1 mm; `--speed-scale` for faster runs
+- [x] 3. Ten replays at normal speed, camera on each (`claude_test/aic_oht_replay_xz5_20261222_x1_rep*.log`) -- 10:20-10:28: every one of the 100 moves ended exactly on its point (0.00 mm) and passed it by at most 0.40 mm; Z lag about 1.9 mm (up to 6 mm in slow-network reps); 7 PASS, reps 2, 4, 10 FAIL on loop rate only (18.73, 18.07, 18.80 Hz; single frames up to 500 ms)
+- [x] 4. Ten replays at twice the speed (X 9 mm/s, Z 20 mm/s = Z's top speed), camera on each (`_x2_rep*.log`) -- 10:29-10:35: all 100 moves on their points, passed by at most 0.40 mm; Z lag about 7 mm (at top speed it cannot catch up); 9 PASS, rep 7 FAIL on loop rate only (18.72 Hz); video of rep 1 `docs/media/oht_replay_xz5_x2_20261222.mp4`
+
+## 2026-12-22 | Before/after graphs of the track fix, network delay (issue #39)
+
+User asked ("보통 속도에 대해서 개선 전과 후로 Overshoot, settling time, steady state error에 대해 그래프로 결과를 정리해줄래? ... matplot으로"), with every text at 18 pt or more ("글자 포인트는 모두 18포인트 이상") and one sentence per line ("한문장은 한 줄에 끝나는"); then ("그리고 지금 어떤 개선을 했는지도 정리해줄래? 그 이후에 네트워크 지연 원인을 찾아보자") a summary of the changes, then the cause of the network delay.
+
+- [x] 1. matplotlib 3.11.2 into `.venv` (not a package dependency)
+- [x] 2. `claude_test/aic_oht_step_metrics_plot.py`: per-move overshoot, settling time to +-0.1 mm, steady-state error after the hold and largest tracking error while moving, from the frame logs of three stages at normal speed (1 before: 1 run; 2 middle: 5 runs; 3 after: 19 runs), plus the Z up-move peaks of 20 text-only runs; plots `claude_test/aic_oht_step_metrics_20261222.png` and `claude_test/aic_oht_step_trace_20261222.png`, checked by eye (no overlaps, 18 pt or more, one line per sentence)
+- [x] 3. Summary of the changes for the user -- given in chat: home search at -Limit (#37), steer decel (#38), override-only track and its decel/lead retune (#39), refused-read handling during homing, test and doc changes
+- [ ] 4. Network delay: the read-only probe with PC counters (`claude_test/aic_d_rtt_probe_20261222_motor2_counters.log`, `claude_test/aic_d_rtt_probe_20261222_counters.log`) showed every burst of slow reads during 36-82 MB/s on the PC's wired Ethernet (about 1 MB/s otherwise, CPU 10-14 %); find which program sends it -- suspect, not yet proven in time: Windows Delivery Optimization (DoSvc, svchost PID 19960), 8 connections to port 7680 on 10.16.21.x LAN peers; this month 2.75 GB uploaded to and 5.69 GB downloaded from LAN peers plus 3.32 GB over HTTP, background download rate 126 Mbit/s; no burst came during a 45 s per-process watch. Next: the user's decision whether to limit or pause Delivery Optimization (a Windows setting), then re-run the probe to confirm
+
+## 2026-12-22 | Before/after images, README, merge (issues #35, #37-#40)
+
+User asked ("그래프에서 중간은 빼고 Overshoot과 settling time 쪽 자료를 각각 이미지로 만들어줘. 네트워크 지연은 더이상 탐색하지말자. README 문서를 업데이트하고 검증된 PR들을 머지해줘"): one image each for overshoot and settling time, before against after only; stop the network-delay search; update the README; commit, open and merge the PR.
+
+- [x] 1. `claude_test/aic_oht_step_metrics_plot.py` also writes `claude_test/aic_oht_overshoot_20261222.png` and `claude_test/aic_oht_settling_20261222.png` (stages 1 and 3 only, 18 pt, one line per sentence); copies `docs/media/oht_track_overshoot_20261222.png`, `docs/media/oht_track_settling_20261222.png`
+- [x] 2. Two-axis 2x video shrunk to 640x360 (`docs/media/oht_two_axis_2x_20261222.mp4`, 2.4 MB) and a GIF of 18-36 s (`docs/media/oht_two_axis_2x_20261222.gif`, 3.2 MB); the 42 MB original stays untracked
+- [x] 3. README Current status: rows for the -Limit home and the five-move replays, "Runs on 2026-12-22" with the GIF, both images and a plain-words explanation; the network delay noted as not pursued
+- [x] 4. User noticed ("지금보니 오히려 오버슛이 늘었네") the usual overshoot rose (median 0 -> 0.28 mm) while the largest fell (1.88 -> 0.40 mm); README text says so. Cause: the 10-pulse lead
+- [x] 5. Commit in Conventional Commits, PR with the real test output, merge (not the 126 MB raw video, the vendor installer in utils/ or claude_test/_to_delete/) -- PR #41 (closes #35, #37-#40), five commits plus this record; the raw videos oht_limits_motor2_20261221.mp4, oht_replay_xz_20261222.mp4, oht_replay_xz5_x2_20261222.mp4 and oht_replay_z_only_20261221.mp4 stay untracked
+- [x] 6. User said "진행해줘" to the recommended lead 0: `track_lead_pulses` 0 (97 tests passed, ruff clean); 10 normal and 10 double-speed two-axis replays on video 11:00-11:15 all PASS, 200 moves with 0.00 mm overshoot, 19.05-19.98 Hz (`claude_test/aic_oht_replay_xz5_20261222_lead0x{1,2}_rep*.log`); graphs redrawn with After = lead 0; README GIF and video replaced by the lead 0 run; both READMEs updated
