@@ -1,0 +1,25 @@
+2026-12-22 11:45:53
+Operator at the bench (confirmed). X (motor 1) from the park point toward +Limit at 200 pps, target 12000; first test of X's +Limit wiring (issue #44).
+start encoder 125, commanded 125, HW+ 0, HW- 0, fault 0x0000, servo True
+target 12000 at 200 pps
+  0.02 enc     125 cmd     126 spd    56 HW+ 0 HW- 0 fault 0x0000
+  3.03 enc     701 cmd     713 spd   199 HW+ 0 HW- 0 fault 0x0000
+  6.05 enc    1300 cmd    1313 spd   199 HW+ 0 HW- 0 fault 0x0000
+  9.06 enc    1901 cmd    1913 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 12.09 enc    2504 cmd    2516 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 15.14 enc    3110 cmd    3123 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 18.17 enc    3712 cmd    3724 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 21.19 enc    4312 cmd    4324 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 24.19 enc    4910 cmd    4923 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 27.23 enc    5518 cmd    5530 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 30.28 enc    6122 cmd    6134 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 33.28 enc    6720 cmd    6733 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 36.31 enc    7322 cmd    7334 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 39.33 enc    7925 cmd    7938 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 42.38 enc    8530 cmd    8543 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 45.38 enc    9128 cmd    9140 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 48.38 enc    9725 cmd    9738 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 51.41 enc   10326 cmd   10339 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 54.42 enc   10927 cmd   10940 spd   199 HW+ 0 HW- 0 fault 0x0000
+ 57.23 enc   11487 cmd   11495 spd     0 HW+ 1 HW- 0 fault 0x0000
+settled: encoder 125 -> 11494 (moved +11369), HW+ 1, HW- 0

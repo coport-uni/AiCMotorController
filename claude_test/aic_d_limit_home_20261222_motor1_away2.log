@@ -1,0 +1,10 @@
+start encoder 11495, commanded 11495, HW+ 1, HW- 0, fault 0x0000, servo True
+target 5000 at 250 pps
+  0.02 enc   11494 cmd   11494 spd    58 HW+ 1 HW- 0 fault 0x0000
+  0.22 enc   11475 cmd   11464 spd   249 HW+ 0 HW- 0 fault 0x0000
+  5.28 enc   10219 cmd   10205 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 10.28 enc    8973 cmd    8958 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 15.34 enc    7713 cmd    7699 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 20.39 enc    6455 cmd    6440 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 25.41 enc    5205 cmd    5191 spd   249 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 11495 -> 5000 (moved -6495), HW+ 0, HW- 0
