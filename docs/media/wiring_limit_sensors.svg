@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-labelledby="t d">
+  <title id="t">Two NPN limit sensors on AiC-D CN3</title>
+  <desc id="d">The +24 V rail of a 24 V supply feeds the brown wires of both sensors and CN3 pin 24 (VEX). The 0 V rail takes the blue wires of both sensors and CN3 pin 25 (GEX). The black output of the +Limit sensor goes to CN3 pin 19, the black output of the -Limit sensor to CN3 pin 20.</desc>
+  <style>
+    text { font-family: "Segoe UI", Helvetica, Arial, sans-serif; fill: #111418; }
+    .b { font-weight: 700; }
+    .s { font-size: 12px; }
+    .m { font-size: 13px; }
+    .mute { fill: #5a6270; }
+    .red { fill: #d1201a; }
+    .blue { fill: #0a5cff; }
+    .brown { fill: #8b5a2b; }
+  </style>
+  <rect width="900" height="460" rx="16" fill="#ffffff"/>
+
+  <!-- Supply -->
+  <rect x="20" y="30" width="130" height="90" rx="10" fill="none" stroke="#111418" stroke-width="2"/>
+  <text x="75" y="80" text-anchor="middle" font-size="15" class="b">24 VDC</text>
+  <text x="75" y="98" text-anchor="middle" class="s">supply</text>
+  <text x="140" y="56" text-anchor="end" class="s red b">+24 V</text>
+  <text x="140" y="112" text-anchor="end" class="s blue b">0 V</text>
+
+  <!-- Rails -->
+  <line x1="150" y1="60" x2="640" y2="60" stroke="#d1201a" stroke-width="4"/>
+  <line x1="150" y1="100" x2="640" y2="100" stroke="#0a5cff" stroke-width="4"/>
+  <text x="560" y="50" class="s red b">+24 V rail</text>
+  <text x="560" y="120" class="s blue b">0 V rail</text>
+
+  <!-- -Limit sensor -->
+  <rect x="200" y="320" width="150" height="80" rx="10" fill="none" stroke="#111418" stroke-width="2"/>
+  <text x="275" y="355" text-anchor="middle" font-size="14" class="b">−Limit sensor</text>
+  <text x="275" y="375" text-anchor="middle" class="s">SN04-N, − end</text>
+  <path d="M230 320 V108 A8 8 0 0 0 230 92 V60" fill="none" stroke="#8b5a2b" stroke-width="3"/>
+  <line x1="270" y1="320" x2="270" y2="100" stroke="#0a5cff" stroke-width="3"/>
+  <line x1="350" y1="360" x2="640" y2="360" stroke="#111418" stroke-width="3"/>
+  <text x="222" y="300" text-anchor="end" class="s brown">brown</text>
+  <text x="278" y="300" class="s blue">blue</text>
+  <text x="470" y="352" text-anchor="middle" class="s">black (output)</text>
+
+  <!-- +Limit sensor -->
+  <rect x="410" y="190" width="150" height="80" rx="10" fill="none" stroke="#111418" stroke-width="2"/>
+  <text x="485" y="225" text-anchor="middle" font-size="14" class="b">+Limit sensor</text>
+  <text x="485" y="245" text-anchor="middle" class="s">SN04-N, + end</text>
+  <path d="M440 190 V108 A8 8 0 0 0 440 92 V60" fill="none" stroke="#8b5a2b" stroke-width="3"/>
+  <line x1="480" y1="190" x2="480" y2="100" stroke="#0a5cff" stroke-width="3"/>
+  <line x1="560" y1="230" x2="640" y2="230" stroke="#111418" stroke-width="3"/>
+  <text x="432" y="170" text-anchor="end" class="s brown">brown</text>
+  <text x="488" y="170" class="s blue">blue</text>
+  <text x="600" y="222" text-anchor="middle" class="s">black</text>
+
+  <!-- Junctions -->
+  <circle cx="230" cy="60" r="5" fill="#d1201a"/>
+  <circle cx="440" cy="60" r="5" fill="#d1201a"/>
+  <circle cx="270" cy="100" r="5" fill="#0a5cff"/>
+  <circle cx="480" cy="100" r="5" fill="#0a5cff"/>
+
+  <!-- CN3 -->
+  <rect x="640" y="25" width="245" height="395" rx="10" fill="none" stroke="#111418" stroke-width="2.5"/>
+  <text x="762" y="408" text-anchor="middle" class="m b">AiC-D CN3 (I/O)</text>
+  <g class="m">
+    <circle cx="640" cy="60" r="6" fill="#d1201a"/>
+    <text x="656" y="64"><tspan class="b">24</tspan> VEX (+24 V in)</text>
+    <circle cx="640" cy="100" r="6" fill="#0a5cff"/>
+    <text x="656" y="104"><tspan class="b">25</tspan> GEX (0 V)</text>
+    <text x="656" y="140" class="s mute">36 VEX and 37 GEX are the same</text>
+    <circle cx="640" cy="230" r="6" fill="#e0a000"/>
+    <text x="656" y="234"><tspan class="b">19</tspan> +Limit</text>
+    <circle cx="640" cy="360" r="6" fill="#e0a000"/>
+    <text x="656" y="364"><tspan class="b">20</tspan> −Limit</text>
+  </g>
+  <text x="20" y="445" class="s mute">Only dots are joints. The half circles on the brown wires hop over the 0 V rail.</text>
+</svg>
