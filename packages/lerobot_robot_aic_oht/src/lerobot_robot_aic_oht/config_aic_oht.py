@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 
+from aic_driver.axis import HomeSettings
 from aic_driver.connection import default_port
 from aic_driver.two_axis import default_watchdog_s
 from lerobot.robots.config import RobotConfig
@@ -11,6 +12,26 @@ from lerobot.robots.config import RobotConfig
 default_pulses_per_mm = 25.0
 # +-1000 pulses at 25 pulses per mm, inside the driver's +-2000.
 default_soft_limit_mm = 40.0
+# Z homed at its -Limit sensor (issue #37): 0 is the sensor edge and
+# +Limit turns on about 458 mm from it (bench, 2026-12-21). The search
+# parks Z 5 mm off the sensor; the top keeps about 13 mm from +Limit.
+default_z_min_mm = 5.0
+default_z_max_mm = 445.0
+# Up to 458 mm at 10 mm/s, plus finding the edge again.
+default_home_timeout_s = 60.0
+# The limit home search as set up on motor 2 (2026-12-22): toward
+# -Limit (CCW) at 250 pps (10 mm/s) with a 10 ms stop, then 125 pulses
+# (5 mm) on, where the position reads 125, so 0 stays the sensor edge.
+z_home_settings = HomeSettings(
+    method=1,
+    max_pps=250,
+    start_pps=50,
+    accel_ms=100,
+    decel_ms=10,
+    direction=1,
+    offset=125,
+    position_set=125,
+)
 # Stage 4 sends a +10 mm target in one action, so one step may be 10 mm.
 default_max_step_mm = 10.0
 # How actions reach the drivers; see ``AicOHTConfig.motion``.
@@ -29,8 +50,17 @@ class AicOHTConfig(RobotConfig):
         z_port: TCP port of the Z box.
         node: Modbus node of both AiC-D drivers.
         pulses_per_mm: Encoder pulses per mm of travel, both axes.
-        soft_limit_mm: Targets are kept within ``-soft_limit_mm`` to
-            ``+soft_limit_mm`` of each driver's zero.
+        soft_limit_mm: X targets, and Z targets when ``home_z`` is
+            off, are kept within ``-soft_limit_mm`` to
+            ``+soft_limit_mm`` of the driver's zero.
+        home_z: If True, ``connect`` runs the limit home search on Z,
+            so that Z's 0 is the -Limit sensor edge whatever the
+            position at power on, and Z targets are kept within
+            ``z_min_mm`` to ``z_max_mm``. The driver must hold
+            ``z_home_settings``, or ``connect`` fails with no motion.
+        z_min_mm: Lowest Z target when ``home_z`` is on.
+        z_max_mm: Highest Z target when ``home_z`` is on.
+        home_timeout_s: How long the Z home search may take.
         max_step_mm: Largest change of a target per action, against the
             previous command. The first action is refused, not clipped,
             if it is further than this from the measured position.
@@ -52,6 +82,10 @@ class AicOHTConfig(RobotConfig):
     node: int = 1
     pulses_per_mm: float = default_pulses_per_mm
     soft_limit_mm: float = default_soft_limit_mm
+    home_z: bool = True
+    z_min_mm: float = default_z_min_mm
+    z_max_mm: float = default_z_max_mm
+    home_timeout_s: float = default_home_timeout_s
     max_step_mm: float = default_max_step_mm
     watchdog_s: float = default_watchdog_s
     disconnect_settle_s: float = 10.0
@@ -64,9 +98,12 @@ class AicOHTConfig(RobotConfig):
             "soft_limit_mm",
             "max_step_mm",
             "disconnect_settle_s",
+            "home_timeout_s",
         ):
             if getattr(self, name) <= 0.0:
                 raise ValueError(f"{name} must be positive")
+        if not 0.0 <= self.z_min_mm < self.z_max_mm:
+            raise ValueError("need 0 <= z_min_mm < z_max_mm")
         if self.watchdog_s < 0.0:
             raise ValueError("watchdog_s must not be negative")
         if self.motion not in motion_modes:

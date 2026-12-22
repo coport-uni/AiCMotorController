@@ -5,6 +5,7 @@ lives here, so a policy, a teleoperator and a replay pass the same
 checks: the soft limits, the largest step per action and the start
 check on the first action. ``aic_driver`` adds its own soft limit in
 pulses and the watchdog that stops both axes when actions stop coming.
+With ``home_z`` on, ``connect`` homes Z at its -Limit sensor first.
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from lerobot.utils.decorators import (
     check_if_not_connected,
 )
 
-from .config_aic_oht import AicOHTConfig
+from .config_aic_oht import AicOHTConfig, z_home_settings
 
 logger = logging.getLogger(__name__)
 
@@ -41,8 +42,9 @@ class AicOHT(Robot):
     """The OHT as a position-action LeRobot robot.
 
     Observation and action: ``x.pos`` and ``z.pos``, absolute positions
-    in mm from each driver's zero. ``send_action`` returns at once; the
-    motors run to the target on their own.
+    in mm from each driver's zero; with ``home_z`` on, Z's zero is its
+    -Limit sensor. ``send_action`` returns at once; the motors run to
+    the target on their own.
     """
 
     config_class = AicOHTConfig
@@ -87,7 +89,11 @@ class AicOHT(Robot):
 
     @check_if_already_connected
     def connect(self, calibrate: bool = True) -> None:
-        """Open both boxes; nothing moves.
+        """Open both boxes and, with ``home_z`` on, home Z.
+
+        Without ``home_z`` nothing moves. With it, Z runs the driver's
+        limit home search toward -Limit (about 10 mm/s) and ends parked
+        at ``z_home_settings.position_set``; X does not move.
 
         Args:
             calibrate: Ignored; kept for the ``Robot`` interface.
@@ -95,6 +101,10 @@ class AicOHT(Robot):
         Raises:
             aic_driver.BoxBusy: If another program holds a box.
             aic_driver.ConnectionLost: If a box cannot be reached.
+            aic_driver.AxisError: If Z's stored home settings differ
+                from ``z_home_settings`` (no motion) or the search
+                fails; the boxes are closed again.
+            TimeoutError: If the search exceeds ``home_timeout_s``.
         """
         config = self.config
         # TwoAxis builds X first, then Z. Taking the ports in that order
@@ -114,8 +124,15 @@ class AicOHT(Robot):
             node=config.node,
             watchdog_s=config.watchdog_s,
             connection_factory=connection_factory,
+            z_range=self._pulses_range("z"),
         )
         oht.open()
+        if config.home_z:
+            try:
+                oht.home("z", z_home_settings, config.home_timeout_s)
+            except BaseException:
+                oht.close()
+                raise
         self.oht = oht
         self._last_command_mm = self._measured_mm()
         self._last_sent_pulses = None
@@ -215,11 +232,11 @@ class AicOHT(Robot):
         if self._first_action:
             self._check_start(target)
 
-        limit = self.config.soft_limit_mm
         step = self.config.max_step_mm
         sent = {}
         for axis in axis_names:
-            value = min(limit, max(-limit, target[axis]))
+            low, high = self._range_mm(axis)
+            value = min(high, max(low, target[axis]))
             last = self._last_command_mm[axis]
             sent[axis] = min(last + step, max(last - step, value))
 
@@ -269,6 +286,16 @@ class AicOHT(Robot):
 
     def _pulses(self, mm: float) -> int:
         return round(mm * self.config.pulses_per_mm)
+
+    def _range_mm(self, axis: str) -> tuple[float, float]:
+        config = self.config
+        if axis == "z" and config.home_z:
+            return config.z_min_mm, config.z_max_mm
+        return -config.soft_limit_mm, config.soft_limit_mm
+
+    def _pulses_range(self, axis: str) -> tuple[int, int]:
+        low, high = self._range_mm(axis)
+        return self._pulses(low), self._pulses(high)
 
     def _measured_mm(self) -> dict[str, float]:
         assert self.oht is not None

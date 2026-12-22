@@ -9,10 +9,14 @@ from lerobot.robots.config import RobotConfig
 from lerobot.robots.utils import make_robot_from_config
 
 from lerobot_robot_aic_oht import AicOHT, AicOHTConfig, StartPoseError
+from aic_driver import AxisError, HomeSettings
 from lerobot_robot_aic_oht.config_aic_oht import (
     default_max_step_mm,
     default_pulses_per_mm,
     default_soft_limit_mm,
+    default_z_max_mm,
+    default_z_min_mm,
+    z_home_settings,
 )
 
 # Both fake boxes listen on the loopback address, each on its own port.
@@ -28,6 +32,9 @@ def boxes():
 
 
 def make_config(x_box, z_box, **options):
+    # Most tests check the symmetric limits around the power-on zero;
+    # the home search tests turn home_z on.
+    options.setdefault("home_z", False)
     return AicOHTConfig(
         x_ip=x_host,
         z_ip=z_host,
@@ -227,3 +234,57 @@ def test_disconnect_after_a_failure_does_not_wait_for_a_dead_box(boxes):
     assert z_box.writes[-1] == modbus.build_write_coil(
         1, modbus.coil_immediate_stop
     )
+
+
+def homed_boxes(boxes):
+    x_box, z_box = boxes
+    z_box.position = -4000
+    z_box.store_home_settings(z_home_settings)
+    return x_box, z_box
+
+
+def test_connect_homes_z_and_leaves_x_alone(boxes):
+    x_box, z_box = homed_boxes(boxes)
+    oht = connected(make_config(x_box, z_box, home_z=True))
+    try:
+        assert z_box.home_searches == 1
+        assert x_box.writes == []
+        z_mm = z_home_settings.position_set / default_pulses_per_mm
+        assert oht.get_observation()["z.pos"] == pytest.approx(z_mm)
+    finally:
+        oht.disconnect()
+
+
+def test_connect_refuses_other_home_settings_with_no_motion(boxes):
+    x_box, z_box = boxes
+    z_box.store_home_settings(
+        HomeSettings(**{**z_home_settings.__dict__, "max_pps": 10000})
+    )
+    oht = AicOHT(make_config(x_box, z_box, home_z=True))
+    with pytest.raises(AxisError, match="stored home settings"):
+        oht.connect()
+    assert not oht.is_connected
+    assert z_box.home_searches == 0
+    assert z_box.writes == x_box.writes == []
+
+
+def test_homed_z_is_clipped_to_its_range(boxes):
+    x_box, z_box = homed_boxes(boxes)
+    oht = connected(
+        make_config(x_box, z_box, home_z=True, motion="move", max_step_mm=500)
+    )
+    try:
+        start = oht.get_observation()
+        # The first action must stay within one step of the OHT.
+        sent = oht.send_action({"x.pos": start["x.pos"], "z.pos": -10.0})
+        assert sent["z.pos"] == pytest.approx(default_z_min_mm)
+        sent = oht.send_action({"x.pos": 0.0, "z.pos": 1000.0})
+        assert sent["z.pos"] == pytest.approx(default_z_max_mm)
+        assert z_box.target == round(default_z_max_mm * default_pulses_per_mm)
+    finally:
+        oht.disconnect()
+
+
+def test_home_z_range_must_be_ordered():
+    with pytest.raises(ValueError, match="z_min_mm"):
+        AicOHTConfig(x_ip="a", z_ip="b", z_min_mm=50.0, z_max_mm=40.0)
