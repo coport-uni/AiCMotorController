@@ -28,15 +28,23 @@ class AicOHTKeyboardConfig(TeleoperatorConfig):
         node: Modbus node of both drivers.
         pulses_per_mm: Must match the robot's ``pulses_per_mm``.
         step_mm: Initial step per key press, one of ``step_choices_mm``.
-        home_at_start: If True, ``connect`` first moves both axes to
-            encoder 0 (the position at power-on or at the last reset;
-            there is no home sensor) and the targets start at 0 mm.
-            Off by default, so starting the program moves nothing.
+        home_at_start: If True, ``connect`` first moves every axis
+            without a start point (``x_start_mm``, ``z_start_mm``) to
+            encoder 0, the driver's zero, and its target starts at 0 mm.
+            An axis with a start point is not moved here: the robot's
+            home search parks it there. Off by default, so starting the
+            program moves nothing.
         home_max_mm: Homing is refused, with no motion, when an axis is
             farther than this from 0, so an axis in an unexpected place
             is not dragged home unseen.
         home_timeout_s: Both axes must rest at 0 within this time, or
             they are stopped and ``connect`` fails.
+        x_start_mm: If set, ``connect`` does not move X and X's target
+            starts here, whatever X's encoder reads. For a robot that
+            homes X on connect (``home_x``): the keyboard connects first,
+            before X's zero moves to the -Limit sensor, so give the park
+            point the robot's home search ends on (5 mm by default).
+        z_start_mm: The same for Z and the robot's ``home_z``.
     """
 
     x_ip: str
@@ -49,6 +57,8 @@ class AicOHTKeyboardConfig(TeleoperatorConfig):
     home_at_start: bool = False
     home_max_mm: float = 10.0
     home_timeout_s: float = 10.0
+    x_start_mm: float | None = None
+    z_start_mm: float | None = None
 
     def __post_init__(self) -> None:
         if self.step_mm not in step_choices_mm:

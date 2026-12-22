@@ -37,14 +37,16 @@ robot.disconnect()                   # waits for the last target
 ```
 
 Observation and action are `x.pos` and `z.pos`, absolute positions in
-mm from each driver's zero. With `home_z` on (the default), `connect`
-first runs the driver's limit home search on Z (issue #37): Z moves
-toward -Limit at 10 mm/s, finds the sensor edge, and parks 5 mm off
-it. Z's 0 is then the sensor edge, whatever the position at power on.
-X does not move and keeps its power-on zero. The driver must hold the
-settings in `z_home_settings`; `connect` only reads them, and refuses
-with no motion if they differ. Pass `home_z=False` to keep the old
-behaviour, where nothing moves on `connect`. The stage is an LSM4-NK235630-1620 with a
+mm from each driver's zero. With `home_x` and `home_z` on (the
+default), `connect` first runs the driver's limit home search on X,
+then on Z (issues #44, #37): the axis moves toward -Limit at 10 mm/s,
+finds the sensor edge, and parks 5 mm off it, while the other axis
+stays put. Its 0 is then the sensor edge, whatever the position at
+power on. Each driver must hold the settings in `x_home_settings` or
+`z_home_settings` (the same values); `connect` only reads them, and
+refuses with no motion if they differ. Pass `home_x=False` or
+`home_z=False` to keep the old behaviour for that axis: no motion on
+`connect` and the power-on zero. The stage is an LSM4-NK235630-1620 with a
 20 mm lead, so one motor turn (500 pulses) is 20 mm
 (`pulses_per_mm = 25`, issue #35).
 
@@ -52,14 +54,16 @@ behaviour, where nothing moves on `connect`. The stage is an LSM4-NK235630-1620 
 
 | Check | Default | What happens |
 |---|---|---|
-| X soft limit (and Z with `home_z=False`) | ±40 mm (±1000 pulses) | The target is clipped |
+| X range with `home_x` | 5 to 445 mm | The target is clipped; +Limit is about 460 mm from the -Limit edge |
 | Z range with `home_z` | 5 to 445 mm | The target is clipped; +Limit is about 458 mm from the -Limit edge |
-| Home search | 60 s | `connect` stops Z and fails if the search takes longer |
+| Soft limit of an axis not homed | ±40 mm (±1000 pulses) | The target is clipped |
+| Home search | 60 s per axis | `connect` stops the axis and fails if the search takes longer |
 | Step per action | 10 mm | The target is clipped against the previous command |
 | First action | within 10 mm of the measured position | Otherwise `StartPoseError`, nothing is sent |
 | Watchdog | 0.25 s | No action for that long while moving: `aic_driver` stops both axes |
 
-X has no limit sensors yet: there the soft limit is the only end stop.
+Both axes have +Limit and -Limit sensors wired (2026-12-22); the
+driver stops an axis that reaches one.
 Z (motor 2) has both, and each stops the driver by itself (2026-12-21).
 With a 10 mm limit and a 15 mm target, every axis and direction stopped
 at exactly 500 pulses, through Python and `lerobot-replay` (2026-12-16).

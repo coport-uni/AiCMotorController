@@ -14,8 +14,11 @@ from lerobot_robot_aic_oht.config_aic_oht import (
     default_max_step_mm,
     default_pulses_per_mm,
     default_soft_limit_mm,
+    default_x_max_mm,
+    default_x_min_mm,
     default_z_max_mm,
     default_z_min_mm,
+    x_home_settings,
     z_home_settings,
 )
 
@@ -33,7 +36,8 @@ def boxes():
 
 def make_config(x_box, z_box, **options):
     # Most tests check the symmetric limits around the power-on zero;
-    # the home search tests turn home_z on.
+    # the home search tests turn home_x or home_z on.
+    options.setdefault("home_x", False)
     options.setdefault("home_z", False)
     return AicOHTConfig(
         x_ip=x_host,
@@ -283,6 +287,56 @@ def test_homed_z_is_clipped_to_its_range(boxes):
         assert z_box.target == round(default_z_max_mm * default_pulses_per_mm)
     finally:
         oht.disconnect()
+
+
+def test_connect_homes_x_then_z(boxes):
+    x_box, z_box = homed_boxes(boxes)
+    x_box.position = 5000
+    x_box.store_home_settings(x_home_settings)
+    oht = connected(make_config(x_box, z_box, home_x=True, home_z=True))
+    try:
+        assert x_box.home_searches == z_box.home_searches == 1
+        park_mm = x_home_settings.position_set / default_pulses_per_mm
+        observed = oht.get_observation()
+        assert observed["x.pos"] == pytest.approx(park_mm)
+        assert observed["z.pos"] == pytest.approx(park_mm)
+    finally:
+        oht.disconnect()
+
+
+def test_wrong_x_home_settings_move_neither_axis(boxes):
+    x_box, z_box = homed_boxes(boxes)
+    x_box.store_home_settings(
+        HomeSettings(**{**x_home_settings.__dict__, "offset": 0})
+    )
+    oht = AicOHT(make_config(x_box, z_box, home_x=True, home_z=True))
+    with pytest.raises(AxisError, match="stored home settings"):
+        oht.connect()
+    assert not oht.is_connected
+    assert x_box.home_searches == z_box.home_searches == 0
+    assert x_box.writes == z_box.writes == []
+
+
+def test_homed_x_is_clipped_to_its_range(boxes):
+    x_box, z_box = boxes
+    x_box.store_home_settings(x_home_settings)
+    oht = connected(
+        make_config(x_box, z_box, home_x=True, motion="move", max_step_mm=500)
+    )
+    try:
+        start = oht.get_observation()
+        sent = oht.send_action({"x.pos": -10.0, "z.pos": start["z.pos"]})
+        assert sent["x.pos"] == pytest.approx(default_x_min_mm)
+        sent = oht.send_action({"x.pos": 1000.0, "z.pos": 0.0})
+        assert sent["x.pos"] == pytest.approx(default_x_max_mm)
+        assert x_box.target == round(default_x_max_mm * default_pulses_per_mm)
+    finally:
+        oht.disconnect()
+
+
+def test_home_x_range_must_be_ordered():
+    with pytest.raises(ValueError, match="x_min_mm"):
+        AicOHTConfig(x_ip="a", z_ip="b", x_min_mm=50.0, x_max_mm=40.0)
 
 
 def test_home_z_range_must_be_ordered():

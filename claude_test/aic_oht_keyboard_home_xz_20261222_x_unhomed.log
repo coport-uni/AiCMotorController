@@ -1,0 +1,11 @@
+  11:55:41 X before: encoder 125, fault 0x0000, servo True
+  11:55:41 Z before: encoder 125, fault 0x0000, servo True
+  11:55:41 running lerobot-teleoperate (x-unhomed, home_at_start on, home_x False); keys: 45 x 'dw', 'as', 'dw', 'as', 25 keys/s, step 0.2 mm
+  11:56:15 exit code 0 after 33.8 s
+  11:56:15 | [1ATeleop loop time: 50.01ms (20 Hz)
+  11:56:15 | [1ATeleop loop time: 50.01ms (20 Hz)
+  11:56:15 | [1ATeleop loop time: 50.01ms (20 Hz)
+  11:56:15 | [1ATeleop loop time: 50.02ms (20 Hz)
+  11:56:15 | [1ATeleop loop time: 50.01ms (20 Hz)
+  11:56:15 | [1A
+  11:56:15 [PASS] 440 frames, loop 20.00 Hz (gap median 47.0 max 63.0 ms); first action X 0.00 Z 5.00 mm, first observation X 0.00 Z 5.00 mm; X 0.00..9.00 mm (planned 0..9), Z peak 14.00 mm (planned 14); largest lag 1.12 mm; X final encoder 0 (planned 0), Z final encoder 125 (park 125); faults X 0x0000 Z 0x0000, guard quiet
