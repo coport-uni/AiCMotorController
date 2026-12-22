@@ -40,15 +40,30 @@ each box accepts one connection at a time.
 
 `TwoAxis.track(x, z)` is for a caller that sends a new target every
 cycle, such as a LeRobot loop at 20 Hz. It returns at once. Each axis
-gets an absolute target about 0.3 s ahead of the caller's target, moved
-on with a position override; the speed is set only when a move starts
-(profile and target in one message), because changing it during a move
-carried the axes far past their targets. A move far off the wanted
-speed is stopped and started again. If calls stop, each axis stops at
-its last target. `settle_at(x, z, timeout_s)` keeps tracking until both
-axes rest exactly on fixed targets. On the bench (2026-12-16, 0.45-2 %
-of the rated speed) the axes followed about 0.2 s behind and rested
-exactly on the final target.
+runs one move at its top speed (500 pps, 20 mm/s), and only the move's
+absolute target changes, with a position override, to the caller's
+target. The driver's own ramps set the speed, and its ramp down ends
+on the target it holds (issue #39). `track_lead_pulses` can put the
+target a few pulses ahead while it moves; it is 0, since a lead of 10
+pulses made the axes pass most stops by 0.24-0.32 mm. The speed is never
+changed during a move: rewriting it made the driver run past its target
+(2026-12-16, and 129 pulses on 2026-12-22). If calls stop, each axis
+stops at its last target. `settle_at(x, z, timeout_s)` keeps
+tracking until both axes rest exactly on fixed targets. On the bench
+(2026-12-22, 20 two-axis replays with five moves per axis, X 4.5 and
+9 mm/s, Z 10 and 20 mm/s) every one of the 200 moves ended exactly on
+its target without passing it, after 0.17 s (X) and 0.33 s (Z) at the
+median; Z followed about 2 mm behind at 10 mm/s and about 7 mm at
+20 mm/s, its top speed.
+
+The ramp down is 1000 pps^2, like the ramp up. A tracking axis rides
+its ramp down behind a target that moves each cycle, so the ramp sets
+how late a cycle may be before the move ends: about 0.25 s at 10 mm/s.
+A move that ends makes the AiC-D settle for about 0.45 s and refuse new
+commands meanwhile. With a 4000 pps^2 ramp down (issue #38) that margin
+was 62 ms, and late cycles stopped Z in the middle of a ramp (issue
+#39). How far a stopping target is passed depends on the lead, not on
+this ramp.
 
 A move can end between reading the axis and sending its start command.
 The AiC-D then refuses the start (Modbus exception 4) without doing
@@ -73,9 +88,10 @@ been idle (issue #18). The `Connection` class handles this:
 If a motion command is lost, the motor finishes the last target it
 accepted and stops there. The same happens when the link is cut during
 a move: a stop cannot reach the motor until the link is back, so keep
-every move short. With `track` the last target is at most about 0.3 s
-of motion ahead; a real cable pull on 2026-12-16 stopped the unplugged
-axis there, and the watchdog stopped the other one.
+every move short. With `track` the last target is at most 0.8 mm
+ahead; a real cable pull on 2026-12-16 (with the earlier, 0.3 s lead)
+stopped the unplugged axis there, and the watchdog stopped the other
+one.
 
 ## Tests
 

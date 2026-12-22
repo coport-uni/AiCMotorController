@@ -60,7 +60,7 @@ register 0x03F0 on, so it is no longer used here.
 | 0x0012 | Move by relative position (holding 0x0008) | Go Relative Position | `INCMove` | A M D | ✅ |
 | 0x0013 | Start index mode | Start Index Mode | `IndexModeRun` | A D | |
 | 0x0014 | Start program mode | Start Program Mode | — | A M | |
-| 0x0015 | Start home search | Home Search | `HomeModeRun` | A M D | |
+| 0x0015 | Start home search | Home Search | `HomeModeRun` | A M D | ✅ limit search, motor 2, 2026-12-22 |
 | 0x0016 | Immediate stop | Stop Direct | `InstantStop` | A M D | ✅ |
 | 0x0017 | Decelerating stop | Stop Slow | `SlowStop` | A M D | ✅ |
 | 0x0018 | Pause program mode | Pause | — | A M | |
@@ -144,7 +144,7 @@ Not in **A**; from the DLL only.
 | 0x0007 | 1 | Deceleration time (ms) | `SetInitDecTime` | M D |
 | 0x0008 | 2 | Target position for ABS/INC/override (pulse, signed) | `SetInitPosition` | M D |
 | 0x000A | 1 | Program start step (0–255) | `SetInitPgmStep` | M D |
-| 0x000B | 1 | Home search method: 0 normal, 1 limit, 2 zero, 3 torque | `SetInitHomeRunMode` | A M D |
+| 0x000B | 1 | Home search method: 0 normal, 1 limit, 2 zero, 3 torque (factory 0; motor 2 set to 1 on 2026-12-22) | `SetInitHomeRunMode` | A M D |
 
 `SetInitDrvSet` writes 0x0002–0x0007 in one FC16 request (6 registers).
 **A** lists only 0x000B of this block; the rest is confirmed by **M**
@@ -163,7 +163,32 @@ and **D**.
 | 0x13C3 | 2 | Position set after home (pulse) | A D |
 | 0x13C5 | 1 | ORG signal level | A D |
 | 0x13C6 | 1 | Torque for torque home search | A D |
-| 0x13C7 | 1 | Home search complete | A |
+| 0x13C7 | 1 | Home search complete; **stayed 0 through five finished searches** on motor 2 | A |
+
+Bench, motor 2, 2026-12-22 (issue #37,
+[claude_test/aic_d_limit_home_run.py](../../claude_test/aic_d_limit_home_run.py)):
+
+- Factory values: method 0, max 10000 pps, start 500 pps, accel and
+  decel 10 ms, direction 0, offset 0, position set 0.
+- Limit search (method 1), direction 1 (CCW) runs toward -Limit. The
+  axis stops about 25 pulses past the sensor edge, comes back at the
+  start speed and stops on the edge. Five searches from +1000 to +5700
+  pulses away all ended on the same edge within 1 pulse.
+- **Offset** moves on from the edge by that many pulses, and that point
+  becomes the new 0. **Position set** is the value the position takes
+  at the end. Offset 125 with position set 125 parks the axis 5 mm off
+  the sensor, reading 125, so 0 stays on the sensor edge.
+- Neither 0x13C7 nor 0x03F3 bit 0 turns on in a search that ends
+  normally. The end shows in the running mode 0x03E7 (5 during the
+  search, 6 at rest) and the In-position output (0x03F6 bit 1).
+- **0x03F3 bit 0 is the home search error.** A stop during a search
+  sets it (manual 8.1.1.1): one search on motor 2 was stopped near the
+  sensor after a status read was answered with exception 4, and stayed
+  at 29 pulses with in-position off. While the bit is set the driver
+  refuses moves and the home search coil with exception 4; an alarm
+  reset (coil 0x000C) clears it, with the servo off for about 1.5 s.
+- The settings written with FC16 read back at once. Whether they
+  survive a power cycle is not checked yet.
 
 ## Parameter registers (FC03 / FC06 / FC16)
 
@@ -202,7 +227,7 @@ and **D**.
 | 0x0064 | 4 | Firmware version (ASCII) | `GetSofVer` | D |
 | 0x0068 | 5 | Model name (ASCII) | `GetModName` | D |
 | 0x0075–0x007C | 1 each | Start address and size of each Modbus area | `Get*StartAddress`, `Get*Quantity` | D |
-| 0x03E7 | 1 | Running mode; also the start of the 16-word block 0x03E7–0x03F6 that `MonitorData` reads at once | `MonitorData` | A D |
+| 0x03E7 | 1 | Running mode (6 at rest, 5 during a home search; bench 2026-12-22); also the start of the 16-word block 0x03E7–0x03F6 that `MonitorData` reads at once | `MonitorData` | A D |
 | 0x03E8 | 2 | Logical (command) position (pulse, signed) | `GetLogicalPos` | A D |
 | 0x03EA | 2 | Actual (encoder) position (pulse, signed) | `GetActualPos` | A D |
 | 0x03EC | 2 | Logical speed (pps) | `GetLogicalDrvSpd` | A D |
@@ -238,7 +263,7 @@ The DLL names suggested a driver mode at 0x03F2 and an alarm code at
 
 | Bit | Meaning |
 |---|---|
-| 0 | Home search |
+| 0 | Home search error (bench, motor 2, 2026-12-22: set by a stop during a search, cleared by alarm reset) |
 | 1 / 2 | Software limit + / − |
 | 3 / 4 | Hardware limit + / − |
 | 5 | Overload |

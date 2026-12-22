@@ -1,0 +1,27 @@
+=== rep 8: move Z to 7500, then homed replay
+start encoder 125, commanded 125, HW+ 0, HW- 0, fault 0x0000, servo True
+target 7500 at 250 pps
+  0.02 enc     124 cmd     126 spd    58 HW+ 0 HW- 0 fault 0x0000
+ 10.02 enc    2585 cmd    2601 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 20.02 enc    5073 cmd    5088 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 30.08 enc    7499 cmd    7500 spd     0 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 125 -> 7499 (moved +7374), HW+ 0, HW- 0
+rec_20261222_092530.mp4
+  09:25:33 pulses_per_mm = 25.0 (plugin default)
+  09:25:37 episode already at C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps_hold15, reused
+  09:25:37 Z before: encoder 7500, fault 0x0000, servo True
+  09:25:37 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  09:26:16 exit code 1 after 38.4 s
+  09:26:16 |   File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\connection.py", line 342, in _exchange
+  09:26:16 |     return modbus.check_answer(request, answer)
+  09:26:16 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  09:26:16 |   File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\packages\aic_driver\src\aic_driver\modbus.py", line 159, in check_answer
+  09:26:16 |     raise ModbusError(f"exception code {answer[2]}", code=answer[2])
+  09:26:16 | aic_driver.modbus.ModbusError: exception code 4
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_oht_home_replay_check.py", line 179, in <module>
+    peak = max(z_obs)
+           ^^^^^^^^^^
+ValueError: max() iterable argument is empty
+rec_20261222_092530.mp4 46.533 s, 698 frames, 50625866 bytes
+=== rep 8 exit 1

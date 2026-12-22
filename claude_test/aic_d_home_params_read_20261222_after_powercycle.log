@@ -1,0 +1,13 @@
+0x000B home method       1 (limit)
+0x13BA max speed         250 pps
+0x13BC start speed       50 pps
+0x13BE accel time        100 ms
+0x13BF decel time        10 ms
+0x13C0 direction         1 (0 CW, 1 CCW)
+0x13C1 offset            125 pulse
+0x13C3 position set      125 pulse
+0x13C5 ORG level         1
+0x13C6 torque            50
+0x13C7 home complete     0
+0x1388-0x138A            0xFF80 0xFFFF 0x0003  (power-on home 0, soft limit 0, motor dir 0)
+monitor: encoder 0, commanded 0, 0x03F3 0x0000, fault 0x0000, servo True

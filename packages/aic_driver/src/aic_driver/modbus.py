@@ -1,8 +1,9 @@
 """Modbus RTU frames for the AiC-D driver.
 
 Builds requests and checks answers. Only the function codes, coils and
-holding registers that the bench tests of 2026-12-15 exercised are
-allowed; everything else raises ``ValueError`` before a byte is sent.
+holding registers that bench tests exercised (2026-12-15; the home
+search coil on 2026-12-22) are allowed; everything else raises
+``ValueError`` before a byte is sent.
 """
 
 from __future__ import annotations
@@ -17,6 +18,7 @@ coil_emergency_stop = 0x000B
 coil_alarm_reset = 0x000C
 coil_abs_move = 0x0011
 coil_rel_move = 0x0012
+coil_home_search = 0x0015
 coil_immediate_stop = 0x0016
 coil_slow_stop = 0x0017
 coil_position_override = 0x001C
@@ -27,6 +29,7 @@ allowed_coils = frozenset(
         coil_alarm_reset,
         coil_abs_move,
         coil_rel_move,
+        coil_home_search,
         coil_immediate_stop,
         coil_slow_stop,
         coil_position_override,

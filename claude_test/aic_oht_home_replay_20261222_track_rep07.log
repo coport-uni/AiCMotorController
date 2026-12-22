@@ -1,0 +1,22 @@
+=== rep 7: move Z to 6500, then homed replay
+start encoder 125, commanded 125, HW+ 0, HW- 0, fault 0x0000, servo True
+target 6500 at 250 pps
+  0.01 enc     124 cmd     126 spd    58 HW+ 0 HW- 0 fault 0x0000
+ 10.05 enc    2591 cmd    2607 spd   249 HW+ 0 HW- 0 fault 0x0000
+ 20.08 enc    5089 cmd    5104 spd   249 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 125 -> 6499 (moved +6374), HW+ 0, HW- 0
+rec_20261222_092358.mp4
+  09:24:01 pulses_per_mm = 25.0 (plugin default)
+  09:24:05 episode already at C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps_hold15, reused
+  09:24:05 Z before: encoder 6500, fault 0x0000, servo True
+  09:24:05 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  09:24:55 exit code 0 after 49.8 s
+  09:24:55 |   loop-body steps (share of measured work):
+  09:24:55 |     read_frame  mean   0.24 ms · worst   0.48 ms ·   0.8% of work · 250 calls
+  09:24:55 |     observe     mean  17.49 ms · worst  27.36 ms ·  55.3% of work · 250 calls
+  09:24:55 |     send        mean  13.83 ms · worst  31.06 ms ·  43.7% of work · 250 calls
+  09:24:55 |   pacing headroom: 18.4 ms slept per tick on average (max 32.7 ms) — near zero means the loop is saturated
+  09:24:55 | INFO 2026-12-22 09:24:54 \aic_oht.py:185 z_homed AicOHT disconnected
+  09:24:55 [PASS] 250 frames, loop 19.97 Hz (gap median 47.0 p95 63.0 max 63.0 ms), Z error to the action before max 1.90 mm, Z first observation 5.00 mm (homed park 125 pulses), Z peak 45.60 mm = 1140 pulses (planned 45.0 mm = 1125 pulses), Z final encoder 125 (park 125), fault 0x0000, guard quiet
+rec_20261222_092358.mp4 58.0 s, 870 frames, 62493311 bytes
+=== rep 7 exit 0

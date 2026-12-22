@@ -77,14 +77,21 @@ uv pip install --python .venv\Scripts\python.exe -e external\lerobot -e packages
 
 # 5. Keyboard control at 20 Hz, soft limit +-10 mm (half a motor turn);
 #    both axes first move to 0 (the position at power-on)
-.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
+.venv\Scripts\lerobot-teleoperate.exe --robot.type=aic_oht --robot.x_ip=192.168.1.140 --robot.z_ip=192.168.1.141 --robot.id=oht --robot.soft_limit_mm=10 --robot.home_z=false --teleop.type=aic_oht_keyboard --teleop.x_ip=192.168.1.140 --teleop.z_ip=192.168.1.141 --teleop.id=oht --fps=20 --teleop.home_at_start=true
 ```
 
 When the program starts, both motors first turn back to 0 (the
-position they had at power-on; there is no home sensor). It refuses to
-start, without moving, if a motor is more than 10 mm (half a turn) away
-from 0. Once `aic_oht_keyboard: a/d X -/+ ...` is printed, click the
-terminal window so it has the keyboard, and use these keys:
+position they had at power-on). It refuses to start, without moving, if
+a motor is more than 10 mm (half a turn) away from 0.
+
+`--robot.home_z=false` keeps this as it was checked on 2026-12-16.
+Without it (the default since issue #37), connecting first drives Z to
+its −Limit sensor and makes that sensor edge 0, then limits Z to 5 to
+445 mm (see [Limit sensors](#limit-sensors)). The keyboard has not yet
+been run with Z homed this way.
+
+Once `aic_oht_keyboard: a/d X -/+ ...` is printed, click the terminal
+window so it has the keyboard, and use these keys:
 
 | Key | What it does |
 |---|---|
@@ -123,6 +130,37 @@ Scripts take these addresses as arguments.
 | `SLAN_2` | Motor 2 (AiC-D-56LA, ID 1) | `192.168.1.141` | 4001 |
 
 ## Wiring
+
+### One axis at a glance
+
+Each axis is one box, one motor controller (AiC-D driver) and one
+motor. The driver has four sockets: CN1 for 24 V power, CN2 for the
+motor cable, CN4 for the two RS-485 wires from the box, and CN3 for the
+limit sensors.
+
+![Wiring of one axis: PC over Ethernet to the sLAN_all box, box RS-485 pins 2 and 1 to driver CN4 pins 3 and 6, 24 V supply to CN1 and to CN3 pins 24 and 25, motor to CN2, limit sensors to CN3 pins 19 and 20, CN3 pin 16 left empty](docs/media/wiring_one_axis.svg)
+
+*One axis. The second axis is a copy: `SLAN_1` with motor 1 (X),
+`SLAN_2` with motor 2 (Z). Dashed boxes are optional or unused.*
+
+| Driver socket | Goes to | Pins | Watch out |
+|---|---|---|---|
+| CN1 power | 24 VDC supply | 1 = +24 V, 2 = 0 V | AWG18 wire. Outside 24 V ±10 % the driver stops with an input voltage alarm. |
+| CN2 motor + encoder | Ai-M-56LA motor | Vendor cable C1D14M (C1DF14M if the cable moves) | Plug in with the power off. |
+| CN4 RS-485 | sLAN_all DB9 | DB9 pin 2 → CN4 pin 3 (DATA+), DB9 pin 1 → CN4 pin 6 (DATA−) | Looks like a network socket but is not: never plug it into a switch or a PC. |
+| CN3 I/O | Limit sensors, I/O supply | 24 VEX, 25 GEX, 19 +Limit, 20 −Limit | Leave the other pins empty (optional ones below), above all pin 16. |
+
+> [!CAUTION]
+> **Leave CN3 pin 16 (Servo On/Off) empty.** When this input turns on,
+> the driver cuts the motor current. The Ai-M-56LA has no brake, so the
+> Z axis would drop. With pin 16 empty the motor stays powered.
+
+Two more CN3 inputs are optional: pin 6 (EMG) can take an emergency
+stop switch, and pin 21 (ORG) a home sensor. ORG is not needed here:
+Z finds its zero at the −Limit sensor edge (issue #37, see
+[Limit sensors](#limit-sensors)).
+
+### RS-485: straight, not crossed
 
 The boxes and the motor controller use **RS-485**: one pair of wires
 carries messages in both directions, and every device on the pair
@@ -174,6 +212,49 @@ sent 01 -> got 7f
 ```
 
 If you see this, swap the + and − wires at one end.
+
+### Limit sensors
+
+A limit sensor tells the driver that the stage has reached the end of
+its travel, so the driver stops the motor there. Each axis takes two:
++Limit at the end the stage reaches when it moves in +, −Limit at the
+other end. Ours are SN04-N inductive sensors: they switch when a piece
+of steel on the carriage comes within about 3 mm.
+
+The sensors are **NPN**: when they detect metal they connect their
+output to 0 V. The driver's input turns on exactly when the pin is
+pulled to 0 V, so NPN sensors connect directly. A PNP sensor (which
+outputs +24 V) would never turn the input on.
+
+![Two NPN limit sensors: their brown wires and CN3 pin 24 VEX on the +24 V rail, their blue wires and CN3 pin 25 GEX on the 0 V rail, the +Limit sensor's black wire to CN3 pin 19 and the -Limit sensor's black wire to CN3 pin 20](docs/media/wiring_limit_sensors.svg)
+
+| From | To | CN3 cable mark |
+|---|---|---|
+| Supply +24 V | CN3 24 (VEX) | Red-2 |
+| Supply 0 V | CN3 25 (GEX) | Black-3 |
+| Both sensors, brown wire | Supply +24 V | |
+| Both sensors, blue wire | Supply 0 V | |
+| +Limit sensor, black wire | CN3 19 (+Limit) | Black-5 |
+| −Limit sensor, black wire | CN3 20 (−Limit) | Red-5 |
+
+*The CN3 cable (CO50-MP-R) marks each wire with a colour and a number
+of dots: Red-2 is the wire with two red dots (AiC-D datasheet).*
+
+- **Join the 0 V lines.** The sensors' blue wires and GEX must share
+  the same 0 V, or no current flows and the input never turns on.
+- **Mind the direction.** A +Limit sensor fitted at the − end does not
+  stop the motor when the stage reaches it.
+- **Check before moving.** Hold a piece of steel within 3 mm of each
+  sensor: its LED lights, and the input register `0x03F5` shows it
+  (bit 0 = +Limit, bit 1 = −Limit). With nothing in front, both bits
+  must be off.
+
+What is wired today (2026-12-22):
+
+| Axis | +Limit (19) | −Limit (20) | Where 0 is |
+|---|---|---|---|
+| X, motor 1 (`.140`) | Not checked yet | Wired; on at the power-on position, off about 15.6 mm in + | The position at power-on |
+| Z, motor 2 (`.141`) | Wired, about 458 mm from the −Limit edge | Wired | The −Limit sensor edge, found by the home search when the robot connects (#37) |
 
 ## Box settings
 
@@ -252,6 +333,60 @@ turning it on makes the controller act.
 | PC moves the motor through a box | Verified on 2026-12-15: both motors turned one revolution and back, and each controller's encoder counted exactly one turn ([results](docs/aic_d/aic_d_modbus_map.md#first-motion-one-revolution-and-back)) |
 | LeRobot (an open-source robot control toolkit) moves both motors | Verified with a person watching on 2026-12-15, at about 3 commands per second (stage 4 in the [plan](docs/OHT_development_plan.md)) |
 | 20 commands per second, keyboard control and replay of a recording | Verified with a person watching on 2026-12-16 morning, after unwatched night runs (each motor within one turn either way). Results below. |
+| Z finds the same 0 at every power-on, at its −Limit sensor | Verified on 2026-12-22: the driver's home search ends on the sensor edge within one pulse (0.04 mm), also after a power cycle (issue #37) |
+| Both motors follow LeRobot replays closely, five moves each | Verified on 2026-12-22 on video: 20 replays, 200 moves, each stopped exactly on its point (issue #39). Results below. |
+
+**Runs on 2026-12-22.** `lerobot-replay` played a recording in which
+each motor makes five moves with a 1.5 s pause after each: X (motor 1)
+30 → 39 → 21 → 39 → 21 → 30 mm and Z (motor 2) 5 → 45 → 25 → 45 → 25 →
+5 mm. Each recording was played ten times at normal speed (X 4.5 mm/s,
+Z 10 mm/s) and ten times at twice that speed. When the program
+connects, Z first finds its 0 at the −Limit sensor.
+
+![Both carriages of the stage move back and forth at twice the normal speed and stop at their points](docs/media/oht_two_axis_2x_20261222.gif)
+
+*Twice the normal speed, the front carriage is X and the rear one is Z
+(2026-12-22; [video](docs/media/oht_two_axis_2x_20261222.mp4),
+[log](claude_test/aic_oht_replay_xz5_20261222_lead0x2_rep01.log)).*
+
+| Speed | Moves | Stopped exactly on the point | Furthest past a point | Commands per second |
+|---|---|---|---|---|
+| Normal ([logs](claude_test/aic_oht_replay_xz5_20261222_lead0x1_rep01.log)) | 100 | all | 0.00 mm | 19.19 to 19.97 |
+| Twice ([logs](claude_test/aic_oht_replay_xz5_20261222_lead0x2_rep01.log)) | 100 | all | 0.00 mm | 19.05 to 19.98 |
+
+All 20 runs passed every check. In earlier runs that day a few dropped
+below 19 commands per second: single messages to the boxes then took
+up to 0.5 s while this PC moved other bulk data, most likely Windows
+Update sharing, over the same network adapter. That was not pursued
+further.
+
+How the moves changed with the fix of issue #39, at normal speed.
+*Overshoot* is how far a motor runs past the point where it should
+stop; *settling time* is how long it takes, after the point stops
+changing, to come within 0.1 mm of it and stay there.
+
+![Overshoot per move: before the fix mostly 0 but up to 1.9 mm, after the fix 0 on every move of both motors](docs/media/oht_track_overshoot_20261222.png)
+
+![Settling time per move: before the fix 0.6 to 0.9 s, after the fix about 0.2 s on X and 0.3 s on Z](docs/media/oht_track_settling_20261222.png)
+
+- **Before**, the PC picked a speed for each move and stopped and
+  restarted the motor when the speed had to change. A motor then stood
+  still for up to half a second, fell up to 7 mm behind, and sometimes
+  ran 1.5 to 1.9 mm past a point while catching up.
+- **After**, each motor runs one move at its top speed, and only the
+  point it heads for is moved, to the wanted position. The motor
+  controller's own braking then stops it on the point. No move passed
+  its point, and the median settling time fell from about 0.7 s to
+  0.17 s on X and 0.33 s on Z.
+- On the way there, keeping the point 10 motor steps (0.4 mm) ahead
+  was tried first: it cut the largest overshoot to 0.4 mm but made
+  most moves pass their point by about 0.3 mm, so it was dropped.
+- At the end of every pause, before and after, the motors stood exactly
+  on the point: the motor controller corrects its position by itself.
+
+Graphs made by [claude_test/aic_oht_step_metrics_plot.py](claude_test/aic_oht_step_metrics_plot.py)
+from the frame logs; the "before" side has one run with a frame log
+and 11 more with only the highest Z position.
 
 **Runs on 2026-12-16.** The direct loop and the replay follow a path of
 0 → +9 mm → 0 → −9 mm → 0 (one motor turn then counted as 10 mm; with the
@@ -307,7 +442,10 @@ night runs had the same slow cycles; the test script did not show
 LeRobot's warnings). Since 2026-12-16 11:00 a new move is started with
 two messages instead of three, which cut the slow cycles of the direct
 loop; waiting before a restart was tried and dropped, because the motor
-then ran past its target by up to 1.8 mm.
+then ran past its target by up to 1.8 mm. Since 2026-12-22 (issue #39)
+a move is no longer stopped to change its speed: it runs at the top
+speed and only its target moves, so these restarts are gone (keyboard
+control not yet run again with this change).
 
 **Soft limit** (stage 4c, 2026-12-16, not watched,
 [API log](claude_test/aic_oht_limit_check_20261216_api.log),
@@ -325,8 +463,9 @@ sent, a short way ahead (under one turn). The other motor is stopped
 time it keeps trying to reconnect. After the cable goes back in,
 nothing moves until a new command.
 
-Next: the keyboard run again with the two-message start, and fewer
-restarts during keyboard control. The stages, their pass
+Next: the keyboard run again with Z homed at its −Limit sensor and the
+new track mode, and a home search for X, whose −Limit sensor is now
+wired. The stages, their pass
 criteria and the commands are in the
 [development plan](docs/OHT_development_plan.md).
 

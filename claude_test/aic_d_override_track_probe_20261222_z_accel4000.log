@@ -1,0 +1,30 @@
+start 125, ramp to 1125 at 250.0 pps, move speed 500, lead 20, strategy override
+ 0.00 target    125 cmd    125 spd    0 enc    125 lag     0
+ 0.20 target    176 cmd    168 spd  191 enc    152 lag    24
+ 0.39 target    223 cmd    216 spd  346 enc    196 lag    27
+ 0.58 target    270 cmd    254 spd  423 enc    238 lag    32
+ 0.78 target    320 cmd    296 spd  197 enc    288 lag    32
+ 0.98 target    371 cmd    353 spd   22 enc    341 lag    30
+ 1.19 target    422 cmd    415 spd  201 enc    395 lag    27
+ 1.38 target    469 cmd    462 spd  357 enc    441 lag    28
+ 1.58 target    520 cmd    510 spd  388 enc    490 lag    30
+ 1.77 target    567 cmd    549 spd  407 enc    534 lag    33
+ 1.95 target    613 cmd    596 spd  256 enc    584 lag    29
+ 2.14 target    660 cmd    641 spd  248 enc    630 lag    30
+ 2.36 target    715 cmd    709 spd  291 enc    691 lag    24
+ 2.56 target    766 cmd    760 spd  225 enc    745 lag    21
+ 2.77 target    817 cmd    813 spd  257 enc    798 lag    19
+ 2.95 target    863 cmd    860 spd  246 enc    844 lag    19
+ 3.17 target    918 cmd    913 spd  279 enc    896 lag    22
+ 3.36 target    965 cmd    964 spd  281 enc    947 lag    18
+ 3.56 target   1016 cmd   1014 spd  290 enc    998 lag    18
+ 3.75 target   1063 cmd   1062 spd  287 enc   1046 lag    17
+ 3.97 target   1117 cmd   1112 spd  287 enc   1096 lag    21
+ 4.17 target   1125 cmd   1125 spd    0 enc   1123 lag     2
+ 4.38 target   1125 cmd   1125 spd    0 enc   1124 lag     1
+ 4.58 target   1125 cmd   1125 spd    0 enc   1124 lag     1
+ 4.78 target   1125 cmd   1125 spd    0 enc   1125 lag     0
+ 4.98 target   1125 cmd   1125 spd    0 enc   1125 lag     0
+ 5.19 target   1125 cmd   1125 spd    0 enc   1125 lag     0
+ 5.38 target   1125 cmd   1125 spd    0 enc   1125 lag     0
+done: ramp lag 17..40 pulses (0.68..1.60 mm), ramp speed 29..413 pps, peak encoder 1125 (overshoot +0), final encoder 1125 (target 1125), stalls (speed 0 in ramp) 0 reads

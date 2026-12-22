@@ -1,0 +1,21 @@
+=== rep 1: move Z to 500, then homed replay
+start encoder 125, commanded 125, HW+ 0, HW- 0, fault 0x0000, servo True
+target 500 at 250 pps
+  0.02 enc     124 cmd     126 spd    58 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 125 -> 499 (moved +374), HW+ 0, HW- 0
+cam.py: STORAGE_FULL: recording folder reached 2000 MB
+camera: not recording
+  09:55:54 pulses_per_mm = 25.0 (plugin default)
+  09:55:58 episode already at C:\Users\USER_55_DeepLearning\aic_oht_home_data\aic_oht_home_20fps_hold15, reused
+  09:55:58 Z before: encoder 500, fault 0x0000, servo True
+  09:55:58 running lerobot-replay (X = FakeAiC on 127.0.0.1, Z = real motor 2, home_z on)
+  09:56:23 exit code 0 after 25.2 s
+  09:56:23 |   loop-body steps (share of measured work):
+  09:56:23 |     read_frame  mean   0.24 ms · worst   0.67 ms ·   0.7% of work · 250 calls
+  09:56:23 |     observe     mean  18.01 ms · worst  49.24 ms ·  54.4% of work · 250 calls
+  09:56:23 |     send        mean  14.79 ms · worst  48.90 ms ·  44.7% of work · 250 calls
+  09:56:23 |   pacing headroom: 17.3 ms slept per tick on average (max 32.6 ms) — near zero means the loop is saturated
+  09:56:23 | INFO 2026-12-22 09:56:22 \aic_oht.py:185 z_homed AicOHT disconnected
+  09:56:23 [PASS] 250 frames, loop 19.87 Hz (gap median 47.0 p95 63.0 max 78.0 ms), Z error to the action before max 1.94 mm, Z first observation 5.00 mm (homed park 125 pulses), Z peak 45.28 mm = 1132 pulses (planned 45.0 mm = 1125 pulses), Z final encoder 125 (park 125), fault 0x0000, guard quiet
+cam.py: NOT_RECORDING: no recording is running
+=== rep 1 exit 0

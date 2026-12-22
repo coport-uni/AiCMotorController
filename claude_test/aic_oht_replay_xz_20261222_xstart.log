@@ -1,0 +1,5 @@
+start encoder 1000, commanded 1000, HW+ 0, HW- 0, fault 0x0000, servo True
+target 750 at 100 pps
+  0.01 enc     999 cmd     999 spd    51 HW+ 0 HW- 0 fault 0x0000
+  2.06 enc     806 cmd     800 spd    99 HW+ 0 HW- 0 fault 0x0000
+settled: encoder 1000 -> 750 (moved -250), HW+ 0, HW- 0

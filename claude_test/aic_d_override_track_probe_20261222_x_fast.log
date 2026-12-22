@@ -1,0 +1,19 @@
+start 500, ramp to 950 at 450.0 pps, move speed 500, lead 10, strategy override
+ 0.00 target    500 cmd    500 spd    0 enc    500 lag     0
+ 0.20 target    591 cmd    516 spd  179 enc    509 lag    82
+ 0.39 target    676 cmd    570 spd  374 enc    551 lag   125
+ 0.59 target    767 cmd    659 spd  489 enc    630 lag   137
+ 0.81 target    866 cmd    767 spd  489 enc    737 lag   129
+ 1.02 target    950 cmd    872 spd  489 enc    842 lag   108
+ 1.22 target    950 cmd    949 spd   96 enc    932 lag    18
+ 1.42 target    950 cmd    950 spd    0 enc    949 lag     1
+ 1.64 target    950 cmd    950 spd    0 enc    949 lag     1
+ 1.86 target    950 cmd    950 spd    0 enc    950 lag     0
+ 2.05 target    950 cmd    950 spd    0 enc    950 lag     0
+ 2.25 target    950 cmd    950 spd    0 enc    950 lag     0
+ 2.44 target    950 cmd    950 spd    0 enc    950 lag     0
+Traceback (most recent call last):
+  File "C:\Users\USER_55_DeepLearning\Desktop\workspace\container\sLAN_all\claude_test\aic_d_override_track_probe.py", line 112, in <module>
+    f"{result}: ramp lag {min(lags)}..{max(lags)} pulses "
+                          ^^^^^^^^^
+ValueError: min() iterable argument is empty
